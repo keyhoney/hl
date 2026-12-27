@@ -1,0 +1,452 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProblems } from '../data/problems';
+import { ALL_SUBJECTS, subjectToSlug } from '../utils/routes';
+import '../styles/print.css';
+import 'katex/dist/katex.min.css';
+
+const problems = await getProblems();
+const subjectStats = ALL_SUBJECTS.map((subject) => {
+  const count = problems.filter((p) => p.subject === subject).length;
+  return {
+    subject,
+    slug: subjectToSlug(subject),
+    count,
+    pages: Math.ceil(count / 2),
+  };
+});
+---
+
+<BaseLayout
+  bare
+  noindex
+  title="문제집 PDF 출력 | HowLearn"
+  description="선택한 문제집이나 과목별·전체 문항을 A4 2단 문제집 PDF로 인쇄합니다."
+>
+  <div class="print-app" data-cart-print>
+    {/* Menu landing (no ?ids=, ?book=, ?all= params) */}
+    <section class="print-landing" data-print-landing hidden>
+      <p class="print-landing-kicker">PRINT &amp; PDF ARCHIVE</p>
+      <h1 class="print-landing-title">문제집 PDF 출력</h1>
+      <p class="print-landing-description">
+        모든 문제집은 A4 세로 2단 분할 레이아웃으로 생성되며, 각 문항 상단에 정답과 웹 해설 바로가기 링크가 포함됩니다.
+      </p>
+
+      <div class="print-landing-grid">
+        <a href="/cart" class="print-landing-card">
+          <span class="print-landing-card-label">CUSTOM WORKBOOK</span>
+          <span class="print-landing-card-title">내 문제집 PDF 만들기 →</span>
+          <span class="print-landing-card-body">
+            원하는 문항만 골라 담고 순서를 조정한 뒤 나만의 맞춤형 문제집 PDF로 저장합니다.
+          </span>
+        </a>
+        <a href="/print/all" class="print-landing-card">
+          <span class="print-landing-card-label">ALL PROBLEMS</span>
+          <span class="print-landing-card-title">전체 문항 일괄 출력 →</span>
+          <span class="print-landing-card-body">
+            전체 {problems.length}문항을 개념 분류순 → 최신 출제순으로 한 번에 출력합니다. (약 {Math.ceil(problems.length / 2)}페이지)
+          </span>
+        </a>
+      </div>
+
+      <div class="print-landing-note">
+        <strong style="color:#0f172a;display:block;margin-bottom:8px;">과목별 분할 출력 (권장 · 빠른 로딩)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          {subjectStats.map((item) => (
+            <a href={`/print/subject/${item.slug}`} class="print-btn print-btn-ghost">
+              {item.subject} ({item.count}문항 · {item.pages}쪽)
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <a href="/" class="print-btn print-btn-ghost">← 홈으로 돌아가기</a>
+      </div>
+    </section>
+
+    {/* Print Toolbar */}
+    <div class="print-toolbar" data-print-toolbar hidden>
+      <div class="print-toolbar-info">
+        <span class="print-toolbar-title" data-print-title>문제집</span>
+        <span class="print-toolbar-count" data-print-count></span>
+      </div>
+      <div class="print-toolbar-toggles">
+        <label>
+          <input type="checkbox" data-opt-meta checked />
+          머리글·쪽 번호
+        </label>
+        <label>
+          <input type="checkbox" data-opt-answers checked />
+          빠른 정답지
+        </label>
+        <label>
+          <input type="checkbox" data-opt-compact />
+          글자 작게
+        </label>
+      </div>
+      <div class="print-toolbar-actions">
+        <a href="/cart" class="print-btn print-btn-ghost">← 문제집 보관함</a>
+        <button type="button" class="print-btn print-btn-primary" data-print-trigger>
+          인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+
+    <p class="print-warning" data-print-warning hidden></p>
+
+    <div class="print-status" data-print-status hidden>
+      문제집 PDF를 준비하고 있습니다…
+    </div>
+
+    <div class="print-sheet" data-print-sheet></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { fitPrintColumns, preparePrint } from '../utils/printFit';
+  import { readWorkbooks } from '../utils/cartClient';
+
+  interface PrintMetaItem {
+    id: string;
+    p: number;
+    y: number;
+    m: number;
+    e: string;
+    s: string;
+    n: number;
+    u: string;
+    c: string[];
+    d: number;
+    pt: number;
+    ans?: string;
+  }
+
+  interface PrintChunk {
+    items: { id: string; html: string }[];
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const landing = document.querySelector<HTMLElement>('[data-print-landing]');
+  const status = document.querySelector<HTMLElement>('[data-print-status]');
+  const warning = document.querySelector<HTMLElement>('[data-print-warning]');
+  const sheet = document.querySelector<HTMLElement>('[data-print-sheet]');
+  const toolbar = document.querySelector<HTMLElement>('[data-print-toolbar]');
+  const countLabel = document.querySelector<HTMLElement>('[data-print-count]');
+  const titleLabel = document.querySelector<HTMLElement>('[data-print-title]');
+  const trigger = document.querySelector<HTMLButtonElement>('[data-print-trigger]');
+  const optMeta = document.querySelector<HTMLInputElement>('[data-opt-meta]');
+  const optAnswers = document.querySelector<HTMLInputElement>('[data-opt-answers]');
+  const optCompact = document.querySelector<HTMLInputElement>('[data-opt-compact]');
+
+  trigger?.addEventListener('click', () => window.print());
+
+  const applyOptions = () => {
+    if (!sheet) return;
+    sheet.toggleAttribute('data-hide-meta', !(optMeta?.checked ?? true));
+    sheet.toggleAttribute('data-hide-answers', !(optAnswers?.checked ?? true));
+    if (optCompact?.checked) sheet.setAttribute('data-density', 'compact');
+    else sheet.removeAttribute('data-density');
+    const report = fitPrintColumns(sheet);
+    updateWarning(report.heavilyScaledCount, report.minScale);
+  };
+
+  optMeta?.addEventListener('change', applyOptions);
+  optAnswers?.addEventListener('change', applyOptions);
+  optCompact?.addEventListener('change', applyOptions);
+
+  const updateWarning = (heavilyScaledCount: number, minScale: number) => {
+    if (!warning) return;
+    if (heavilyScaledCount > 0) {
+      warning.textContent = `긴 문항 ${heavilyScaledCount}개가 A4 한 단에 맞추기 위해 ${Math.round(minScale * 100)}% 크기까지 축소되었습니다. 인쇄 미리보기에서 글자 가독성을 확인해 주세요.`;
+      warning.removeAttribute('hidden');
+    } else {
+      warning.setAttribute('hidden', '');
+    }
+  };
+
+  const auto = params.has('auto');
+  const bookId = params.get('book');
+
+  if (params.get('all') === '1') {
+    window.location.replace(`/print/all${auto ? '?auto=1' : ''}`);
+  } else if (bookId) {
+    const book = readWorkbooks().find((item) => item.id === bookId);
+    if (!book || book.ids.length === 0) {
+      showError('선택한 문제집이 비어 있거나 찾을 수 없습니다.');
+    } else {
+      status?.removeAttribute('hidden');
+      toolbar?.removeAttribute('hidden');
+      if (titleLabel) titleLabel.textContent = book.name;
+      void renderSheet(book.ids, book.name);
+    }
+  } else if (params.has('ids')) {
+    const rawIds = (params.get('ids') ?? '')
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean);
+    const title = params.get('title')?.trim() || '문제집';
+    status?.removeAttribute('hidden');
+    toolbar?.removeAttribute('hidden');
+    if (titleLabel) titleLabel.textContent = title;
+    void renderSheet(rawIds, title);
+  } else {
+    landing?.removeAttribute('hidden');
+  }
+
+  function showError(message: string): void {
+    if (status) {
+      status.removeAttribute('hidden');
+      const text = document.createTextNode(`${message} `);
+      const link = document.createElement('a');
+      link.href = '/cart';
+      link.style.color = '#4f46e5';
+      link.style.fontWeight = '800';
+      link.textContent = '문제집 보관함으로 이동 →';
+      status.replaceChildren(text, link);
+    }
+    toolbar?.setAttribute('hidden', '');
+  }
+
+  function makePageHeader(title: string, isFirst: boolean): HTMLElement {
+    const head = document.createElement('header');
+    head.className = 'print-page-head';
+    const t = document.createElement('span');
+    t.className = 'print-page-head-title';
+    t.textContent = title;
+    head.append(t);
+
+    if (isFirst) {
+      const fields = document.createElement('span');
+      fields.className = 'print-page-head-fields';
+      fields.textContent = '날짜: ________  이름: ____________';
+      head.append(fields);
+    }
+    return head;
+  }
+
+  function makePageFooter(pageNum: number, totalPages: number): HTMLElement {
+    const foot = document.createElement('footer');
+    foot.className = 'print-page-foot';
+    const brand = document.createElement('span');
+    brand.textContent = 'HowLearn · howlearn.kr';
+    const pager = document.createElement('span');
+    pager.textContent = `${pageNum} / ${totalPages}`;
+    foot.append(brand, pager);
+    return foot;
+  }
+
+  function makeCoverPage(title: string, items: PrintMetaItem[]): HTMLElement {
+    const cover = document.createElement('section');
+    cover.className = 'print-page print-cover-page';
+    cover.setAttribute('aria-label', '표지');
+
+    const inner = document.createElement('div');
+    inner.className = 'print-cover-inner';
+
+    const hero = document.createElement('div');
+    hero.className = 'print-cover-hero';
+
+    const phrase = document.createElement('p');
+    phrase.className = 'print-cover-phrase';
+    const lines: Array<[string, string]> = [
+      ['개', '념별'],
+      ['새', '겨봐야 할'],
+      ['기', '출 문제'],
+    ];
+    for (const [accent, rest] of lines) {
+      if (phrase.childNodes.length > 0) phrase.append(document.createTextNode(' '));
+      const line = document.createElement('span');
+      line.className = 'print-cover-line';
+      const strong = document.createElement('strong');
+      strong.className = 'print-cover-accent';
+      strong.textContent = accent;
+      line.append(strong, document.createTextNode(rest));
+      phrase.append(line);
+    }
+
+    const heading = document.createElement('h1');
+    heading.className = 'print-cover-title';
+    heading.textContent = title;
+    hero.append(phrase, heading);
+
+    const stats = document.createElement('ul');
+    stats.className = 'print-cover-stats';
+    stats.setAttribute('aria-label', '문항 통계');
+
+    const appendStat = (label: string, count: number) => {
+      const row = document.createElement('li');
+      row.className = 'print-cover-stat';
+      const labelEl = document.createElement('span');
+      labelEl.className = 'print-cover-stat-label';
+      labelEl.textContent = label;
+      const valueEl = document.createElement('span');
+      valueEl.className = 'print-cover-stat-value';
+      valueEl.textContent = `${count}문항`;
+      row.append(labelEl, valueEl);
+      stats.append(row);
+    };
+
+    appendStat('전체 수록 문항', items.length);
+    for (const point of [2, 3, 4]) {
+      const count = items.filter((item) => item.pt === point).length;
+      if (count > 0) appendStat(`${point}점 문항`, count);
+    }
+
+    const footer = document.createElement('footer');
+    footer.className = 'print-cover-footer';
+    footer.textContent = 'HowLearn · howlearn.kr';
+
+    inner.append(hero, stats, footer);
+    cover.append(inner);
+    return cover;
+  }
+
+  async function renderSheet(rawIds: string[], title: string): Promise<void> {
+    if (!sheet) return;
+
+    const seen = new Set<string>();
+    const requestedIds = rawIds.filter((id) => {
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+
+    if (requestedIds.length === 0) {
+      showError('인쇄할 문항이 없습니다.');
+      return;
+    }
+
+    const sheetTitle = title.trim() || '문제집';
+
+    try {
+      if (status) {
+        status.removeAttribute('hidden');
+        status.textContent = '문제집 PDF를 준비하고 있습니다…';
+      }
+
+      const metaResponse = await fetch('/api/problems/meta.json', {
+        headers: { Accept: 'application/json' },
+      });
+      if (!metaResponse.ok) throw new Error(`meta: ${metaResponse.status}`);
+
+      const meta = (await metaResponse.json()) as { items: PrintMetaItem[] };
+      const byId = new Map(meta.items.map((item) => [item.id, item]));
+      const ordered = requestedIds
+        .map((id) => byId.get(id))
+        .filter((item): item is PrintMetaItem => Boolean(item));
+
+      if (ordered.length === 0) {
+        showError('요청한 문항을 찾지 못했습니다.');
+        return;
+      }
+
+      const pagesNeeded = [...new Set(ordered.map((item) => item.p))];
+      const htmlById = new Map<string, string>();
+      let completed = 0;
+
+      const pending = pagesNeeded.map(async (page) => {
+        const response = await fetch(`/api/problems/print/${page}.json`, {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`print page ${page}: ${response.status}`);
+
+        const chunk = (await response.json()) as PrintChunk;
+        for (const item of chunk.items) htmlById.set(item.id, item.html);
+
+        completed += 1;
+        if (status) {
+          status.textContent = `문제집 PDF를 준비하고 있습니다… (${completed}/${pagesNeeded.length})`;
+        }
+      });
+
+      await Promise.all(pending);
+
+      const problemPagesCount = Math.ceil(ordered.length / 2);
+      const fragment = document.createDocumentFragment();
+
+      // 표지는 항상 첫 번째 페이지에 배치합니다. (문제 페이지 번호에는 포함하지 않음)
+      fragment.append(makeCoverPage(sheetTitle, ordered));
+
+      for (let index = 0; index < ordered.length; index += 2) {
+        const pageNum = index / 2 + 1;
+        const page = document.createElement('section');
+        page.className = 'print-page';
+        page.setAttribute('aria-label', `${pageNum}페이지`);
+
+        const grid = document.createElement('div');
+        grid.className = 'print-page-grid';
+
+        const left = document.createElement('div');
+        left.className = 'print-col';
+        appendProblem(left, htmlById.get(ordered[index].id));
+
+        const right = document.createElement('div');
+        right.className = 'print-col';
+        if (ordered[index + 1]) {
+          appendProblem(right, htmlById.get(ordered[index + 1].id));
+        }
+
+        grid.append(left, right);
+        page.append(
+          makePageHeader(sheetTitle, pageNum === 1),
+          grid,
+          makePageFooter(pageNum, problemPagesCount)
+        );
+        fragment.append(page);
+      }
+
+      // 빠른 정답지 (옵션)
+      const answerPage = document.createElement('section');
+      answerPage.className = 'print-page print-answer-page';
+      answerPage.setAttribute('aria-label', '빠른 정답지');
+      answerPage.append(makePageHeader(`${sheetTitle} · 빠른 정답`, false));
+
+      const answerGrid = document.createElement('div');
+      answerGrid.className = 'print-answer-grid';
+      ordered.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'print-answer-item';
+        const label = document.createElement('span');
+        label.className = 'print-answer-label';
+        const exam = item.e === '수능' ? '수능' : `${item.m}월`;
+        label.textContent = `${idx + 1}. ${item.y} ${exam} ${item.n}번`;
+        const val = document.createElement('span');
+        val.className = 'print-answer-val';
+        val.textContent = item.ans || '-';
+        row.append(label, val);
+        answerGrid.append(row);
+      });
+      answerPage.append(answerGrid);
+      fragment.append(answerPage);
+
+      sheet.replaceChildren(fragment);
+      document.title = sheetTitle;
+      status?.setAttribute('hidden', '');
+
+      if (countLabel) {
+        const totalPoints = ordered.reduce((sum, item) => sum + item.pt, 0);
+        countLabel.textContent = `${ordered.length}문항 · 총 ${totalPoints}점 · ${problemPagesCount}쪽`;
+        if (ordered.length < requestedIds.length) {
+          countLabel.textContent += ` (${requestedIds.length - ordered.length}문항 제외됨)`;
+        }
+      }
+
+      await preparePrint({
+        auto,
+        root: sheet,
+        onReady: (report) => updateWarning(report.heavilyScaledCount, report.minScale),
+      });
+    } catch (error) {
+      console.error('[print] failed to render', error);
+      showError('문제집 PDF를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+  }
+
+  function appendProblem(column: HTMLElement, html: string | undefined): void {
+    if (!html) return;
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    column.append(template.content.cloneNode(true));
+  }
+</script>

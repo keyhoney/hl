@@ -4,7 +4,7 @@ import type { Problem } from '../types/mathProblem';
 
 const FEED_TITLE = 'HowLearn | 수능 수학 4점 기출 해설';
 const FEED_DESCRIPTION =
-  '수능 수학 4점 킬러·준킬러 문항의 정석 풀이, 스킬 숏컷, 단계별 힌트를 제공하는 HowLearn의 문항 피드입니다.';
+  '수능 수학 4점 킬러·준킬러 문항의 정석 풀이, 스킬 풀이, 그래프 풀이를 제공하는 HowLearn의 문항 피드입니다.';
 
 function escapeXml(value: string): string {
   return value
@@ -43,15 +43,18 @@ function getProblemDate(problem: Problem): Date {
 
 function buildDescription(problem: Problem): string {
   const body = truncate(toFeedText(problem.problemBody), 320);
-  const hint = truncate(toFeedText(problem.keyInsight), 180);
 
   return [
-    `${problem.examName} · ${problem.subject} · ${problem.unitName} · ${problem.concept}`,
+    [
+      problem.examName,
+      problem.subject,
+      problem.unitName,
+      ...problem.concepts,
+    ].join(' · '),
     `난이도 ${problem.difficulty}/5 · ${problem.points}점 · ${
       problem.answerType === 'mcq' ? '객관식' : '단답형'
-    } · 힌트 ${problem.hints.length}개 · 풀이 ${problem.solutions.length}개`,
+    } · 풀이 ${problem.solutions.length}개`,
     body,
-    hint ? `첫 힌트: ${hint}` : '',
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -74,7 +77,7 @@ export async function GET() {
         problem.examType,
         problem.subject,
         problem.unitName,
-        problem.concept,
+        ...problem.concepts,
       ];
 
       return [

@@ -1,0 +1,206 @@
+## 문제
+
+$0\leq x\leq 2\pi$에서 정의된 두 함수
+
+$$
+f(x)=\sin x,\quad g(x)=-k\cos x\quad(k>1)
+$$
+
+이 있다. 두 곡선 $y=f(x)$와 $y=g(x)$가 제1사분면에서 만나는 점을 $A$, 제4사분면에서 만나는 점을 $B$라 하자.
+
+점 $A$를 지나고 $x$축에 평행한 직선이 곡선 $y=g(x)$와 만나는 점 중 $A$가 아닌 점을 $C$라 하고, 점 $B$를 지나고 $x$축에 평행한 직선이 곡선 $y=g(x)$와 만나는 점 중 $B$가 아닌 점을 $D$라 하자.
+
+다음은
+
+$$
+(\text{삼각형 }CDB\text{의 넓이}):(\text{삼각형 }AOD\text{의 넓이})=14:5
+$$
+
+일 때, 상수 $k$의 값을 구하는 과정의 일부이다. (단, $O$는 원점이다.)
+
+> **보기**
+>
+> 두 곡선 $y=f(x)$와 $y=g(x)$는 그림과 같다.
+>
+> ![두 곡선과 점 A, B, C, D](/images/docx2mdx/270920-20261223-151931-467898/media/image1.webp)
+>
+> 점 $A$의 $x$좌표를 $a$라 하면 두 점 $B$, $D$의 좌표는 다음과 같다.
+>
+> $B(\boxed{\text{(가)}},-\sin a)$, $D(\boxed{\text{(나)}},-\sin a)$
+>
+> 삼각형 $CDB$의 넓이는
+>
+> $\dfrac{1}{2}\times\overline{DB}\times2\sin a$
+>
+> 이고,
+>
+> $(\text{삼각형 }AOD\text{의 넓이})=\dfrac{5}{14}\times(\text{삼각형 }CDB\text{의 넓이})$
+>
+> 이므로 $a=\boxed{\text{(다)}}$이다.
+>
+> 따라서 $k=-\tan(\boxed{\text{(다)}})$이다.
+
+위의 (가), (나)에 알맞은 식을 각각 $p(a)$, $q(a)$라 하고, (다)에 알맞은 수를 $\alpha$라 하자.
+
+$3\times\dfrac{p(\alpha)}{q(\alpha)}$의 값을 구하시오.
+
+[4점]
+
+## 풀이
+
+두 곡선 $y=f(x)$와 $y=g(x)$는 그림과 같아요.
+
+![두 곡선과 점 A, B, C, D](/images/docx2mdx/270920-20261223-151931-467898/media/image1.webp)
+
+두 곡선 $y=f(x)$와 $y=g(x)$의 교점의 $x$좌표는 방정식
+
+$$
+\sin x=-k\cos x
+$$
+
+즉,
+
+$$
+\tan x=-k
+$$
+
+의 해예요.
+
+따라서 점 $A$의 $x$좌표를 $a$라 하면 점 $B$의 $x$좌표는 $\pi+a$이므로 점 $B$의 좌표는
+
+$$
+B(\boxed{\pi+a},-\sin a)
+$$
+
+예요.
+
+한편 곡선 $y=g(x)=-k\cos x$는 직선 $x=\pi$에 대하여 대칭이에요.
+
+따라서 점 $B(\pi+a,-\sin a)$를 지나고 $x$축에 평행한 직선이 곡선 $y=g(x)$와 만나는 점 중 $B$가 아닌 점 $D$의 $x$좌표는
+
+$$
+2\pi-(\pi+a)=\pi-a
+$$
+
+이므로 점 $D$의 좌표는
+
+$$
+D(\boxed{\pi-a},-\sin a)
+$$
+
+예요.
+
+삼각형 $CDB$의 넓이는
+
+$$
+\frac{1}{2}\times\overline{DB}\times2\sin a
+$$
+
+이고,
+
+$$
+\overline{DB}=(\pi+a)-(\pi-a)=2a
+$$
+
+이므로
+
+$$
+\begin{aligned}
+\triangle CDB
+&=\frac{1}{2}\times2a\times2\sin a\\
+&=2a\sin a
+\end{aligned}
+$$
+
+예요.
+
+![삼각형 CDB와 AOD의 넓이](/images/docx2mdx/270920-20261223-151931-467898/media/image2.webp)
+
+한편 선분 $AD$의 중점의 좌표는
+
+$$
+\left(\frac{a+(\pi-a)}{2},\frac{\sin a+(-\sin a)}{2}\right)
+$$
+
+즉, $\left(\dfrac{\pi}{2},0\right)$이에요.
+
+따라서 선분 $AD$가 $x$축과 만나는 점을 $E\left(\dfrac{\pi}{2},0\right)$이라 하면
+
+$$
+\begin{aligned}
+\triangle AOD
+&=\triangle AOE+\triangle DOE\\
+&=\frac{1}{2}\times\overline{OE}\times\sin a
++\frac{1}{2}\times\overline{OE}\times\sin a\\
+&=\frac{1}{2}\times\frac{\pi}{2}\times\sin a
++\frac{1}{2}\times\frac{\pi}{2}\times\sin a\\
+&=\frac{1}{2}\pi\sin a
+\end{aligned}
+$$
+
+예요.
+
+이때
+
+$$
+\triangle AOD=\frac{5}{14}\times\triangle CDB
+$$
+
+이므로
+
+$$
+\frac{1}{2}\pi\sin a
+=\frac{5}{14}\times2a\sin a
+$$
+
+예요.
+
+$0<a<\pi$에서 $\sin a>0$이므로
+
+$$
+\frac{1}{2}\pi=\frac{5}{7}a
+$$
+
+따라서
+
+$$
+a=\boxed{\frac{7}{10}\pi}
+$$
+
+예요.
+
+그러므로
+
+$$
+k=-\tan\left(\frac{7}{10}\pi\right)
+$$
+
+이에요.
+
+**(가), (나), (다)에 들어갈 값**은 각각
+
+- (가) $\pi+a$
+- (나) $\pi-a$
+- (다) $\dfrac{7}{10}\pi$
+
+예요.
+
+즉,
+
+$$
+p(a)=\pi+a,\quad q(a)=\pi-a,\quad
+\alpha=\frac{7}{10}\pi
+$$
+
+이므로
+
+$$
+\begin{aligned}
+3\times\frac{p(\alpha)}{q(\alpha)}
+&=3\times\frac{\pi+\frac{7}{10}\pi}{\pi-\frac{7}{10}\pi}\\
+&=3\times\frac{\frac{17}{10}\pi}{\frac{3}{10}\pi}\\
+&=17
+\end{aligned}
+$$
+
+따라서 구하는 값은 $\boxed{17}$이에요.

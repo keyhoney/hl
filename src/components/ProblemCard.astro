@@ -17,33 +17,47 @@ const examLabel = examShortLabel(problem.examType, problem.month);
 const difficulty = Math.max(0, Math.min(5, problem.difficulty));
 ---
 
-<a
+<div
   {...rest}
-  href={href}
   data-problem-card
   data-problem-id={problem.id}
-  class="bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition-all rounded-xl p-5 cursor-pointer flex flex-col justify-between group focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-hidden"
-  aria-label={`${problem.year}학년도 ${problem.problemNumber}번 문항 상세 보기`}
+  class="group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white transition-all hover:border-indigo-400 hover:shadow-md"
 >
-  <div>
+  <a
+    href={href}
+    class="block rounded-t-xl p-5 pb-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+    aria-label={`${problem.year}학년도 ${examLabel} 수학 ${problem.problemNumber}번 문항 상세 보기`}
+  >
     {/* Year + problem number, difficulty */}
-    <div class="flex items-start justify-between gap-3 mb-2.5">
+    <div class="mb-2.5 flex items-start justify-between gap-3">
       <div class="min-w-0">
-        <h3 class="flex flex-wrap items-baseline gap-x-1.5 text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-700 transition-colors">
+        <h3 class="flex flex-wrap items-baseline gap-x-1.5 text-xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700">
           <span>{problem.year}학년도</span>
           <span>{examLabel}</span>
           <span class="text-indigo-600">{problem.problemNumber}번</span>
         </h3>
-        <p class="mt-1 text-[11px] font-semibold text-slate-400 line-clamp-1">
-          {problem.unitName} · {problem.concept}
+        <p class="mt-1 line-clamp-1 text-[11px] font-semibold text-slate-400">
+          {problem.unitName}
         </p>
+        {problem.concepts.length > 0 && (
+          <div class="mt-1.5 flex flex-wrap gap-1">
+            {problem.concepts.map((concept) => (
+              <span
+                class="max-w-full truncate rounded-md border border-indigo-100 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700"
+                title={concept}
+              >
+                {concept}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <span
         class="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-amber-200 bg-amber-50 px-2 py-1"
         title={`난이도 ${difficulty} / 5`}
       >
-        <span class="text-sm leading-none font-bold tracking-tighter text-amber-500" aria-hidden="true">
+        <span class="text-sm font-bold leading-none tracking-tighter text-amber-500" aria-hidden="true">
           {difficultyStars(difficulty)}
         </span>
         <span class="sr-only">난이도 {difficulty} / 5</span>
@@ -51,39 +65,38 @@ const difficulty = Math.max(0, Math.min(5, problem.difficulty));
     </div>
 
     {/* Subject / points badges */}
-    <div class="flex flex-wrap items-center gap-1.5 mb-3 text-xs">
-      <span class:list={['font-semibold px-2.5 py-1 rounded-md border', subjectStyle.bg, subjectStyle.text, subjectStyle.border]}>
+    <div class="mb-3 flex flex-wrap items-center gap-1.5 text-xs">
+      <span class:list={['rounded-md border px-2.5 py-1 font-semibold', subjectStyle.bg, subjectStyle.text, subjectStyle.border]}>
         {problem.subject}
       </span>
-      <span class="font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+      <span class="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-bold text-amber-700">
         {problem.points}점
       </span>
     </div>
 
     {/* Problem body preview */}
-    <div class="relative overflow-hidden bg-white border border-slate-200 rounded-lg p-3 mb-4">
-      <div class="flex items-center gap-1.5 mb-1.5 text-[11px] font-bold text-slate-500">
-        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500" aria-hidden="true"></span>
+    <div class="relative mb-4 overflow-hidden rounded-lg border border-slate-200 bg-white p-3">
+      <div class="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+        <span class="h-1.5 w-1.5 rounded-full bg-indigo-500" aria-hidden="true"></span>
         문제
       </div>
       <MdxContent
         content={problem.problemBody}
-        class="problem-card-preview text-xs text-slate-700 leading-relaxed"
+        class="problem-card-preview text-xs leading-relaxed text-slate-700"
       />
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-white via-white/85 to-transparent" aria-hidden="true"></div>
     </div>
-  </div>
+  </a>
 
-  <div>
+  <div class="p-5 pt-4">
     {/* Solution summary tags */}
-    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-1 text-slate-500 font-medium">
-        <span class="text-indigo-600 font-bold">{problem.hints.length}개 힌트</span>
-        <span>·</span>
-        <span>{problem.solutions.length}개 풀이</span>
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+      <div class="flex items-center gap-1 font-medium text-slate-500">
+        <span class="font-bold text-indigo-600">{problem.solutions.length}개 풀이</span>
+        <span data-progress-badge={problem.id} hidden class="ml-1 rounded px-1.5 py-0.5 text-[10px] font-bold"></span>
       </div>
 
-      <span class="text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md font-semibold text-[11px]">
+      <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-500">
         {problem.answerType === 'mcq' ? '객관식' : '단답형'}
       </span>
     </div>
@@ -91,22 +104,36 @@ const difficulty = Math.max(0, Math.min(5, problem.difficulty));
     {typeSummary.length > 0 && (
       <div class="mt-2 flex flex-wrap items-center gap-1 text-[11px] text-slate-500">
         {typeSummary.map((item) => (
-          <span class="inline-flex items-center gap-1 bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded">
-            <span class:list={['w-1.5 h-1.5 rounded-full', item.dotColor]} aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-1 rounded border border-slate-100 bg-slate-50 px-1.5 py-0.5">
+            <span class:list={['h-1.5 w-1.5 rounded-full', item.dotColor]} aria-hidden="true"></span>
             {item.shortLabel} {item.count}
           </span>
         ))}
       </div>
     )}
 
-    {/* Action Link */}
-    <div class="mt-3 flex items-center justify-end">
-      <span class="text-xs font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-        문제·힌트·풀이 보기 →
-      </span>
+    {/* Action Link + Cart */}
+    <div class="mt-3 flex items-center justify-between gap-2">
+      <a
+        href={href}
+        class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 transition-transform hover:translate-x-0.5 hover:text-indigo-800"
+      >
+        문제·풀이 보기 →
+      </a>
+      <button
+        type="button"
+        class="cart-add-btn"
+        data-cart-add
+        data-problem-id={problem.id}
+        data-add-label="현재 문제집에 담기"
+        data-remove-label="현재 문제집에서 빼기"
+        aria-pressed="false"
+      >
+        현재 문제집에 담기
+      </button>
     </div>
   </div>
-</a>
+</div>
 
 <style is:global>
   .problem-card-preview {

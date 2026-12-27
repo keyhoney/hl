@@ -4,7 +4,7 @@ import type { Problem } from '../../types/mathProblem';
  * 문항별 OG 이미지(정사각형 1200×1200)를 SVG 문자열로 렌더링합니다.
  *
  * 네이버 검색 미리보기는 정사각형 썸네일을 사용하므로,
- * 문항 정보·난이도·힌트 수·해설 수를 한 장에 담은 정사각형 이미지를 만듭니다.
+ * 문항 정보·난이도·배점·해설 수를 한 장에 담은 정사각형 이미지를 만듭니다.
  * 실제 이미지 변환(PNG/JPEG)은 `src/pages/og/[id].jpg.ts`에서 sharp로 처리합니다.
  */
 
@@ -126,10 +126,10 @@ export function renderProblemOgSvg(problem: Problem): string {
   const title = escapeXml(`수학 ${problem.problemNumber}번`);
   const subject = escapeXml(problem.subject);
   const unit = escapeXml(fitText(problem.unitName, 602, 30));
-  const concept = escapeXml(fitText(`· ${problem.concept}`, 602, 26));
+  const conceptText = problem.concepts.length > 0 ? `· ${problem.concepts.join(' · ')}` : '';
+  const concept = escapeXml(fitText(conceptText, 602, 26));
   const answerType = problem.answerType === 'mcq' ? '객관식' : '단답형';
   const points = `${problem.points}점`;
-  const hintCount = problem.hints.length;
   const solutionCount = problem.solutions.length;
   const difficulty = Math.max(1, Math.min(5, problem.difficulty));
   const dot = curvePoint(problem.subject);
@@ -237,7 +237,7 @@ export function renderProblemOgSvg(problem: Problem): string {
   <circle cx="${dot.x}" cy="${dot.y}" r="${pointHalo}" fill="${accent.main}" fill-opacity="0.18"/>
   <circle cx="${dot.x}" cy="${dot.y}" r="8" fill="${accent.main}"/>
 
-  <!-- 난이도·힌트·해설 -->
+  <!-- 난이도·배점·해설 -->
   <rect x="72" y="648" width="456" height="210" rx="26" fill="url(#statCard)" stroke="#ffffff" stroke-opacity="0.12"/>
   <rect x="552" y="648" width="264" height="210" rx="26" fill="url(#statCard)" stroke="#ffffff" stroke-opacity="0.12"/>
   <rect x="840" y="648" width="288" height="210" rx="26" fill="url(#statCard)" stroke="#ffffff" stroke-opacity="0.12"/>
@@ -248,10 +248,10 @@ export function renderProblemOgSvg(problem: Problem): string {
   <rect x="104" y="816" width="392" height="8" rx="4" fill="#ffffff" fill-opacity="0.1"/>
   <rect x="104" y="816" width="${difficultyBarWidth}" height="8" rx="4" fill="#fbbf24"/>
 
-  <text x="584" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#cbd5e1">힌트</text>
-  <text x="784" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#94a3b8">단계별</text>
-  <text x="584" y="810" font-family="${FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="#ffffff">${hintCount}<tspan font-size="28" font-weight="700" dx="8" fill="#cbd5e1">개</tspan></text>
-  <text x="584" y="840" font-family="${FONT}" font-size="17" font-weight="500" fill="#94a3b8">순서대로 확인</text>
+  <text x="584" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#cbd5e1">배점</text>
+  <text x="784" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#94a3b8">문항</text>
+  <text x="584" y="810" font-family="${FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="#ffffff">${problem.points}<tspan font-size="28" font-weight="700" dx="8" fill="#cbd5e1">점</tspan></text>
+  <text x="584" y="840" font-family="${FONT}" font-size="17" font-weight="500" fill="#94a3b8">기본 배점</text>
 
   <text x="872" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#cbd5e1">해설</text>
   <text x="1096" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#94a3b8">다각도</text>
@@ -263,6 +263,6 @@ export function renderProblemOgSvg(problem: Problem): string {
   <circle cx="78" cy="978" r="5" fill="${accent.main}"/>
   <text x="96" y="988" font-family="${FONT}" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#e2e8f0">정석부터 스킬까지, 한 문항을 여러 관점으로.</text>
   <text x="72" y="1102" font-family="${FONT}" font-size="22" font-weight="700" letter-spacing="0.5" fill="#94a3b8">howlearn.kr</text>
-  <text x="1128" y="1102" font-family="${FONT}" font-size="17" font-weight="600" text-anchor="end" fill="#64748b">단계별 힌트 · 상세 해설</text>
+  <text x="1128" y="1102" font-family="${FONT}" font-size="17" font-weight="600" text-anchor="end" fill="#64748b">다각도 풀이 · 상세 해설</text>
 </svg>`;
 }

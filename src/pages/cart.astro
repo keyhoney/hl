@@ -1,0 +1,828 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  noindex
+  title="문제집 보관함 | HowLearn"
+  description="여러 문제집을 만들고 문항을 나누어 담아 관리하세요."
+>
+  <div data-cart-page class="space-y-8">
+    <div class="flex flex-col gap-4 border-b border-slate-200 pb-5">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">LOCAL WORKBOOKS</p>
+        <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          문제집 보관함
+        </h1>
+        <p class="mt-1 max-w-2xl text-sm text-slate-500">
+          문제집을 여러 개 만들어 문항을 분류하고 A4 2단 PDF로 출력하세요. 모든 목록은 이 브라우저에만 저장됩니다.
+        </p>
+      </div>
+
+      {/* Workbook Management (separated into Current vs Create) */}
+      <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div class="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-[minmax(10rem,1fr)_minmax(10rem,1fr)_auto]">
+          <label class="text-xs font-bold text-slate-600">
+            현재 문제집
+            <select data-workbook-select class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"></select>
+          </label>
+          <label class="text-xs font-bold text-slate-600">
+            선택한 문제집 이름 수정
+            <input data-workbook-name maxlength="80" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700" />
+          </label>
+          <div class="flex items-end gap-2">
+            <button type="button" data-workbook-rename class="cart-action-btn">이름 저장</button>
+            <button type="button" data-workbook-delete class="cart-remove-btn">삭제</button>
+          </div>
+        </div>
+
+        <form data-workbook-create-form class="flex flex-col justify-between gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
+          <label class="text-xs font-bold text-indigo-900" for="new-workbook-name">새 문제집 만들기</label>
+          <div class="flex items-center gap-2">
+            <input id="new-workbook-name" data-workbook-new-name maxlength="80" placeholder="예: 2학기 중간 대비" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" />
+            <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700">
+              추가
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Status + Summary + Backup Controls */}
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span class="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-indigo-700">
+            <span data-cart-page-count>0</span>문항
+          </span>
+          <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-slate-600">
+            총 <span data-cart-total-points>0</span>점
+          </span>
+          <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-slate-600">
+            평균 난이도 <span data-cart-avg-diff>-</span>
+          </span>
+          <span data-workbook-status aria-live="polite" class="font-semibold text-slate-500"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-export-json class="cart-action-btn">JSON 백업</button>
+          <label class="cart-action-btn cursor-pointer">
+            가져오기
+            <input type="file" accept="application/json,.json" data-import-json class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <section data-cart-bulk class="space-y-4 rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4 sm:p-5">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">교육과정 분류로 문항 일괄 담기</h2>
+        <p class="mt-1 text-xs text-slate-500">
+          과목부터 차례로 고르세요. 선택한 단계까지만 지정하면 그 범위의 문항을 한 번에 담습니다.
+        </p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <label class="text-xs font-bold text-slate-600">
+          과목
+          <select data-bulk-filter="subject" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
+            <option value="">과목 선택</option>
+          </select>
+        </label>
+        <label class="text-xs font-bold text-slate-600">
+          단원
+          <select data-bulk-filter="chapter" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
+            <option value="">전체 단원</option>
+          </select>
+        </label>
+        <label class="text-xs font-bold text-slate-600">
+          소단원
+          <select data-bulk-filter="subChapter" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
+            <option value="">전체 소단원</option>
+          </select>
+        </label>
+        <label class="text-xs font-bold text-slate-600">
+          개념 태그
+          <select data-bulk-filter="concept" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
+            <option value="">전체 개념 태그</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex flex-col gap-3 border-t border-indigo-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+        <p data-bulk-count aria-live="polite" class="text-xs font-semibold text-slate-600">문항 분류를 불러오는 중…</p>
+        <button
+          type="button"
+          data-bulk-add
+          disabled
+          class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          선택한 범위 문항 담기
+        </button>
+      </div>
+      <p data-bulk-status aria-live="polite" class="text-xs font-semibold text-indigo-700"></p>
+    </section>
+
+    <div data-cart-loading class="flex items-center justify-center rounded-2xl border border-slate-200 bg-white py-16 text-sm font-semibold text-slate-500">
+      문항 정보를 불러오는 중…
+    </div>
+
+    <div data-cart-empty hidden class="rounded-2xl border border-slate-200 bg-white p-12 text-center">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-500" aria-hidden="true">
+        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <h2 class="mt-4 text-lg font-extrabold text-slate-900">아직 담은 문항이 없습니다.</h2>
+      <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
+        위의 분류 선택에서 문항을 한 번에 담거나, 문항 검색에서 원하는 문항만 골라 담아 보세요.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <a href="/problems" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-700">
+          문항 둘러보기
+        </a>
+        <a href="/" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50">
+          개념과 난이도 둘러보기
+        </a>
+      </div>
+    </div>
+
+    <div data-cart-content hidden class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold text-slate-600">정렬</span>
+          <button type="button" data-sort-btn="newest" class="cart-action-btn">최신순</button>
+          <button type="button" data-sort-btn="curriculum" class="cart-action-btn">개념순</button>
+          <button type="button" data-sort-btn="difficulty" class="cart-action-btn">난이도순</button>
+          <button type="button" data-sort-btn="reverse" class="cart-action-btn">역순</button>
+        </div>
+        <p>⠿ 손잡이를 끌어 순서 변경 · PDF 순서: 좌 → 우</p>
+      </div>
+
+      <ol data-cart-list class="space-y-2.5" aria-label="담은 문항 목록"></ol>
+
+      <div class="sticky bottom-4 z-20 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+        <div class="text-xs font-semibold text-slate-500">
+          <span data-cart-footer-count>0</span>문항 ·
+          <span data-cart-footer-pages>0</span>페이지 분량 (빠른 정답지 별도)
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-cart-clear class="cart-action-btn">
+            전체 비우기
+          </button>
+          <button
+            type="button"
+            data-cart-download
+            class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+            disabled
+          >
+            현재 문제집 인쇄 / PDF 저장 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    ACTIVE_WORKBOOK_STORAGE_KEY,
+    CART_EVENT,
+    addManyToCartWithReport,
+    createWorkbook,
+    deleteWorkbook,
+    getActiveWorkbookId,
+    readCart,
+    readWorkbooks,
+    renameWorkbook,
+    setActiveWorkbook,
+    WORKBOOKS_STORAGE_KEY,
+    writeCart,
+  } from '../utils/cartClient';
+  import { ALL_SUBJECTS } from '../utils/routes';
+
+  interface CartMetaItem {
+    id: string;
+    p: number;
+    y: number;
+    m: number;
+    e: string;
+    s: string;
+    n: number;
+    d: number;
+    pt: number;
+    ch: string;
+    co: number;
+    so: number;
+    u: string;
+    sc: string;
+    /** 개념 태그 목록 */
+    c: string[];
+  }
+
+  const SUBJECT_ORDER = new Map<string, number>(
+    ALL_SUBJECTS.map((subject, index) => [subject, index])
+  );
+
+  const root = document.querySelector<HTMLElement>('[data-cart-page]');
+  if (root) {
+    const loading = root.querySelector<HTMLElement>('[data-cart-loading]');
+    const empty = root.querySelector<HTMLElement>('[data-cart-empty]');
+    const content = root.querySelector<HTMLElement>('[data-cart-content]');
+    const list = root.querySelector<HTMLOListElement>('[data-cart-list]');
+    const pageCount = root.querySelector<HTMLElement>('[data-cart-page-count]');
+    const totalPointsEl = root.querySelector<HTMLElement>('[data-cart-total-points]');
+    const avgDiffEl = root.querySelector<HTMLElement>('[data-cart-avg-diff]');
+    const footerCount = root.querySelector<HTMLElement>('[data-cart-footer-count]');
+    const footerPages = root.querySelector<HTMLElement>('[data-cart-footer-pages]');
+    const download = root.querySelector<HTMLButtonElement>('[data-cart-download]');
+    const clearButton = root.querySelector<HTMLButtonElement>('[data-cart-clear]');
+    const exportBtn = root.querySelector<HTMLButtonElement>('[data-export-json]');
+    const importInput = root.querySelector<HTMLInputElement>('[data-import-json]');
+    const workbookSelect = root.querySelector<HTMLSelectElement>('[data-workbook-select]');
+    const workbookName = root.querySelector<HTMLInputElement>('[data-workbook-name]');
+    const workbookNewName = root.querySelector<HTMLInputElement>('[data-workbook-new-name]');
+    const workbookCreateForm = root.querySelector<HTMLFormElement>('[data-workbook-create-form]');
+    const workbookRename = root.querySelector<HTMLButtonElement>('[data-workbook-rename]');
+    const workbookDelete = root.querySelector<HTMLButtonElement>('[data-workbook-delete]');
+    const workbookStatus = root.querySelector<HTMLElement>('[data-workbook-status]');
+    const bulkSubject = root.querySelector<HTMLSelectElement>('[data-bulk-filter="subject"]');
+    const bulkChapter = root.querySelector<HTMLSelectElement>('[data-bulk-filter="chapter"]');
+    const bulkSubChapter = root.querySelector<HTMLSelectElement>('[data-bulk-filter="subChapter"]');
+    const bulkConcept = root.querySelector<HTMLSelectElement>('[data-bulk-filter="concept"]');
+    const bulkCount = root.querySelector<HTMLElement>('[data-bulk-count]');
+    const bulkAdd = root.querySelector<HTMLButtonElement>('[data-bulk-add]');
+    const bulkStatus = root.querySelector<HTMLElement>('[data-bulk-status]');
+
+    let ids: string[] = readCart();
+    let byId = new Map<string, CartMetaItem>();
+    let draggingId: string | null = null;
+
+    const setStatus = (msg: string) => {
+      if (workbookStatus) workbookStatus.textContent = msg;
+    };
+
+    const reportStorageError = (error: unknown) => {
+      console.error('[cart] failed to save workbook', error);
+      setStatus('브라우저에 저장하지 못했습니다. 저장 공간을 확인해 주세요.');
+    };
+
+    function renderWorkbookControls(): void {
+      if (!workbookSelect) return;
+      const workbooks = readWorkbooks();
+      const activeId = getActiveWorkbookId();
+      workbookSelect.replaceChildren(
+        ...workbooks.map((workbook) =>
+          new Option(`${workbook.name} (${workbook.ids.length}문항)`, workbook.id)
+        )
+      );
+      workbookSelect.value = activeId;
+      if (workbookName) {
+        workbookName.value =
+          workbooks.find((workbook) => workbook.id === activeId)?.name ?? '';
+      }
+      if (workbookDelete) workbookDelete.disabled = workbooks.length <= 1;
+    }
+
+    const examLabel = (item: CartMetaItem): string =>
+      item.e === '수능' ? `${item.y}학년도 수능` : `${item.y}학년도 ${item.m}월 모평`;
+
+    function commit(next: string[]): void {
+      try {
+        writeCart(next);
+        ids = readCart();
+        renderWorkbookControls();
+        renderList();
+      } catch (error) {
+        reportStorageError(error);
+      }
+    }
+
+    function renderList(): void {
+      if (!list) return;
+
+      const items = ids
+        .map((id) => byId.get(id))
+        .filter((item): item is CartMetaItem => Boolean(item));
+
+      const totalPoints = items.reduce((sum, item) => sum + item.pt, 0);
+      const avgDiff =
+        items.length > 0
+          ? (items.reduce((sum, item) => sum + item.d, 0) / items.length).toFixed(1)
+          : '-';
+
+      if (pageCount) pageCount.textContent = String(items.length);
+      if (totalPointsEl) totalPointsEl.textContent = String(totalPoints);
+      if (avgDiffEl) avgDiffEl.textContent = avgDiff;
+      if (footerCount) footerCount.textContent = String(items.length);
+      if (footerPages) footerPages.textContent = String(Math.ceil(items.length / 2));
+
+      empty?.toggleAttribute('hidden', items.length > 0);
+      content?.toggleAttribute('hidden', items.length === 0);
+      loading?.setAttribute('hidden', '');
+
+      if (download) download.disabled = items.length === 0;
+
+      if (items.length === 0) {
+        list.replaceChildren();
+        return;
+      }
+
+      list.replaceChildren(...items.map((item, index) => createRow(item, index, items.length)));
+    }
+
+    function setBulkOptions(
+      select: HTMLSelectElement | null,
+      placeholder: string,
+      options: { value: string; label: string }[],
+      enabled: boolean
+    ): void {
+      if (!select) return;
+      const selected = select.value;
+      select.replaceChildren(
+        new Option(placeholder, ''),
+        ...options.map((option) => new Option(option.label, option.value))
+      );
+      select.value = options.some((option) => option.value === selected) ? selected : '';
+      select.disabled = !enabled;
+    }
+
+    function matchingBulkItems(): CartMetaItem[] {
+      return [...byId.values()].filter((item) =>
+        (!bulkSubject?.value || item.s === bulkSubject.value) &&
+        (!bulkChapter?.value || item.ch === bulkChapter.value) &&
+        (!bulkSubChapter?.value || item.sc === bulkSubChapter.value) &&
+        (!bulkConcept?.value || (item.c ?? []).includes(bulkConcept.value))
+      );
+    }
+
+    function renderBulkFilters(): void {
+      const items = [...byId.values()];
+      const subjectOptions = [...new Set(items.map((item) => item.s))]
+        .sort((a, b) => (SUBJECT_ORDER.get(a) ?? 99) - (SUBJECT_ORDER.get(b) ?? 99))
+        .map((value) => ({ value, label: value }));
+      setBulkOptions(bulkSubject, '과목 선택', subjectOptions, items.length > 0);
+
+      const subjectItems = items.filter((item) => item.s === bulkSubject?.value);
+      const chapterOptions = [...new Map(
+        subjectItems.map((item) => [item.ch, { value: item.ch, label: item.u || item.ch, order: item.co }])
+      ).values()]
+        .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'ko'))
+        .map(({ value, label }) => ({ value, label }));
+      setBulkOptions(bulkChapter, '전체 단원', chapterOptions, Boolean(bulkSubject?.value));
+
+      const chapterItems = subjectItems.filter((item) => item.ch === bulkChapter?.value);
+      const subChapterOptions = [...new Map(
+        chapterItems.map((item) => [item.sc, { value: item.sc, label: item.sc || '분류 미정', order: item.so }])
+      ).values()]
+        .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'ko'))
+        .map(({ value, label }) => ({ value, label }));
+      setBulkOptions(bulkSubChapter, '전체 소단원', subChapterOptions, Boolean(bulkChapter?.value));
+
+      const subChapterItems = chapterItems.filter((item) => item.sc === bulkSubChapter?.value);
+      const conceptOptions = [
+        ...new Set(
+          subChapterItems.flatMap((item) => (item.c && item.c.length > 0 ? item.c : ['']))
+        ),
+      ]
+        .sort((a, b) => a.localeCompare(b, 'ko'))
+        .map((value) => ({ value, label: value || '분류 미정' }));
+      setBulkOptions(bulkConcept, '전체 개념 태그', conceptOptions, Boolean(bulkSubChapter?.value));
+
+      const matches = matchingBulkItems();
+      if (bulkCount) {
+        bulkCount.textContent = bulkSubject?.value
+          ? `현재 선택 범위에 ${matches.length}개 문항이 있습니다.`
+          : '과목을 선택하면 해당 문항 수를 확인할 수 있습니다.';
+      }
+      if (bulkAdd) bulkAdd.disabled = !bulkSubject?.value || matches.length === 0;
+    }
+
+    bulkSubject?.addEventListener('change', () => {
+      if (bulkChapter) bulkChapter.value = '';
+      if (bulkSubChapter) bulkSubChapter.value = '';
+      if (bulkConcept) bulkConcept.value = '';
+      renderBulkFilters();
+    });
+    bulkChapter?.addEventListener('change', () => {
+      if (bulkSubChapter) bulkSubChapter.value = '';
+      if (bulkConcept) bulkConcept.value = '';
+      renderBulkFilters();
+    });
+    bulkSubChapter?.addEventListener('change', () => {
+      if (bulkConcept) bulkConcept.value = '';
+      renderBulkFilters();
+    });
+    bulkConcept?.addEventListener('change', renderBulkFilters);
+
+    bulkAdd?.addEventListener('click', () => {
+      const matches = matchingBulkItems();
+      if (matches.length === 0) return;
+      bulkAdd.disabled = true;
+      if (bulkStatus) bulkStatus.textContent = '문항을 문제집에 담는 중…';
+
+      try {
+        const report = addManyToCartWithReport(matches.map((item) => item.id));
+        ids = report.ids;
+        renderWorkbookControls();
+        renderList();
+        if (bulkStatus) {
+          if (report.skippedLimit > 0) {
+            bulkStatus.textContent = `${report.added}문항을 담았습니다. (문제집 최대 500문항 제한으로 ${report.skippedLimit}문항 제외)`;
+          } else if (report.added > 0) {
+            bulkStatus.textContent = `현재 문제집에 ${report.added}개 문항을 담았습니다.`;
+          } else {
+            bulkStatus.textContent = '선택한 범위의 문항은 이미 현재 문제집에 모두 담겨 있습니다.';
+          }
+        }
+      } catch (error) {
+        console.error('[cart] failed to add curriculum group to workbook', error);
+        if (bulkStatus) bulkStatus.textContent = '문항을 담지 못했습니다. 저장 공간을 확인해 주세요.';
+      } finally {
+        renderBulkFilters();
+      }
+    });
+
+    // 정렬 버튼
+    root.querySelectorAll<HTMLButtonElement>('[data-sort-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.sortBtn;
+        const items = ids
+          .map((id) => byId.get(id))
+          .filter((item): item is CartMetaItem => Boolean(item));
+        if (items.length <= 1) return;
+
+        if (mode === 'newest') {
+          items.sort((a, b) => b.y - a.y || b.m - a.m || a.n - b.n);
+        } else if (mode === 'curriculum') {
+          items.sort(
+            (a, b) =>
+              (SUBJECT_ORDER.get(a.s) ?? 99) - (SUBJECT_ORDER.get(b.s) ?? 99) ||
+              a.co - b.co ||
+              a.u.localeCompare(b.u, 'ko') ||
+              a.so - b.so ||
+              a.sc.localeCompare(b.sc, 'ko') ||
+              (a.c ?? []).join(' · ').localeCompare((b.c ?? []).join(' · '), 'ko') ||
+              b.y - a.y ||
+              b.m - a.m ||
+              a.n - b.n
+          );
+        } else if (mode === 'difficulty') {
+          items.sort((a, b) => b.d - a.d || b.pt - a.pt || b.y - a.y || a.n - b.n);
+        } else if (mode === 'reverse') {
+          items.reverse();
+        }
+        commit(items.map((item) => item.id));
+        setStatus('문제집 문항 순서를 정렬했습니다.');
+      });
+    });
+
+    // JSON 백업 내보내기 / 가져오기
+    exportBtn?.addEventListener('click', () => {
+      const payload = JSON.stringify(
+        {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          workbooks: readWorkbooks(),
+        },
+        null,
+        2
+      );
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `howlearn-workbooks-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      setStatus('문제집 백업 파일을 내려받았습니다.');
+    });
+
+    importInput?.addEventListener('change', async () => {
+      const file = importInput.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text) as { workbooks?: { name?: string; ids?: string[] }[] };
+        const incoming = Array.isArray(data.workbooks) ? data.workbooks : [];
+        let createdCount = 0;
+        for (const wb of incoming) {
+          if (typeof wb?.name !== 'string' || !Array.isArray(wb.ids)) continue;
+          const created = createWorkbook(wb.name);
+          if (!created) break;
+          addManyToCartWithReport(wb.ids);
+          createdCount += 1;
+        }
+        ids = readCart();
+        renderWorkbookControls();
+        renderList();
+        setStatus(
+          createdCount > 0
+            ? `${createdCount}개 문제집을 가져왔습니다.`
+            : '가져올 수 있는 유효한 문제집이 없습니다.'
+        );
+      } catch {
+        setStatus('백업 파일을 읽지 못했습니다. JSON 형식을 확인해 주세요.');
+      } finally {
+        importInput.value = '';
+      }
+    });
+
+    function createRow(item: CartMetaItem, index: number, total: number): HTMLLIElement {
+      const row = document.createElement('li');
+      row.className = 'cart-row';
+      row.draggable = true;
+      row.dataset.cartItem = '';
+      row.dataset.id = item.id;
+
+      const handle = document.createElement('span');
+      handle.className = 'cart-drag-handle';
+      handle.textContent = '⠿';
+      handle.title = '드래그하여 순서 변경';
+      handle.setAttribute('aria-hidden', 'true');
+
+      const order = document.createElement('span');
+      order.className = 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-600';
+      order.textContent = String(index + 1);
+      order.setAttribute('aria-hidden', 'true');
+
+      const main = document.createElement('div');
+      main.className = 'min-w-0 flex-1';
+
+      const top = document.createElement('div');
+      top.className = 'flex flex-wrap items-baseline gap-x-2 gap-y-1';
+
+      const link = document.createElement('a');
+      link.href = `/problem/${item.id}`;
+      link.className = 'text-sm font-extrabold tracking-tight text-slate-900 transition-colors hover:text-indigo-700';
+      link.textContent = `${examLabel(item)} ${item.n}번`;
+      link.draggable = false;
+
+      const subject = document.createElement('span');
+      subject.className = 'rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-bold text-slate-600';
+      subject.textContent = item.s;
+
+      const points = document.createElement('span');
+      points.className = 'rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700';
+      points.textContent = `${item.pt}점`;
+
+      top.append(link, subject, points);
+
+      const meta = document.createElement('p');
+      meta.className = 'mt-1 line-clamp-1 text-[11px] font-medium text-slate-500';
+      meta.textContent = [item.u, item.sc, ...(item.c ?? [])].filter(Boolean).join(' · ');
+
+      main.append(top, meta);
+
+      const controls = document.createElement('div');
+      controls.className = 'ml-auto flex shrink-0 items-center gap-1';
+
+      const up = document.createElement('button');
+      up.type = 'button';
+      up.className = 'cart-action-btn';
+      up.dataset.cartMove = 'up';
+      up.setAttribute('aria-label', `${examLabel(item)} ${item.n}번을 위로 이동`);
+      up.textContent = '↑';
+      up.disabled = index === 0;
+
+      const down = document.createElement('button');
+      down.type = 'button';
+      down.className = 'cart-action-btn';
+      down.dataset.cartMove = 'down';
+      down.setAttribute('aria-label', `${examLabel(item)} ${item.n}번을 아래로 이동`);
+      down.textContent = '↓';
+      down.disabled = index === total - 1;
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'cart-remove-btn';
+      remove.dataset.cartRemove = '';
+      remove.setAttribute('aria-label', `${examLabel(item)} ${item.n}번을 문제집에서 삭제`);
+      remove.textContent = '삭제';
+
+      controls.append(up, down, remove);
+      row.append(handle, order, main, controls);
+      return row;
+    }
+
+    list?.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const row = target.closest<HTMLElement>('[data-cart-item]');
+      if (!row) return;
+      const id = row.dataset.id;
+      if (!id) return;
+
+      if (target.closest('[data-cart-remove]')) {
+        commit(ids.filter((item) => item !== id));
+        return;
+      }
+
+      const move = target.closest<HTMLElement>('[data-cart-move]');
+      if (!move) return;
+
+      const current = ids.indexOf(id);
+      if (current < 0) return;
+      const destination = move.dataset.cartMove === 'up' ? current - 1 : current + 1;
+      if (destination < 0 || destination >= ids.length) return;
+
+      const next = [...ids];
+      next.splice(current, 1);
+      next.splice(destination, 0, id);
+      commit(next);
+    });
+
+    list?.addEventListener('dragstart', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const row = target.closest<HTMLElement>('[data-cart-item]');
+      if (!row) return;
+
+      draggingId = row.dataset.id ?? null;
+      if (!draggingId) return;
+
+      row.setAttribute('data-dragging', 'true');
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', draggingId);
+      }
+    });
+
+    list?.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const row = target.closest<HTMLElement>('[data-cart-item]');
+
+      list.querySelectorAll<HTMLElement>('[data-drag-over]').forEach((element) => {
+        element.removeAttribute('data-drag-over');
+      });
+
+      if (row && row.dataset.id !== draggingId) {
+        const rect = row.getBoundingClientRect();
+        const after = event.clientY > rect.top + rect.height / 2;
+        row.setAttribute('data-drag-over', after ? 'after' : 'before');
+      }
+    });
+
+    list?.addEventListener('drop', (event) => {
+      event.preventDefault();
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const row = target.closest<HTMLElement>('[data-cart-item]');
+      if (!row) {
+        cleanupDrag();
+        return;
+      }
+      const targetId = row.dataset.id;
+
+      if (!draggingId || !targetId || draggingId === targetId) {
+        cleanupDrag();
+        return;
+      }
+
+      const rect = row.getBoundingClientRect();
+      const after = event.clientY > rect.top + rect.height / 2;
+
+      const next = ids.filter((id) => id !== draggingId);
+      const targetIndex = next.indexOf(targetId);
+      if (targetIndex < 0) {
+        cleanupDrag();
+        return;
+      }
+
+      next.splice(targetIndex + (after ? 1 : 0), 0, draggingId);
+      cleanupDrag();
+      commit(next);
+    });
+
+    list?.addEventListener('dragend', cleanupDrag);
+
+    function cleanupDrag(): void {
+      draggingId = null;
+      list?.querySelectorAll<HTMLElement>('[data-dragging], [data-drag-over]').forEach((element) => {
+        element.removeAttribute('data-dragging');
+        element.removeAttribute('data-drag-over');
+      });
+    }
+
+    // URL 길이 한계를 피하기 위해 워크북 ID로 인쇄 페이지를 엽니다.
+    download?.addEventListener('click', () => {
+      if (ids.length === 0) return;
+      const activeId = encodeURIComponent(getActiveWorkbookId());
+      const url = `/print?book=${activeId}&auto=1`;
+      const opened = window.open(url, '_blank');
+      if (!opened) window.location.href = url;
+    });
+
+    clearButton?.addEventListener('click', () => {
+      if (ids.length === 0) return;
+      if (!window.confirm('현재 문제집의 문항을 모두 비울까요?')) return;
+      commit([]);
+    });
+
+    workbookSelect?.addEventListener('change', () => {
+      if (!workbookSelect.value) return;
+      try {
+        if (!setActiveWorkbook(workbookSelect.value)) return;
+        ids = readCart();
+        renderWorkbookControls();
+        renderList();
+        setStatus('문제집을 전환했습니다.');
+      } catch (error) {
+        reportStorageError(error);
+      }
+    });
+
+    workbookRename?.addEventListener('click', () => {
+      const activeId = getActiveWorkbookId();
+      try {
+        if (!workbookName || !renameWorkbook(activeId, workbookName.value)) {
+          setStatus('문제집 이름을 입력해 주세요.');
+          return;
+        }
+        renderWorkbookControls();
+        setStatus('문제집 이름을 저장했습니다.');
+      } catch (error) {
+        reportStorageError(error);
+      }
+    });
+
+    workbookCreateForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      try {
+        const created = createWorkbook(workbookNewName?.value ?? '');
+        if (!created) {
+          setStatus('이름을 입력하거나 문제집 개수 제한(50개)을 확인해 주세요.');
+          return;
+        }
+        if (workbookNewName) workbookNewName.value = '';
+        ids = readCart();
+        renderWorkbookControls();
+        renderList();
+        setStatus(`${created.name} 문제집을 만들었습니다.`);
+      } catch (error) {
+        reportStorageError(error);
+      }
+    });
+
+    workbookDelete?.addEventListener('click', () => {
+      if (readWorkbooks().length <= 1) return;
+      if (!window.confirm('현재 문제집과 담긴 문항을 삭제할까요?')) return;
+      try {
+        if (!deleteWorkbook(getActiveWorkbookId())) return;
+        ids = readCart();
+        renderWorkbookControls();
+        renderList();
+        setStatus('문제집을 삭제했습니다.');
+      } catch (error) {
+        reportStorageError(error);
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (
+        event.key !== WORKBOOKS_STORAGE_KEY &&
+        event.key !== ACTIVE_WORKBOOK_STORAGE_KEY &&
+        event.key !== null
+      ) return;
+      ids = readCart();
+      renderWorkbookControls();
+      renderList();
+    });
+    window.addEventListener(CART_EVENT, () => {
+      ids = readCart();
+      renderWorkbookControls();
+      renderList();
+    });
+
+    async function init(): Promise<void> {
+      try {
+        const response = await fetch('/api/problems/meta.json', {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`meta: ${response.status}`);
+
+        const data = (await response.json()) as { items: CartMetaItem[] };
+        byId = new Map(data.items.map((item) => [item.id, item]));
+        const currentIds = readCart();
+        const known = currentIds.filter((id) => byId.has(id));
+        if (known.length !== currentIds.length) {
+          writeCart(known);
+        }
+        ids = known;
+        renderWorkbookControls();
+        renderBulkFilters();
+        renderList();
+      } catch (error) {
+        console.error('[cart] failed to load meta', error);
+        if (loading) {
+          loading.textContent = '문항 정보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        }
+      }
+    }
+
+    void init();
+  }
+</script>

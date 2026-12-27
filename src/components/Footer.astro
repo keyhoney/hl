@@ -4,6 +4,9 @@ import Brand from './Brand.astro';
 const contentLinks = [
   { label: '홈페이지', href: '/' },
   { label: '문항 검색 및 전체 목록', href: '/problems' },
+  { label: '문제집 보관함', href: '/cart' },
+  { label: '문제집 PDF 출력', href: '/print' },
+  { label: '전체 문항 문제집 PDF', href: '/print/all' },
   { label: 'RSS 피드', href: '/rss.xml' },
 ];
 
@@ -14,7 +17,7 @@ const policyLinks = [
 ];
 ---
 
-<footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-20">
+<footer data-site-chrome class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       {/* Brand Col */}
@@ -23,7 +26,7 @@ const policyLinks = [
           <Brand tone="dark" size="sm" />
         </div>
         <p class="text-xs text-slate-400 leading-relaxed max-w-md mb-4">
-          수능 수학 4점 킬러 및 준킬러 문항에 대해 교과서적 정석 풀이, 시험장 스킬 숏컷, 단계별 힌트를 아우르는 다각도 해법 교육 콘텐츠 플랫폼입니다.
+          평가원 수능·모의평가 수학 기출 전 문항에 대해 정석 풀이, 스킬 풀이, 그래프 풀이, 맞춤형 A4 2단 문제집 PDF 제작을 지원하는 무료 학습 아카이브입니다.
         </p>
       </div>
 

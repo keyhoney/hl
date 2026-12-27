@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AdSlot from '../../components/AdSlot.astro';
 import MdxContent from '../../components/MdxContent.astro';
 import { getAdjacentProblems, getProblems } from '../../data/problems';
 import type { Problem } from '../../types/mathProblem';
-import { difficultyStars, getSubjectBadgeStyle } from '../../utils/mathHelpers';
+import {
+  difficultyStars,
+  examShortLabel,
+  getSolutionBadgeStyle,
+  getSubjectBadgeStyle,
+} from '../../utils/mathHelpers';
 import { orderSolutions, summarizeSolutionTypes } from '../../utils/solutions';
 
 export async function getStaticPaths() {
@@ -29,16 +33,47 @@ const examLabel =
   problem.examType === '수능'
     ? `${problem.year}학년도 수능`
     : `${problem.year}학년도 ${problem.month}월 모평`;
+const shortExam = examShortLabel(problem.examType, problem.month);
 const solutionLabel = solutionCount === 1 ? '상세 해설' : `${solutionCount}가지 해설`;
-const pageTitle = `${examLabel} 수학 ${problem.problemNumber}번 단계별 힌트 및 ${solutionLabel}`;
+const pageTitle = `${examLabel} 수학 ${problem.problemNumber}번 ${solutionLabel}`;
 const ogImage = `/og/${problem.id}.jpg`;
-const ogImageAlt = `${examLabel} 수학 ${problem.problemNumber}번 문항 정보 · 난이도 ${problem.difficulty}/5 · 힌트 ${problem.hints.length}개 · 해설 ${solutionCount}개`;
+const ogImageAlt = `${examLabel} 수학 ${problem.problemNumber}번 문항 정보 · 난이도 ${problem.difficulty}/5 · 해설 ${solutionCount}개`;
 const { previous, next } = await getAdjacentProblems(problem.id);
+
+const problemRefText = `${examLabel} 수학 ${problem.problemNumber}번`;
+const contactHref = `/contact?${new URLSearchParams({
+  category: '오류제보',
+  problemRef: problemRefText,
+}).toString()}`;
+const singlePrintHref = `/print?${new URLSearchParams({
+  ids: problem.id,
+  title: problemRefText,
+}).toString()}`;
+const conceptFilterHref = (concept: string) =>
+  `/problems?${new URLSearchParams({
+    subject: problem.subject,
+    chapter: problem.chapter,
+    subChapter: problem.subChapter,
+    concept,
+  }).toString()}`;
+
+const RELATED_INITIAL = 6;
+const initialRelated = problem.related.slice(0, RELATED_INITIAL);
+const extraRelated = problem.related.slice(RELATED_INITIAL);
+
+const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
+  const trimmed = rawTitle.trim();
+  if (!trimmed) return '';
+  // "정석 풀이 1", "스킬 풀이 2" 같은 자동 생성 기본 제목은 중복 표시하지 않습니다.
+  if (/^(정석|스킬|그래프|함정)\s*(풀이|포인트)?\s*\d*$/.test(trimmed)) return '';
+  if (trimmed === displayLabel) return '';
+  return trimmed;
+};
 ---
 
 <BaseLayout
   title={pageTitle}
-  description={`${examLabel} 수학 ${problem.problemNumber}번 문항의 ${problem.hints.length}개 단계별 힌트와 ${solutionLabel}을 확인하세요.`}
+  description={`${examLabel} 수학 ${problem.problemNumber}번 문항의 ${solutionLabel}을 확인하세요.`}
   ogType="article"
   ogImage={ogImage}
   ogImageType="image/jpeg"
@@ -47,39 +82,39 @@ const { previous, next } = await getAdjacentProblems(problem.id);
   ogImageAlt={ogImageAlt}
   twitterCard="summary"
 >
-  <div class="space-y-8">
+  <div class="space-y-8" data-problem-detail data-problem-id={problem.id}>
     {/* Breadcrumb */}
-    <nav class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 border-b border-slate-200 pb-3" aria-label="브레드크럼">
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <a href="/" class="hover:text-indigo-600 transition-colors">홈</a>
+    <nav class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 text-xs text-slate-500" aria-label="브레드크럼">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="/" class="transition-colors hover:text-indigo-600">홈</a>
         <span>/</span>
-        <a href="/problems" class="hover:text-indigo-600 transition-colors">문항 목록</a>
+        <a href="/problems" class="transition-colors hover:text-indigo-600">문항 목록</a>
         <span>/</span>
-        <a href={`/problems?year=${problem.year}`} class="hover:text-indigo-600 transition-colors">{problem.year}학년도</a>
+        <a href={`/problems?year=${problem.year}`} class="transition-colors hover:text-indigo-600">{problem.year}학년도 {shortExam}</a>
         <span>/</span>
-        <span class="text-slate-800 font-bold">{problem.subject} {problem.problemNumber}번</span>
+        <span class="font-bold text-slate-800">{problem.subject} {problem.problemNumber}번</span>
       </div>
 
-      <a href="/problems" class="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-semibold">
+      <a href="/problems" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-800">
         ← 문항 목록으로 돌아가기
       </a>
     </nav>
 
     {/* Main Problem Header Card */}
-    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+    <header class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-900 text-white">
+          <span class="rounded-lg bg-slate-900 px-3 py-1 text-xs font-bold text-white">
             {problem.examName}
           </span>
-          <span class:list={['px-3 py-1 text-xs font-bold rounded-lg border', subjectStyle.bg, subjectStyle.text, subjectStyle.border]}>
+          <span class:list={['rounded-lg border px-3 py-1 text-xs font-bold', subjectStyle.bg, subjectStyle.text, subjectStyle.border]}>
             {problem.subject}
           </span>
-          <span class="px-3 py-1 text-xs font-bold rounded-lg bg-amber-500 text-white shadow-xs">
+          <span class="rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-white shadow-xs">
             배점 {problem.points}점
           </span>
           <span
-            class="px-3 py-1 text-xs font-bold rounded-lg border border-amber-200 bg-amber-50 text-amber-700 inline-flex items-center gap-1"
+            class="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700"
             title={`난이도 ${problem.difficulty} / 5`}
           >
             <span class="text-sm leading-none tracking-tighter text-amber-500" aria-hidden="true">
@@ -87,40 +122,108 @@ const { previous, next } = await getAdjacentProblems(problem.id);
             </span>
             <span class="sr-only">난이도 {problem.difficulty} / 5</span>
           </span>
-          <span class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">
+          <span class="rounded-lg bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
             {problem.answerType === 'mcq' ? '객관식' : '단답형'}
           </span>
         </div>
 
         <div class="flex items-center gap-2 text-xs text-slate-500">
-          <span>출처: 한국교육과정평가원 (KICE) 기출</span>
+          <span>출처: 한국교육과정평가원(KICE) 기출</span>
           <a
             href="https://www.kice.re.kr"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-medium underline"
+            class="inline-flex items-center gap-1 font-medium text-indigo-600 underline hover:text-indigo-800"
           >
-            공식 원문 보기
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            평가원
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>
         </div>
       </div>
 
-      <div class="border-t border-slate-100 pt-4">
-        <div class="text-xs font-semibold text-slate-500 mb-1">
-          단원: {problem.unitName} &gt; {problem.subChapter} &gt; {problem.concept}
+      <div class="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div class="mb-1 text-xs font-semibold text-slate-500">
+            단원: {problem.unitName} &gt; {problem.subChapter}
+          </div>
+          {problem.concepts.length > 0 && (
+            <div class="mb-2 flex flex-wrap items-center gap-1.5">
+              {problem.concepts.map((concept) => (
+                <a
+                  href={conceptFilterHref(concept)}
+                  class="rounded-md border border-indigo-100 bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-indigo-100"
+                >
+                  {concept}
+                </a>
+              ))}
+            </div>
+          )}
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            {problem.problemNumber}번 문항
+          </h1>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          {problem.problemNumber}번 문항
-        </h1>
+
+        {/* Utility Actions */}
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="cart-add-btn"
+            data-cart-add
+            data-problem-id={problem.id}
+            data-add-label="현재 문제집에 담기"
+            data-remove-label="현재 문제집에서 빼기"
+            aria-pressed="false"
+          >
+            현재 문제집에 담기
+          </button>
+          <a
+            href={singlePrintHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50"
+          >
+            인쇄
+          </a>
+          <button
+            type="button"
+            data-copy-link
+            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50"
+          >
+            링크 복사
+          </button>
+        </div>
+      </div>
+
+      {/* Study Status (Local) */}
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-500">내 학습 상태</span>
+          <button
+            type="button"
+            data-status-btn="solved"
+            aria-pressed="false"
+            class="status-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-600 transition-colors hover:border-emerald-300 hover:text-emerald-700"
+          >
+            풀었음
+          </button>
+          <button
+            type="button"
+            data-status-btn="review"
+            aria-pressed="false"
+            class="status-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-600 transition-colors hover:border-amber-300 hover:text-amber-700"
+          >
+            다시 풀기
+          </button>
+        </div>
+        <span data-copy-status aria-live="polite" class="text-[11px] font-semibold text-indigo-600"></span>
       </div>
 
       {/* Problem Body (MDX → KaTeX) */}
-      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 text-slate-900 leading-relaxed text-sm sm:text-base">
-        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div class="rounded-xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-900 sm:p-6 sm:text-base">
+        <div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
           문제 원문
@@ -130,13 +233,13 @@ const { previous, next } = await getAdjacentProblems(problem.id);
 
       {/* Choices (객관식) */}
       {problem.choices.length > 0 && (
-        <div class="border border-slate-200 rounded-xl p-5 sm:p-6 bg-white space-y-2">
-          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">보기</div>
-          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2">
+        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">보기</div>
+          <ol class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {problem.choices.map((choice, index) => {
               const labels = ['①', '②', '③', '④', '⑤'];
               return (
-                <li class="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm sm:text-[15px] leading-relaxed text-slate-800">
+                <li class="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm leading-relaxed text-slate-800 sm:text-[15px]">
                   <span class="shrink-0 font-bold text-slate-500">
                     {labels[index]}
                   </span>
@@ -149,121 +252,166 @@ const { previous, next } = await getAdjacentProblems(problem.id);
           </ol>
         </div>
       )}
+
+      {/* Spoiler-free Answer Reveal */}
+      {problem.answer && (
+        <details class="group rounded-xl border border-emerald-200 bg-emerald-50/60">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold text-emerald-900 select-none">
+            <span class="inline-flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              정답 확인하기
+            </span>
+            <span class="text-xs font-semibold text-emerald-700 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+          </summary>
+          <div class="border-t border-emerald-200/70 bg-white px-4 py-3 rounded-b-xl flex items-baseline gap-2">
+            <span class="text-xs font-bold text-slate-500">정답</span>
+            <strong class="text-lg font-extrabold text-emerald-700">{problem.answer}</strong>
+          </div>
+        </details>
+      )}
     </header>
 
-    {/* Hints Section — 단계별 힌트 전체 노출 */}
-    {problem.hints.length > 0 && (
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
-        <div class="border-b border-slate-200 pb-4">
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
-            힌트 {problem.hints.length}단계
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            힌트를 순서대로 확인한 뒤 풀이로 넘어가세요.
-          </p>
-        </div>
-
-        <div class="space-y-3">
-          {problem.hints.map((hint, index) => (
-            <div class="border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden">
-              <div class="flex items-center gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200/70">
-                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] flex items-center justify-center font-bold">
-                  {index + 1}
-                </span>
-                <span class="text-sm font-bold text-slate-800">힌트 {index + 1}</span>
-              </div>
-              <div class="px-4 pb-4 pt-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed bg-white">
-                <MdxContent content={hint} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {/* Solutions Section — 모든 해법을 순서대로 펼쳐 노출합니다 */}
+    {/* Solutions Section — 접이식 해법 + 유형별 색상 + TOC */}
     {orderedSolutions.length > 0 && (
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <section class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-start">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            <h2 class="text-xl font-bold text-slate-900 sm:text-2xl">
               풀이 {problem.solutions.length}개
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="mt-0.5 text-xs text-slate-500">
               접근 방식별 장단점을 비교하고 최적의 시험장 전략을 수립하세요.
             </p>
-            <div class="flex flex-wrap items-center gap-1.5 mt-2">
-              {typeSummary.map((item) => (
-                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
-                  <span class:list={['w-1.5 h-1.5 rounded-full', item.dotColor]} aria-hidden="true"></span>
-                  {item.shortLabel} {item.count}가지
-                </span>
-              ))}
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              {typeSummary.map((item) => {
+                const style = getSolutionBadgeStyle(item.type);
+                return (
+                  <span class:list={['inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold', style.bg, style.text, style.border]}>
+                    <span class:list={['h-1.5 w-1.5 rounded-full', item.dotColor]} aria-hidden="true"></span>
+                    {item.shortLabel} {item.count}가지
+                  </span>
+                );
+              })}
             </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button type="button" data-toggle-group="solutions" data-action="open" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">
+              풀이 모두 펼치기
+            </button>
+            <button type="button" data-toggle-group="solutions" data-action="close" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50">
+              모두 접기
+            </button>
           </div>
         </div>
 
-        <div class="space-y-10">
-          {orderedSolutions.map(({ solution: sol, displayLabel, dotColor }, index) => (
-            <>
-              {index > 0 && <AdSlot label="광고 · 다음 풀이" />}
-              <article class="space-y-4 border-b border-slate-100 last:border-b-0 pb-8 last:pb-0">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                  <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded">
-                      <span class:list={['w-1.5 h-1.5 rounded-full', dotColor]} aria-hidden="true"></span>
+        {/* Multi-solution quick jump TOC */}
+        {orderedSolutions.length >= 2 && (
+          <nav aria-label="풀이 바로가기" class="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+            <span class="mr-1 text-[11px] font-bold text-slate-400">빠른 이동</span>
+            {orderedSolutions.map(({ solution: sol, type, displayLabel, dotColor }, index) => {
+              const badgeStyle = getSolutionBadgeStyle(type);
+              const customTitle = formatCustomTitle(sol.title, displayLabel);
+              return (
+                <a
+                  href={`#sol-${index + 1}`}
+                  data-sol-jump={`sol-${index + 1}`}
+                  class:list={[
+                    'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors hover:shadow-xs',
+                    badgeStyle.bg,
+                    badgeStyle.text,
+                    badgeStyle.border,
+                  ]}
+                >
+                  <span class:list={['h-1.5 w-1.5 rounded-full', dotColor]} aria-hidden="true"></span>
+                  <span>{displayLabel}</span>
+                  {customTitle && <span class="max-w-32 truncate font-medium opacity-80">· {customTitle}</span>}
+                </a>
+              );
+            })}
+          </nav>
+        )}
+
+        <div class="space-y-6">
+          {orderedSolutions.map(({ solution: sol, type, displayLabel, dotColor }, index) => {
+            const badgeStyle = getSolutionBadgeStyle(type);
+            const customTitle = formatCustomTitle(sol.title, displayLabel);
+            return (
+              <details
+                id={`sol-${index + 1}`}
+                data-group="solutions"
+                class="group scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white"
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 bg-slate-50 p-4 select-none hover:bg-slate-100/80">
+                  <div class="flex min-w-0 flex-wrap items-center gap-2">
+                    <span class:list={['inline-flex shrink-0 items-center gap-1.5 rounded border px-2.5 py-0.5 text-xs font-extrabold', badgeStyle.bg, badgeStyle.text, badgeStyle.border]}>
+                      <span class:list={['h-1.5 w-1.5 rounded-full', dotColor]} aria-hidden="true"></span>
                       {displayLabel}
                     </span>
+                    {customTitle && (
+                      <span class="min-w-0 truncate text-sm font-bold text-slate-800">
+                        {customTitle}
+                      </span>
+                    )}
                   </div>
-                </div>
+                  <span class="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-slate-500">
+                    <span class="group-open:hidden">풀이 보기</span>
+                    <span class="hidden group-open:inline">접기</span>
+                    <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+                  </span>
+                </summary>
 
-                <div class="mdx-body">
+                <article class="mdx-body border-t border-slate-200/80 p-5 sm:p-6">
                   <MdxContent content={sol.content} />
-                </div>
-              </article>
-            </>
-          ))}
+                </article>
+              </details>
+            );
+          })}
         </div>
       </section>
     )}
 
-    {/* Related Problems — 같은 개념/단원의 다른 문항 */}
+    {/* Related Problems — 같은 개념의 다른 문항 (초기 6개 표시) */}
     {problem.related.length > 0 && (
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-          유사 기출 문항
-        </h2>
+      <section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900 sm:text-xl">
+            <span class="h-2 w-2 rounded-full bg-indigo-600" aria-hidden="true"></span>
+            유사 기출 문항
+          </h2>
+          <span class="text-xs font-semibold text-slate-400">총 {problem.related.length}문항</span>
+        </div>
         <p class="text-xs text-slate-500">
-          이 문항과 동일한 개념을 다루는 다른 시험 문항입니다.
+          이 문항과 하나 이상의 개념 태그를 공유하는 다른 시험 문항입니다.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          {problem.related.map((rel) => {
+        <div class="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
+          {initialRelated.map((rel) => {
             const relSubjectStyle = getSubjectBadgeStyle(rel.subject);
+            const relExam = rel.month === 11 ? '수능' : `${rel.month}월 모평`;
             return (
               <a
                 href={`/problem/${rel.id}`}
-                class="group border border-slate-200 rounded-xl p-4 hover:border-indigo-400 hover:shadow-md transition-all bg-white flex flex-col justify-between gap-3"
+                class="group flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-indigo-400 hover:shadow-md"
               >
                 <div>
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <p class="text-[11px] font-semibold text-slate-400 line-clamp-1">
+                      <p class="line-clamp-1 text-[11px] font-semibold text-slate-400">
                         {rel.examName}
                       </p>
-                      <h4 class="mt-0.5 flex items-baseline gap-1.5 text-base font-extrabold tracking-tight text-slate-900">
-                        <span>{rel.year}학년도</span>
+                      <h3 class="mt-0.5 flex flex-wrap items-baseline gap-1.5 text-base font-extrabold tracking-tight text-slate-900">
+                        <span>{rel.year}학년도 {relExam}</span>
                         <span class="text-indigo-600">{rel.problemNumber}번</span>
-                      </h4>
+                      </h3>
                     </div>
-                    <span class:list={['shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md border', relSubjectStyle.bg, relSubjectStyle.text, relSubjectStyle.border]}>
+                    <span class:list={['shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold', relSubjectStyle.bg, relSubjectStyle.text, relSubjectStyle.border]}>
                       {rel.subject}
                     </span>
                   </div>
 
-                  <p class="mt-2 text-xs font-medium text-slate-600 line-clamp-1">
-                    {rel.unitName} · {rel.concept}
+                  <p class="mt-2 line-clamp-1 text-xs font-medium text-slate-600">
+                    {rel.unitName} · {rel.sharedConcepts.join(' · ')}
                   </p>
 
                   <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -271,16 +419,13 @@ const { previous, next } = await getAdjacentProblems(problem.id);
                       class="inline-flex items-center gap-0.5 rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5"
                       title={`난이도 ${rel.difficulty} / 5`}
                     >
-                      <span class="text-xs leading-none font-bold tracking-tighter text-amber-500" aria-hidden="true">
+                      <span class="text-xs font-bold leading-none tracking-tighter text-amber-500" aria-hidden="true">
                         {difficultyStars(rel.difficulty)}
                       </span>
                       <span class="sr-only">난이도 {rel.difficulty} / 5</span>
                     </span>
                     <span class="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-semibold text-slate-600">
                       {rel.points}점
-                    </span>
-                    <span class="rounded-md border border-indigo-100 bg-indigo-50 px-1.5 py-0.5 font-semibold text-indigo-700">
-                      {rel.hintsCount}개 힌트
                     </span>
                     <span class="rounded-md border border-emerald-100 bg-emerald-50 px-1.5 py-0.5 font-semibold text-emerald-700">
                       {rel.solutionsCount}개 풀이
@@ -292,7 +437,7 @@ const { previous, next } = await getAdjacentProblems(problem.id);
                   <span class="min-w-0 truncate font-semibold text-slate-400">
                     {rel.answerType === 'mcq' ? '객관식' : '단답형'} · {rel.reason}
                   </span>
-                  <span class="shrink-0 font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                  <span class="inline-flex shrink-0 items-center gap-1 font-bold text-indigo-600 transition-transform group-hover:translate-x-0.5">
                     문항 열기 →
                   </span>
                 </div>
@@ -300,19 +445,61 @@ const { previous, next } = await getAdjacentProblems(problem.id);
             );
           })}
         </div>
+
+        {extraRelated.length > 0 && (
+          <details class="pt-1">
+            <summary class="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-xs font-bold text-slate-700 hover:bg-slate-100">
+              유사 기출 {extraRelated.length}문항 더 보기
+            </summary>
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {extraRelated.map((rel) => {
+                const relSubjectStyle = getSubjectBadgeStyle(rel.subject);
+                const relExam = rel.month === 11 ? '수능' : `${rel.month}월 모평`;
+                return (
+                  <a
+                    href={`/problem/${rel.id}`}
+                    class="group flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-indigo-400 hover:shadow-md"
+                  >
+                    <div>
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="line-clamp-1 text-[11px] font-semibold text-slate-400">{rel.examName}</p>
+                          <h3 class="mt-0.5 flex flex-wrap items-baseline gap-1.5 text-base font-extrabold tracking-tight text-slate-900">
+                            <span>{rel.year}학년도 {relExam}</span>
+                            <span class="text-indigo-600">{rel.problemNumber}번</span>
+                          </h3>
+                        </div>
+                        <span class:list={['shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold', relSubjectStyle.bg, relSubjectStyle.text, relSubjectStyle.border]}>
+                          {rel.subject}
+                        </span>
+                      </div>
+                      <p class="mt-2 line-clamp-1 text-xs font-medium text-slate-600">
+                        {rel.unitName} · {rel.sharedConcepts.join(' · ')}
+                      </p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px]">
+                      <span class="font-semibold text-slate-400">{rel.points}점 · {rel.answerType === 'mcq' ? '객관식' : '단답형'}</span>
+                      <span class="font-bold text-indigo-600">문항 열기 →</span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </details>
+        )}
       </section>
     )}
 
     {/* Previous / Next navigation */}
-    <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="이전·다음 문항">
+    <nav class="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="이전·다음 문항">
       {previous ? (
         <a
           href={`/problem/${previous.id}`}
-          class="border border-slate-200 rounded-xl bg-white p-4 hover:border-indigo-400 transition-colors"
+          class="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-indigo-400"
         >
-          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">이전 문항</span>
-          <span class="block text-sm font-bold text-slate-800 mt-0.5">
-            {previous.year}학년도 {previous.subject} {previous.problemNumber}번
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">이전 문항</span>
+          <span class="mt-0.5 block text-sm font-bold text-slate-800">
+            {previous.year}학년도 {examShortLabel(previous.examType, previous.month)} {previous.subject} {previous.problemNumber}번
           </span>
         </a>
       ) : (
@@ -321,25 +508,151 @@ const { previous, next } = await getAdjacentProblems(problem.id);
       {next && (
         <a
           href={`/problem/${next.id}`}
-          class="border border-slate-200 rounded-xl bg-white p-4 hover:border-indigo-400 transition-colors text-right"
+          class="rounded-xl border border-slate-200 bg-white p-4 text-right transition-colors hover:border-indigo-400"
         >
-          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">다음 문항</span>
-          <span class="block text-sm font-bold text-slate-800 mt-0.5">
-            {next.year}학년도 {next.subject} {next.problemNumber}번
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">다음 문항</span>
+          <span class="mt-0.5 block text-sm font-bold text-slate-800">
+            {next.year}학년도 {examShortLabel(next.examType, next.month)} {next.subject} {next.problemNumber}번
           </span>
         </a>
       )}
     </nav>
 
     {/* Errata Report Prompt */}
-    <section class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex items-center justify-end text-xs text-slate-500">
+    <section class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-500 sm:p-5">
+      <span>수식 오타나 더 좋은 스킬 풀이를 발견하셨나요?</span>
       <a
-        href="/contact"
-        class="text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1"
+        href={contactHref}
+        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
       >
-        <span>✍️</span>
-        풀이 오류 및 오타 제보
+        <svg class="h-3.5 w-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        이 문항 오류 제보하기
       </a>
     </section>
   </div>
+
+  {/* Image Lightbox Modal */}
+  <dialog data-image-lightbox aria-label="이미지 크게 보기" class="lightbox-dialog">
+    <div class="relative flex max-h-[92dvh] max-w-[95vw] flex-col items-center gap-3 p-3">
+      <button
+        type="button"
+        data-lightbox-close
+        class="self-end rounded-lg bg-white/90 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-white"
+      >
+        닫기 ✕
+      </button>
+      <img data-lightbox-img src="" alt="" class="max-h-[82dvh] max-w-full rounded-lg bg-white object-contain shadow-2xl" />
+    </div>
+  </dialog>
 </BaseLayout>
+
+<script>
+  import { getProblemStatus, setProblemStatus, type StudyStatus } from '../../utils/progressClient';
+
+  const root = document.querySelector<HTMLElement>('[data-problem-detail]');
+  if (root) {
+    const problemId = root.dataset.problemId ?? '';
+
+    // 전체 펼치기 / 접기 버튼
+    root.querySelectorAll<HTMLButtonElement>('[data-toggle-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.toggleGroup;
+        const open = btn.dataset.action === 'open';
+        if (!group) return;
+        root.querySelectorAll<HTMLDetailsElement>(`details[data-group="${group}"]`).forEach((el) => {
+          el.open = open;
+        });
+      });
+    });
+
+    // 풀이 빠른 이동 클릭 시 해당 <details> 자동 펼치기
+    root.querySelectorAll<HTMLAnchorElement>('[data-sol-jump]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetId = link.dataset.solJump;
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (target instanceof HTMLDetailsElement) target.open = true;
+      });
+    });
+
+    // 링크 복사
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-link]');
+    const copyStatus = root.querySelector<HTMLElement>('[data-copy-status]');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        if (copyStatus) copyStatus.textContent = '링크를 복사했습니다.';
+      } catch {
+        if (copyStatus) copyStatus.textContent = '주소창에서 링크를 복사해 주세요.';
+      }
+      window.setTimeout(() => {
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2500);
+    });
+
+    // 내 학습 상태 (풀었음 / 다시 풀기)
+    const statusButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-status-btn]'));
+    const renderStatus = () => {
+      const current = problemId ? getProblemStatus(problemId) : null;
+      statusButtons.forEach((btn) => {
+        const val = btn.dataset.statusBtn as StudyStatus;
+        const active = current === val;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-emerald-500', active && val === 'solved');
+        btn.classList.toggle('bg-emerald-50', active && val === 'solved');
+        btn.classList.toggle('text-emerald-800', active && val === 'solved');
+        btn.classList.toggle('border-amber-500', active && val === 'review');
+        btn.classList.toggle('bg-amber-50', active && val === 'review');
+        btn.classList.toggle('text-amber-800', active && val === 'review');
+      });
+    };
+    renderStatus();
+    statusButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!problemId) return;
+        const val = btn.dataset.statusBtn as StudyStatus;
+        const current = getProblemStatus(problemId);
+        setProblemStatus(problemId, current === val ? null : val);
+        renderStatus();
+      });
+    });
+
+    // 이미지 확대 라이트박스
+    const lightbox = document.querySelector<HTMLDialogElement>('[data-image-lightbox]');
+    const lightboxImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const lightboxClose = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      if (target.dataset.zoomable !== 'true') return;
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = target.currentSrc || target.src;
+      lightboxImg.alt = target.alt || '확대된 문항 이미지';
+      lightbox.showModal();
+    });
+
+    lightboxClose?.addEventListener('click', () => lightbox?.close());
+    lightbox?.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+</script>
+
+<style>
+  .lightbox-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+
+  .lightbox-dialog::backdrop {
+    background: rgb(15 23 42 / 0.8);
+    backdrop-filter: blur(2px);
+  }
+</style>

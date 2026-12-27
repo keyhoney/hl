@@ -1,0 +1,97 @@
+## 문제
+
+정규분포 $N(1,\sigma^2)$을 따르는 확률변수 $X$에 대하여
+
+$$
+P\left(\frac{3}{2}\sigma\leq X\leq 2\sigma\right)=0.044
+$$
+
+일 때, $P\left(X\geq\frac{10}{7}\right)$의 값을 다음 표준정규분포표를 이용하여 구한 것은? (단, $\sigma$는 양수이다.)
+
+| $z$ | $P(0\leq Z\leq z)$ |
+| --- | --- |
+| $0.5$ | $0.1915$ |
+| $1.0$ | $0.3413$ |
+| $1.5$ | $0.4332$ |
+| $2.0$ | $0.4772$ |
+| $2.5$ | $0.4938$ |
+
+[3점]
+
+① $0.0062$ ② $0.0228$ ③ $0.0668$ ④ $0.1587$ ⑤ $0.3085$
+
+## 풀이
+
+확률변수 $X$가 정규분포 $N(1,\sigma^2)$을 따르므로
+
+$$
+Z=\frac{X-1}{\sigma}
+$$
+
+로 놓으면 확률변수 $Z$는 표준정규분포 $N(0,1)$을 따라요.
+
+주어진 확률을 표준화하면
+
+$$
+\begin{aligned}
+&P\left(\frac{3}{2}\sigma\leq X\leq 2\sigma\right)\\
+&=P\left(\frac{\frac{3}{2}\sigma-1}{\sigma}\leq Z\leq\frac{2\sigma-1}{\sigma}\right)\\
+&=P\left(\frac{3}{2}-\frac{1}{\sigma}\leq Z\leq 2-\frac{1}{\sigma}\right)\\
+&=0.044
+\end{aligned}
+$$
+
+예요.
+
+이때 주어진 표준정규분포표에서
+
+$$
+\begin{aligned}
+P(1.5\leq Z\leq 2.0)
+&=P(0\leq Z\leq 2.0)\\
+&\quad-P(0\leq Z\leq 1.5)\\
+&=0.4772-0.4332\\
+&=0.0440
+\end{aligned}
+$$
+
+이고, 표준정규분포곡선은 $Z=0$에 대하여 대칭이므로
+
+$$
+P(-2.0\leq Z\leq-1.5)=0.0440
+$$
+
+이에요.
+
+$\sigma>0$이고 주어진 구간의 길이가 $0.5$이므로
+
+$$
+\frac{3}{2}-\frac{1}{\sigma}=-2,\quad
+2-\frac{1}{\sigma}=-1.5
+$$
+
+에서
+
+$$
+\frac{1}{\sigma}=\frac{7}{2},\quad \sigma=\frac{2}{7}
+$$
+
+이에요.
+
+따라서 구하는 확률은
+
+$$
+\begin{aligned}
+P\left(X\geq\frac{10}{7}\right)
+&=P\left(Z\geq\frac{\frac{10}{7}-1}{\frac{2}{7}}\right)\\
+&=P\left(Z\geq\frac{3}{2}\right)\\
+&=P(Z\geq 1.5)\\
+&=0.5-P(0\leq Z\leq 1.5)\\
+&=0.5-0.4332\\
+&=0.0668
+\end{aligned}
+$$
+
+이에요.
+
+따라서 정답은 **③**이에요.

@@ -146,7 +146,7 @@ export function normalizeMathMdxFileBody(source: string): string {
   );
 }
 
-/** 순수 마크다운(문제 지문·힌트·풀이)용 — JSX 래핑 없이 분수 크기만 통일합니다. */
+/** 순수 마크다운(문제 지문·풀이)용 — JSX 래핑 없이 분수 크기만 통일합니다. */
 export function normalizeMathMarkdownSource(source: string): string {
   return fracToDfracInSource(source);
 }

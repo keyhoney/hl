@@ -16,13 +16,34 @@ const PAGE = 12;
 export const GET: APIRoute = async () => {
   const all = await getProblems();
 
-  const items = all.map((problem, index) => ({
-    id: problem.id,
-    p: Math.floor(index / PAGE) + 1,
-    y: problem.year,
-    s: problem.subject,
-    q: problemSearchBlob(problem),
-  }));
+  const items = all.map((problem, index) => {
+    const shortcutCount = problem.solutions.filter((s) => s.type === 'shortcut').length;
+    const geometricCount = problem.solutions.filter((s) => s.type === 'geometric').length;
+    const pitfallCount = problem.solutions.filter((s) => s.type === 'pitfall').length;
+    return {
+      id: problem.id,
+      p: Math.floor(index / PAGE) + 1,
+      y: problem.year,
+      m: problem.month,
+      e: problem.examType,
+      s: problem.subject,
+      n: problem.problemNumber,
+      d: problem.difficulty,
+      pt: problem.points,
+      at: problem.answerType,
+      scCnt: shortcutCount,
+      geoCnt: geometricCount,
+      pitCnt: pitfallCount,
+      solCnt: problem.solutions.length,
+      ch: problem.chapter,
+      co: problem.chapterOrder,
+      sc: problem.subChapter,
+      so: problem.subChapterOrder,
+      u: problem.unitName,
+      c: problem.concepts,
+      q: problemSearchBlob(problem),
+    };
+  });
 
   return new Response(
     JSON.stringify({

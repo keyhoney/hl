@@ -203,6 +203,19 @@ const faqs = [
     const resetBtn = root.querySelector<HTMLButtonElement>('[data-contact-reset]');
     const submitBtn = root.querySelector<HTMLButtonElement>('[data-contact-submit]');
 
+    // 문항 상세 페이지 등에서 넘어온 쿼리스트링 자동 입력
+    const query = new URLSearchParams(window.location.search);
+    const prefillRef = query.get('problemRef');
+    const prefillCategory = query.get('category');
+    const refInput = form?.querySelector<HTMLInputElement>('#problem-ref');
+    const categorySelect = form?.querySelector<HTMLSelectElement>('#category-select');
+    if (refInput && prefillRef) refInput.value = prefillRef;
+    if (categorySelect && prefillCategory) {
+      if ([...categorySelect.options].some((opt) => opt.value === prefillCategory)) {
+        categorySelect.value = prefillCategory;
+      }
+    }
+
     const showSuccess = (show: boolean) => {
       formPanel?.toggleAttribute('hidden', show);
       successPanel?.toggleAttribute('hidden', !show);

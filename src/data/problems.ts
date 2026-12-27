@@ -36,19 +36,23 @@ function loadMetadata(): Record<string, ProblemMetadata> {
 function buildRelated(problems: Problem[]): Problem[] {
   return problems.map((problem) => {
     const related: RelatedProblem[] = problems
+      .map((candidate) => {
+        if (candidate.id === problem.id || problem.concepts.length === 0) return null;
+        const candidateConcepts = new Set(candidate.concepts);
+        const sharedConcepts = problem.concepts.filter((tag) => candidateConcepts.has(tag));
+        return sharedConcepts.length > 0 ? { candidate, sharedConcepts } : null;
+      })
       .filter(
-        (candidate) =>
-          candidate.id !== problem.id &&
-          problem.concept !== '' &&
-          candidate.concept === problem.concept
+        (entry): entry is { candidate: Problem; sharedConcepts: string[] } => entry !== null
       )
       .sort(
         (a, b) =>
-          b.year - a.year ||
-          b.month - a.month ||
-          a.problemNumber - b.problemNumber
+          b.sharedConcepts.length - a.sharedConcepts.length ||
+          b.candidate.year - a.candidate.year ||
+          b.candidate.month - a.candidate.month ||
+          a.candidate.problemNumber - b.candidate.problemNumber
       )
-      .map((candidate) => ({
+      .map(({ candidate, sharedConcepts }) => ({
         id: candidate.id,
         examName: candidate.examName,
         year: candidate.year,
@@ -58,11 +62,11 @@ function buildRelated(problems: Problem[]): Problem[] {
         answerType: candidate.answerType,
         difficulty: candidate.difficulty,
         points: candidate.points,
-        hintsCount: candidate.hints.length,
         solutionsCount: candidate.solutions.length,
         unitName: candidate.unitName,
-        concept: candidate.concept,
-        reason: `같은 개념 · ${candidate.concept}`,
+        concepts: candidate.concepts,
+        sharedConcepts,
+        reason: `공유 태그 · ${sharedConcepts.join(' · ')}`,
       }));
 
     return { ...problem, related };
@@ -73,12 +77,16 @@ let problemsCache: Problem[] | undefined;
 
 function buildProblems(): Problem[] {
   const metadata = loadMetadata();
+  const missingMeta: string[] = [];
 
   const problems = Object.entries(problemSources)
     .map(([path, source]) => {
       const id = path.split('/').pop()?.replace(/\.mdx$/, '') ?? '';
       const meta = metadata[id];
-      if (!meta) return null;
+      if (!meta) {
+        missingMeta.push(id);
+        return null;
+      }
       return parseProblem(id, source, meta);
     })
     .filter((problem): problem is Problem => problem !== null)
@@ -88,6 +96,12 @@ function buildProblems(): Problem[] {
         b.month - a.month ||
         a.problemNumber - b.problemNumber
     );
+
+  if (missingMeta.length > 0) {
+    console.warn(
+      `[problems] _metadata.json에 누락된 MDX ${missingMeta.length}건은 제외됩니다: ${missingMeta.slice(0, 5).join(', ')}${missingMeta.length > 5 ? ' …' : ''}`
+    );
+  }
 
   return buildRelated(problems);
 }
@@ -126,7 +140,6 @@ export interface ArchiveStats {
   subjects: { subject: SubjectType; count: number }[];
   exams: { year: number; month: number; examType: string; count: number }[];
   difficulty: { level: number; count: number }[];
-  hintCount: number;
   solutionCount: number;
   choiceCount: number;
 }
@@ -162,7 +175,6 @@ export async function getArchiveStats(): Promise<ArchiveStats> {
       level,
       count: problems.filter((problem) => problem.difficulty === level).length,
     })),
-    hintCount: problems.reduce((sum, problem) => sum + problem.hints.length, 0),
     solutionCount: problems.reduce((sum, problem) => sum + problem.solutions.length, 0),
     choiceCount: problems.reduce((sum, problem) => sum + problem.choices.length, 0),
   };
@@ -217,7 +229,10 @@ export async function getUnitGroups(subject: SubjectType): Promise<UnitGroup[]> 
     .map(([unitName, items]) => {
       const conceptMap = new Map<string, number>();
       for (const item of items) {
-        conceptMap.set(item.concept, (conceptMap.get(item.concept) ?? 0) + 1);
+        const tags = item.concepts.length > 0 ? item.concepts : ['분류 미정'];
+        for (const tag of tags) {
+          conceptMap.set(tag, (conceptMap.get(tag) ?? 0) + 1);
+        }
       }
       return {
         unitName,

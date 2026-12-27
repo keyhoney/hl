@@ -18,6 +18,48 @@
   margin: 0.75rem 0 !important;
 }
 
+/*
+ * 조건·규칙·보기·박스 등 인용 블록을 눈에 보이는 상자로 표현합니다.
+ * PDF 인쇄에서도 배경과 좌측 강조선이 유지되도록 print-color-adjust를 지정합니다.
+ */
+.mdx-body blockquote {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem 0.85rem 1.05rem;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #6366f1;
+  border-radius: 0.65rem;
+  background: #f8fafc;
+  color: #1e293b;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.mdx-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.mdx-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.mdx-body blockquote p {
+  margin: 0.45rem 0;
+}
+
+.mdx-body blockquote > p:first-child > strong:only-child {
+  color: #4338ca;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+}
+
+.mdx-body blockquote .katex-display {
+  margin: 0.5rem 0 !important;
+}
+
+.mdx-body blockquote .mdx-table-wrap {
+  margin: 0.5rem 0;
+}
+
 .katex {
   font-size: 1.05em;
 }
@@ -109,5 +151,63 @@
   }
   .subject-tab[data-active="true"] .subject-tab-count {
     @apply text-indigo-100;
+  }
+
+  /* 문제 바구니 */
+  .cart-add-btn {
+    @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500;
+  }
+  .cart-add-btn[data-in-cart] {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100;
+  }
+
+  .cart-count-badge {
+    @apply inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white;
+  }
+  .cart-count-badge[data-empty] {
+    @apply bg-slate-200 text-slate-500;
+  }
+
+  .cart-row {
+    @apply flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-3 transition-all sm:items-center sm:gap-3 sm:p-4;
+  }
+  .cart-row:hover {
+    @apply border-indigo-300 shadow-xs;
+  }
+  .cart-row[data-dragging="true"] {
+    @apply opacity-40;
+  }
+  .cart-row[data-drag-over="before"] {
+    @apply border-indigo-400;
+    box-shadow: 0 -3px 0 0 #6366f1;
+  }
+  .cart-row[data-drag-over="after"] {
+    @apply border-indigo-400;
+    box-shadow: 0 3px 0 0 #6366f1;
+  }
+
+  .cart-drag-handle {
+    @apply mt-1 shrink-0 cursor-grab select-none px-1 text-base leading-none text-slate-300 sm:mt-0;
+    touch-action: none;
+  }
+  .cart-row:hover .cart-drag-handle {
+    @apply text-slate-500;
+  }
+
+  .cart-action-btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .cart-remove-btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-100;
+  }
+
+  /* 활성 필터 칩 */
+  .filter-chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 transition-colors hover:bg-indigo-100;
+  }
+
+  /* 문항 상세 이미지 확대 가능 커서 */
+  .mdx-image[data-zoomable="true"] {
+    cursor: zoom-in;
   }
 }

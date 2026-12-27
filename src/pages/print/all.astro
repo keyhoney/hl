@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PrintCover from '../../components/PrintCover.astro';
+import PrintProblem from '../../components/PrintProblem.astro';
+import { getProblems } from '../../data/problems';
+import { sortProblemsForPrint } from '../../utils/printSort';
+import { ALL_SUBJECTS, subjectToSlug } from '../../utils/routes';
+import type { Problem } from '../../types/mathProblem';
+import '../../styles/print.css';
+
+const site = Astro.site ?? Astro.url;
+const problems = sortProblemsForPrint(await getProblems());
+const coverTitle = '전체 문항 문제집';
+
+const pages: Array<[Problem, Problem | undefined]> = [];
+for (let index = 0; index < problems.length; index += 2) {
+  pages.push([problems[index], problems[index + 1]]);
+}
+
+const hrefFor = (id: string) => new URL(`/problem/${id}`, site).href;
+---
+
+<BaseLayout
+  bare
+  noindex
+  title={coverTitle}
+  description="수능 수학 기출 문항 전체를 개념 분류순·최신 출제순으로 정렬한 A4 2단 문제집 PDF를 인쇄합니다."
+>
+  <div class="print-app" data-print-root>
+    <div class="print-toolbar" data-print-toolbar>
+      <div class="print-toolbar-info">
+        <span class="print-toolbar-title">전체 문항 출력</span>
+        <span class="print-toolbar-count">
+          {problems.length}문항 · {pages.length}페이지 · 개념 분류순 → 최신 출제순
+        </span>
+      </div>
+      <div class="print-toolbar-actions">
+        <a href="/print" class="print-btn print-btn-ghost">← 출력 메뉴</a>
+        {ALL_SUBJECTS.map((subject) => (
+          <a href={`/print/subject/${subjectToSlug(subject)}`} class="print-btn print-btn-ghost">
+            {subject}만
+          </a>
+        ))}
+        <button type="button" class="print-btn print-btn-primary" data-print-trigger>
+          인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+
+    <div class="print-sheet">
+      <PrintCover title={coverTitle} points={problems.map((problem) => problem.points)} />
+      {pages.map(([left, right], pageIndex) => (
+        <section class="print-page" aria-label={`${pageIndex + 1}페이지`}>
+          <header class="print-page-head">
+            <span class="print-page-head-title">HowLearn 전체 기출 문항 (개념 분류순)</span>
+            {pageIndex === 0 && (
+              <span class="print-page-head-fields">날짜: ________  이름: ____________</span>
+            )}
+          </header>
+          <div class="print-page-grid">
+            <div class="print-col">
+              <PrintProblem problem={left} href={hrefFor(left.id)} />
+            </div>
+            <div class="print-col">
+              {right && <PrintProblem problem={right} href={hrefFor(right.id)} />}
+            </div>
+          </div>
+          <footer class="print-page-foot">
+            <span>HowLearn · howlearn.kr</span>
+            <span>{pageIndex + 1} / {pages.length}</span>
+          </footer>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { preparePrint } from '../../utils/printFit';
+
+  const trigger = document.querySelector<HTMLButtonElement>('[data-print-trigger]');
+  trigger?.addEventListener('click', () => window.print());
+
+  const auto = new URLSearchParams(window.location.search).has('auto');
+  void preparePrint({ auto });
+</script>

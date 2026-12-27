@@ -1,0 +1,209 @@
+## 문제
+
+상수 $a$ ($a>1$)과 직사각형 $ABCD$가 다음 조건을 만족시킨다.
+
+> **조건**
+>
+> **(가)** 두 곡선 $y=a^x$, $y=2x^2-\frac{7}{2}x+3$은 모두 점 $A$와 점 $B$를 지난다.
+>
+> **(나)** 두 곡선 $y=\log_a\left(x-\frac14\right)-\frac14$, $y=2x^2-\frac{15}{2}x+\frac{15}{2}$는 모두 점 $C$와 점 $D$를 지난다.
+
+$a^3=\dfrac{q}{p}$일 때, $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)
+
+[4점]
+
+## 풀이
+
+$$
+2x^2-\frac72x+3
+=2\left(x-\frac78\right)^2+\frac{47}{32}
+$$
+
+$$
+2x^2-\frac{15}{2}x+\frac{15}{2}
+=2\left(x-\frac{15}{8}\right)^2+\frac{15}{32}
+$$
+
+이므로 곡선 $y=2x^2-\frac72x+3$을 $x$축의 방향으로 $1$만큼, $y$축의 방향으로 $-1$만큼 평행이동한 곡선이 $y=2x^2-\frac{15}{2}x+\frac{15}{2}$와 같아요.
+
+직사각형 $ABCD$에서 곡선 $y=2x^2-\frac72x+3$이 두 점 $A$, $B$를 지나고, 곡선 $y=2x^2-\frac{15}{2}x+\frac{15}{2}$가 두 점 $C$, $D$를 지나므로 두 선분 $AB$, $CD$는 서로 평행하고 길이가 같아요.
+
+선분 $AB$의 양 끝점의 $x$좌표를 각각 $\alpha$, $\beta$ ($\alpha<\beta$), 선분 $CD$의 양 끝점의 $x$좌표를 각각 $\gamma$, $\delta$ ($\gamma<\delta$)라 하면, 두 선분의 기울기가 서로 같으므로
+
+$$
+\begin{aligned}
+&\frac{\left(2\alpha^2-\frac72\alpha+3\right)-\left(2\beta^2-\frac72\beta+3\right)}{\alpha-\beta}\\
+&=\frac{\left(2\gamma^2-\frac{15}{2}\gamma+\frac{15}{2}\right)-\left(2\delta^2-\frac{15}{2}\delta+\frac{15}{2}\right)}{\gamma-\delta}
+\end{aligned}
+$$
+
+이에요.
+
+이를 정리하면
+
+$$
+2(\alpha+\beta)-\frac72
+=2(\gamma+\delta)-\frac{15}{2}
+$$
+
+이므로
+
+$$
+\gamma+\delta=\alpha+\beta+2
+\qquad\cdots\text{㉠}
+$$
+
+예요.
+
+또한 두 선분의 기울기와 길이가 같으므로
+
+$$
+\beta-\alpha=\delta-\gamma
+\qquad\cdots\text{㉡}
+$$
+
+예요.
+
+㉠, ㉡에서
+
+$$
+\delta=\beta+1,\quad\gamma=\alpha+1
+$$
+
+이에요.
+
+따라서 선분 $AB$를 $x$축의 방향으로 $1$만큼, $y$축의 방향으로 $-1$만큼 평행이동한 선분이 선분 $CD$와 같아요.
+
+![직사각형 ABCD와 두 곡선의 관계](/images/docx2mdx/270922-20261223-152602-834273/media/image3.webp)
+
+두 선분 $AD$, $BC$의 기울기가 $-1$이고 사각형 $ABCD$가 직사각형이므로 직선 $AB$, $CD$의 기울기는 $1$이에요.
+
+점 $B$의 좌표를 $(u,v)$라 하면 점 $C$의 좌표는 $(u+1,v-1)$이에요.
+
+점 $B$는 곡선 $y=a^x$ 위의 점이고, 점 $C$는 곡선 $y=\log_a\left(x-\frac14\right)-\frac14$ 위의 점이에요.
+
+곡선 $y=\log_a\left(x-\frac14\right)-\frac14$는 곡선 $y=a^x$의 그래프를 직선 $y=x$에 대하여 대칭이동한 후 $x$축의 방향으로 $\frac14$만큼, $y$축의 방향으로 $-\frac14$만큼 평행이동한 곡선과 같아요.
+
+따라서 점 $B$를 직선 $y=x$에 대하여 대칭이동한 후 $x$축의 방향으로 $\frac14$만큼, $y$축의 방향으로 $-\frac14$만큼 평행이동한 점
+
+$$
+B'\left(v+\frac14,u-\frac14\right)
+$$
+
+은 곡선 $y=\log_a\left(x-\frac14\right)-\frac14$ 위에 있어요.
+
+로그함수 $y=\log_a\left(x-\frac14\right)-\frac14$는 $a>1$이므로 $x$의 값이 커질수록 $y$의 값이 커져요.
+
+따라서 기울기가 음수인 직선과 오직 한 점에서 만나요.
+
+직선 $BB'$의 기울기가 $-1$이고, 직선 $BC$의 기울기도 $-1$이므로 두 점 $B'$, $C$는 일치해요.
+
+따라서
+
+$$
+u+1=v+\frac14
+\qquad\cdots\text{㉢}
+$$
+
+이에요.
+
+점 $B(u,v)$가 곡선 $y=2x^2-\frac72x+3$ 위의 점이므로
+
+$$
+v=2u^2-\frac72u+3
+\qquad\cdots\text{㉣}
+$$
+
+이에요.
+
+㉢에서
+
+$$
+v=u+\frac34
+$$
+
+이므로 이를 ㉣에 대입하면
+
+$$
+u+\frac34=2u^2-\frac72u+3
+$$
+
+$$
+2u^2-\frac92u+\frac94=0
+$$
+
+$$
+8u^2-18u+9=0
+$$
+
+$$
+(4u-3)(2u-3)=0
+$$
+
+이에요.
+
+따라서
+
+$$
+u=\frac34\quad\text{또는}\quad u=\frac32
+$$
+
+이고, 각각에 대응하는 $v$의 값은
+
+$$
+v=\frac32\quad\text{또는}\quad v=\frac94
+$$
+
+예요.
+
+**(ⅰ) 점 $B$의 좌표가 $\left(\frac34,\frac32\right)$일 때**
+
+점 $B$는 곡선 $y=a^x$ 위의 점이므로
+
+$$
+a^{\frac34}=\frac32
+$$
+
+이에요.
+
+양변을 $4$제곱하면
+
+$$
+a^3=\left(\frac32\right)^4=\frac{81}{16}
+$$
+
+이에요.
+
+**(ⅱ) 점 $B$의 좌표가 $\left(\frac32,\frac94\right)$일 때**
+
+점 $B$는 곡선 $y=a^x$ 위의 점이므로
+
+$$
+a^{\frac32}=\frac94
+$$
+
+이에요.
+
+양변을 제곱하면
+
+$$
+a^3=\left(\frac94\right)^2=\frac{81}{16}
+$$
+
+이에요.
+
+어느 경우에서든
+
+$$
+a^3=\frac{81}{16}
+$$
+
+이므로 $p=16$, $q=81$이에요.
+
+따라서 구하는 값은
+
+$$
+p+q=16+81=\boxed{97}
+$$
+
+이에요.

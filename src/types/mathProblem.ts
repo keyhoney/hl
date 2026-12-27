@@ -25,7 +25,10 @@ export interface ProblemMetadata {
   subject: string;
   chapter: string;
   subChapter: string;
-  concept: string;
+  /** 세부유형태그 목록 (권장 형식) */
+  concepts?: string[] | string;
+  /** 단일 개념 태그 (구 형식 호환, 배열도 허용) */
+  concept?: string | string[];
   difficulty: number;
   answerType: string;
   answer: string | number;
@@ -55,10 +58,11 @@ export interface RelatedProblem {
   answerType: AnswerType;
   difficulty: number;
   points: number;
-  hintsCount: number;
   solutionsCount: number;
   unitName: string;
-  concept: string;
+  concepts: string[];
+  /** 현재 문항과 공유하는 개념 태그 */
+  sharedConcepts: string[];
   reason: string;
 }
 
@@ -77,8 +81,14 @@ export interface Problem {
   chapter: string;
   unitName: string;
   subChapter: string;
-  concept: string;
+  /** 이 문항에 지정된 개념 태그(세부유형태그) 목록 */
+  concepts: string[];
   subTopic: string;
+
+  /** 교육과정 분류 정렬용: 단원 번호 */
+  chapterOrder: number;
+  /** 교육과정 분류 정렬용: 소단원 알파벳 순서 */
+  subChapterOrder: number;
 
   problemNumber: number;
   points: number;
@@ -96,10 +106,6 @@ export interface Problem {
 
   /** `## 문제` 본문 (선지·배점 표식 제거) */
   problemBody: string;
-  /** `## 힌트` 본문들 */
-  hints: string[];
-  /** 카드 미리보기용 첫 번째 힌트 */
-  keyInsight: string;
   /** `## 풀이` 계열 섹션들 */
   solutions: Solution[];
 

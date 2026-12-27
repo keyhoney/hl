@@ -1,0 +1,59 @@
+---
+import type { Problem } from '../types/mathProblem';
+import MdxContent from './MdxContent.astro';
+
+interface Props {
+  problem: Problem;
+  /** PDF 하이퍼링크는 절대 URL이어야 합니다. */
+  href: string;
+}
+
+const { problem, href } = Astro.props;
+
+const choiceLabels = ['①', '②', '③', '④', '⑤'];
+---
+
+<article class="print-problem" data-print-problem data-problem-id={problem.id}>
+  <header class="print-problem-head">
+    <div class="print-problem-topline">
+      <span class="print-problem-source">{problem.examName}</span>
+      <span class="print-problem-meta">
+        {problem.answer && (
+          <span class="print-problem-answer">정답 {problem.answer}</span>
+        )}
+        <a
+          class="print-problem-link"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >[웹에서 해설 보기 ↗]</a>
+      </span>
+    </div>
+
+    <div class="print-problem-titleline">
+      <strong>{problem.problemNumber}번</strong>
+      <span>{problem.subject} · {problem.points}점 · {problem.answerType === 'mcq' ? '객관식' : '단답형'}</span>
+    </div>
+
+    <div class="print-problem-tags">
+      {[problem.unitName, problem.subChapter, ...problem.concepts].filter(Boolean).join(' · ')}
+    </div>
+  </header>
+
+  <div class="print-problem-body mdx-body">
+    <MdxContent content={problem.problemBody} />
+  </div>
+
+  {problem.choices.length > 0 && (
+    <ol class="print-choices">
+      {problem.choices.map((choice, index) => (
+        <li class="print-choice">
+          <span class="print-choice-label">{choiceLabels[index]}</span>
+          <span class="print-choice-body">
+            <MdxContent content={choice} inline />
+          </span>
+        </li>
+      ))}
+    </ol>
+  )}
+</article>

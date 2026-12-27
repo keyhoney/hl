@@ -1,0 +1,5 @@
+# 정적 페이지가 우선 제공되므로, SPA catch-all(`/* /index.html 200`) 대신
+# 실제 상세 라우트(/problem/:id)로 연결되는 호환 리다이렉트만 둡니다.
+# 문제집 PDF의 해설 링크는 /problem/:id를 사용하지만, 외부에 공유된
+# /question/:id 형태의 주소도 404 없이 동작하도록 처리합니다.
+/question/* /problem/:splat 301

@@ -1,0 +1,217 @@
+## 문제
+
+그림과 같이 $1$보다 큰 실수 $b$에 대하여 두 함수 $f(x)=b^{x}$과 $g(x)=-\log_{b}x$의 그래프가 제1사분면에서 만나는 점 $\mathrm{P}$의 좌표를 $(\alpha,\beta)$라 하자.
+
+![두 함수의 그래프와 제1사분면의 교점 P](/images/docx2mdx/270620-20261222-100630-156398/media/image0.webp)
+
+다음은 $\alpha\beta^{3}=1$일 때, 직선 $\mathrm{OP}$의 기울기 $m$에 대하여 $g(m)$의 값을 구하는 과정이다. (단, $\mathrm{O}$는 원점이다.)
+
+> **보기**
+>
+> 제1사분면에 있는 점 $\mathrm{P}(\alpha,\beta)$는 두 곡선 $y=f(x)$, $y=g(x)$ 위의 점이므로, 두 양수 $\alpha$, $\beta$가
+>
+> $$
+> \beta=b^{\alpha},\quad \beta=-\log_{b}\alpha
+> $$
+>
+> 를 만족시킨다.
+>
+> $\alpha\beta^{3}=1$이고 $\alpha=\log_{b}\beta$, $\beta=-\log_{b}\alpha$이므로
+>
+> $$
+> \begin{aligned}
+> 3\alpha-\beta
+> &=3\log_{b}\beta+\log_{b}\alpha\\
+> &=\log_{b}(\alpha\beta^{3})\\
+> &=0
+> \end{aligned}
+> $$
+>
+> 이다. 그러므로
+>
+> $$
+> m=\frac{\beta}{\alpha}=\boxed{\text{(가)}}
+> $$
+>
+> 이다.
+>
+> $\beta^{4}=m\alpha\beta^{3}=m$이므로
+>
+> $$
+> \beta=\boxed{\text{(나)}}
+> $$
+>
+> 이다.
+>
+> $b=\alpha^{-\frac{1}{\beta}}$이고 $\alpha=\frac{\beta}{m}$이므로
+>
+> $$
+> \begin{aligned}
+> g(m)
+> &=-\log_{b}m\\
+> &=\frac{\beta}{\log_{m}\alpha}\\
+> &=\frac{\beta}{-1+\log_{m}\beta}\\
+> &=\boxed{\text{(다)}}
+> \end{aligned}
+> $$
+>
+> 이다.
+
+위의 (가), (나), (다)에 알맞은 수를 각각 $p$, $q$, $r$이라 할 때, $(p\times q\times r)^{2}$의 값을 구하시오.
+
+[4점]
+
+## 풀이
+
+제1사분면에 있는 점 $\mathrm{P}(\alpha,\beta)$는 두 곡선 $y=f(x)$, $y=g(x)$ 위의 점이므로, 두 양수 $\alpha$, $\beta$가
+
+$$
+\beta=b^{\alpha},\quad \beta=-\log_{b}\alpha
+$$
+
+를 만족시켜요.
+
+$\alpha\beta^{3}=1$이고 $\alpha=\log_{b}\beta$, $\beta=-\log_{b}\alpha$이므로
+
+$$
+\begin{aligned}
+3\alpha-\beta
+&=3\log_{b}\beta+\log_{b}\alpha\\
+&=\log_{b}(\alpha\beta^{3})\\
+&=\log_{b}1\\
+&=0
+\end{aligned}
+$$
+
+이에요.
+
+**1. (가)의 값 구하기**
+
+$3\alpha-\beta=0$에서
+
+$$
+\beta=3\alpha
+$$
+
+예요.
+
+그러므로 직선 $\mathrm{OP}$의 기울기 $m$은
+
+$$
+m=\frac{\beta}{\alpha}
+=\frac{3\alpha}{\alpha}
+=3
+$$
+
+이에요.
+
+따라서
+
+$$
+\boxed{p=3}
+$$
+
+이에요.
+
+**2. (나)의 값 구하기**
+
+$\alpha\beta^{3}=1$이고 $m=\frac{\beta}{\alpha}$이므로
+
+$$
+\beta^{4}=m\alpha\beta^{3}=m
+$$
+
+이에요.
+
+$m=3$을 대입하면
+
+$$
+\beta^{4}=3
+$$
+
+이고, $\beta>0$이므로
+
+$$
+\beta=3^{\frac{1}{4}}
+$$
+
+이에요.
+
+따라서
+
+$$
+\boxed{q=3^{\frac{1}{4}}}
+$$
+
+이에요.
+
+**3. (다)의 값 구하기**
+
+$\beta=-\log_{b}\alpha$이므로
+
+$$
+b=\alpha^{-\frac{1}{\beta}}
+$$
+
+예요.
+
+또한 $\alpha=\frac{\beta}{m}$이므로
+
+$$
+\begin{aligned}
+g(m)
+&=-\log_{b}m\\
+&=\frac{\beta}{\log_{m}\alpha}\\
+&=\frac{\beta}{\log_{m}\frac{\beta}{m}}\\
+&=\frac{\beta}{-1+\log_{m}\beta}
+\end{aligned}
+$$
+
+예요.
+
+여기에 $m=3$, $\beta=3^{\frac{1}{4}}$을 대입하면
+
+$$
+\begin{aligned}
+g(m)
+&=\frac{3^{\frac{1}{4}}}{-1+\log_{3}3^{\frac{1}{4}}}\\
+&=\frac{3^{\frac{1}{4}}}{-1+\frac{1}{4}}\\
+&=\frac{3^{\frac{1}{4}}}{-\frac{3}{4}}\\
+&=-4\times 3^{-\frac{3}{4}}
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+\boxed{r=-4\times 3^{-\frac{3}{4}}}
+$$
+
+이에요.
+
+**4. $(p\times q\times r)^{2}$의 값 구하기**
+
+(가), (나), (다)에서
+
+$$
+p=3,\quad q=3^{\frac{1}{4}},\quad r=-4\times 3^{-\frac{3}{4}}
+$$
+
+이므로
+
+$$
+\begin{aligned}
+(p\times q\times r)^{2}
+&=\left\{3\times 3^{\frac{1}{4}}\times\left(-4\times 3^{-\frac{3}{4}}\right)\right\}^{2}\\
+&=\left(-4\times 3^{1+\frac{1}{4}-\frac{3}{4}}\right)^{2}\\
+&=\left(-4\times 3^{\frac{1}{2}}\right)^{2}\\
+&=16\times 3\\
+&=48
+\end{aligned}
+$$
+
+이에요.
+
+따라서 구하는 값은 $\boxed{48}$이에요.

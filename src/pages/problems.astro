@@ -8,25 +8,16 @@ import { ALL_SUBJECTS } from '../utils/routes';
 const PAGE = 12;
 
 const problems = await getProblems();
-
-const params = Astro.url.searchParams;
-const initialQuery = params.get('q') ?? '';
-const initialYear = params.get('year') ?? 'all';
-const initialSubject = params.get('subject') ?? '전체';
-
 const availableYears = getUniqueYears(problems);
 const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
-
-const hasActiveFilters =
-  initialQuery !== '' || initialYear !== 'all' || initialSubject !== '전체';
 ---
 
 <BaseLayout
   title="문항 검색·목록 | HowLearn"
-  description="정석 풀이·스킬 숏컷·단계별 힌트가 등록된 수능 수학 4점 기출 문항을 학년도, 과목별로 검색하고 비교해 보세요."
+  description="수능·모의평가 수학 기출문항을 학년도, 시행, 과목, 단원, 개념 태그, 배점, 난이도, 다각도 해법 여부로 검색하고 비교해 보세요."
 >
   <div
-    class="space-y-8"
+    class="space-y-6"
     data-problem-list
     data-total={problems.length}
     data-page-size={PAGE}
@@ -35,97 +26,186 @@ const hasActiveFilters =
     {/* Page Header */}
     <div class="border-b border-slate-200 pb-5">
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-        수능 수학 4점 문항 아카이브 &amp; 검색
+        수능 수학 문항 아카이브 &amp; 검색
       </h1>
       <p class="text-sm text-slate-500 mt-1">
-        다각도 해법(정석 풀이·스킬 숏컷·단계별 힌트)이 등록된 4점 기출 문항을 검색하고 비교해 보세요.
+        평가원 수능·모의평가 수학 기출 전 문항({problems.length}문항)을 학년도·과목·개념 태그·배점·다각도 해법 조건으로 검색해 보세요.
       </p>
     </div>
 
     {/* Search & Filter Controls */}
-    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
-      {/* Search Input */}
-      <div>
-        <label for="search-input" class="block text-xs font-bold text-slate-700 mb-1.5">
-          문항 검색 (시험명, 번호, 키워드, 개념, 해법 키워드)
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+      {/* Search Input + Active Workbook */}
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="min-w-0 flex-1">
+          <label for="search-input" class="mb-1.5 block text-xs font-bold text-slate-700">
+            문항 검색 (시험명, 번호, 개념 태그, 키워드, 해법 제목)
+          </label>
+          <div class="relative">
+            <input
+              id="search-input"
+              type="text"
+              data-search-input
+              placeholder="예: 22번, 삼중접선, 역함수 정적분, 사차함수, 미적분 I..."
+              class="w-full rounded-lg border border-slate-300 px-4 py-2.5 pl-10 pr-9 text-sm focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+            />
+            <svg class="pointer-events-none absolute left-3 top-3 h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button
+              type="button"
+              data-search-clear
+              hidden
+              class="absolute right-2.5 top-2 p-1 text-xs text-slate-400 hover:text-slate-600"
+              aria-label="검색어 지우기"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <label class="block text-xs font-bold text-slate-600 md:w-64">
+          담을 문제집
+          <select data-workbook-target disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 disabled:bg-slate-100">
+            <option>불러오는 중…</option>
+          </select>
         </label>
-        <div class="relative">
-          <input
-            id="search-input"
-            type="text"
-            value={initialQuery}
-            data-search-input
-            placeholder="예: 22번, 삼중접선, 역함수 정적분, 사차함수, 미적분 I..."
-            class="w-full px-4 py-2.5 pl-10 text-sm border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-          />
-          <svg class="w-5 h-5 text-slate-400 absolute left-3 top-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <button
-            type="button"
-            data-search-clear
-            hidden={initialQuery === ''}
-            class="absolute right-3 top-2.5 text-xs text-slate-400 hover:text-slate-600 p-1"
-            aria-label="검색어 지우기"
-          >
-            ✕
-          </button>
-        </div>
+      </div>
+      <p data-workbook-target-error hidden role="alert" class="text-xs font-semibold text-rose-600"></p>
+
+      {/* Primary Curriculum Filters */}
+      <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+        <label class="block text-xs font-semibold text-slate-600">
+          학년도
+          <select data-filter="year" aria-label="학년도" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 학년도</option>
+            {availableYears.map((year) => (
+              <option value={year}>{year}학년도</option>
+            ))}
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          과목
+          <select data-filter="subject" aria-label="과목" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="전체">전체 과목</option>
+            {ALL_SUBJECTS.map((subject) => (
+              <option value={subject}>{subject}</option>
+            ))}
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          단원
+          <select data-filter="chapter" aria-label="단원" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="">전체 단원</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          소단원
+          <select data-filter="subChapter" aria-label="소단원" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="">전체 소단원</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          개념 태그
+          <select data-filter="concept" aria-label="개념 태그" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="">전체 개념 태그</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          난이도
+          <select data-filter="difficulty" aria-label="난이도" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 난이도</option>
+            {[1, 2, 3, 4, 5].map((level) => (
+              <option value={level}>난이도 {level}</option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      {/* Filter Rows */}
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
-        {/* Year Filter */}
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">학년도</label>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" class="filter-btn" data-filter="year" data-value="all" data-active={String(initialYear === 'all')}>
-              전체
-            </button>
-            {availableYears.map((yr) => (
-              <button type="button" class="filter-btn" data-filter="year" data-value={String(yr)} data-active={String(initialYear === String(yr))}>
-                {yr}학년도
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Subject Filter */}
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">과목</label>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" class="filter-btn" data-filter="subject" data-value="전체" data-active={String(initialSubject === '전체')}>
-              전체
-            </button>
-            {ALL_SUBJECTS.map((subj) => (
-              <button type="button" class="filter-btn" data-filter="subject" data-value={subj} data-active={String(initialSubject === subj)}>
-                {subj}
-              </button>
-            ))}
-          </div>
-        </div>
+      {/* Extended Attribute Filters */}
+      <div class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-4">
+        <label class="block text-xs font-semibold text-slate-600">
+          시행 구분
+          <select data-filter="exam" aria-label="시행 구분" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 시행</option>
+            <option value="csat">수능 (11월)</option>
+            <option value="6">6월 모평</option>
+            <option value="9">9월 모평</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          배점
+          <select data-filter="points" aria-label="배점" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 배점</option>
+            <option value="4">4점</option>
+            <option value="3">3점</option>
+            <option value="2">2점</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          문항 유형
+          <select data-filter="answerType" aria-label="문항 유형" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 유형</option>
+            <option value="mcq">객관식</option>
+            <option value="short">단답형</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          해법 구성
+          <select data-filter="multi" aria-label="해법 구성" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 문항</option>
+            <option value="1">다각도·스킬·그래프 포함</option>
+            <option value="shortcut">스킬 풀이 포함</option>
+            <option value="geometric">그래프 풀이 포함</option>
+          </select>
+        </label>
       </div>
 
-      {/* Filter Summary & Reset Bar */}
-      <div data-reset-bar hidden={!hasActiveFilters} class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-        <span class="text-slate-500">필터가 적용되어 있습니다.</span>
-        <button type="button" data-filter-reset class="text-xs font-bold text-rose-600 hover:text-rose-800 underline">
+      <p data-filter-error hidden role="alert" class="text-xs font-semibold text-rose-600"></p>
+
+      {/* Active Filter Chips & Reset Bar */}
+      <div data-reset-bar hidden class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5" data-active-chips></div>
+        <button type="button" data-filter-reset class="shrink-0 text-xs font-bold text-rose-600 hover:text-rose-800 underline">
           모든 필터 초기화
         </button>
       </div>
     </div>
 
-    {/* Results Header */}
-    <div class="flex items-center justify-between text-xs font-medium text-slate-600 px-1">
-      <span>
-        검색 결과: <strong class="text-indigo-600 font-bold" data-result-count>{problems.length}</strong>개 문항
-      </span>
-      <span>정렬: 최근 학년도 순</span>
+    {/* Results Header + Filtered Bulk Add + Sort */}
+    <div class="flex flex-wrap items-center justify-between gap-3 px-1 text-xs font-medium text-slate-600">
+      <div class="flex flex-wrap items-center gap-2">
+        <span>
+          검색 결과: <strong class="font-bold text-indigo-600" data-result-count>{problems.length}</strong>개 문항
+        </span>
+        <button
+          type="button"
+          data-add-filtered
+          disabled
+          class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <span data-add-filtered-label>현재 결과 {problems.length}문항 모두 담기</span>
+        </button>
+      </div>
+      <label class="inline-flex items-center gap-2">
+        <span class="font-semibold text-slate-500">정렬</span>
+        <select
+          data-filter="sort"
+          aria-label="정렬 기준"
+          class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="newest">최근 학년도 순</option>
+          <option value="oldest">오래된 학년도 순</option>
+          <option value="diff-desc">난이도 높은 순</option>
+          <option value="diff-asc">난이도 낮은 순</option>
+          <option value="num-asc">문항 번호 순</option>
+        </select>
+      </label>
     </div>
+    <p data-add-filtered-status hidden role="status" aria-live="polite" class="px-1 text-xs font-semibold text-slate-600"></p>
 
     {/* Problem Cards Grid — initial HTML contains only the first page. */}
     <div
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
       data-problem-grid
       aria-busy="false"
     >
@@ -135,37 +215,48 @@ const hasActiveFilters =
     </div>
 
     {/* Empty State */}
-    <div data-empty-state hidden class="bg-white border border-slate-200 rounded-xl p-12 text-center space-y-4">
-      <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div data-empty-state hidden class="space-y-4 rounded-2xl border border-slate-200 bg-white p-12 text-center">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
       <div>
-        <h3 class="text-base font-bold text-slate-800">조건에 맞는 문항이 없습니다.</h3>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+        <h2 class="text-base font-bold text-slate-800">조건에 맞는 문항이 없습니다.</h2>
+        <p class="mx-auto mt-1 max-w-sm text-xs text-slate-500">
           입력하신 검색어나 선택하신 필터 조건을 변경해 보시거나 필터를 초기화해 주세요.
         </p>
       </div>
-      <button type="button" data-filter-reset class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">
+      <button type="button" data-filter-reset class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-700">
         모든 필터 초기화하기
       </button>
     </div>
 
-    {/* Pagination Bar (bottom, prominent) */}
+    {/* Pagination Bar */}
     <div class="mt-10 flex flex-col items-center gap-3" data-pagination-bar>
-      <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+      <div class="flex items-center gap-2 text-xs font-medium text-slate-600">
         <span data-page-info>
-          페이지 <strong class="text-indigo-600 font-bold" data-current-page>1</strong> / <strong data-total-pages>{totalPages}</strong>
-          · <span class="text-slate-400 font-normal">(1-{Math.min(PAGE, problems.length)} / {problems.length})</span>
+          페이지 <strong class="font-bold text-indigo-600" data-current-page>1</strong> / <strong data-total-pages>{totalPages}</strong>
+          · <span class="font-normal text-slate-400">(1-{Math.min(PAGE, problems.length)} / {problems.length})</span>
         </span>
       </div>
-      <div class="flex items-center gap-2" data-pagination-controls></div>
+      <div class="flex flex-wrap items-center justify-center gap-1.5" data-pagination-controls></div>
     </div>
   </div>
 </BaseLayout>
 
 <script>
+  import {
+    CART_EVENT,
+    MAX_ITEMS,
+    addManyToCartWithReport,
+    getActiveWorkbook,
+    getActiveWorkbookId,
+    readWorkbooks,
+    setActiveWorkbook,
+  } from '../utils/cartClient';
+  import { PROGRESS_EVENT, readProgressMap } from '../utils/progressClient';
+
   const root = document.querySelector<HTMLElement>('[data-problem-list]');
 
   if (root) {
@@ -175,9 +266,13 @@ const hasActiveFilters =
 
     const searchInput = root.querySelector<HTMLInputElement>('[data-search-input]');
     const clearBtn = root.querySelector<HTMLButtonElement>('[data-search-clear]');
-    const filterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const filterSelects = Array.from(root.querySelectorAll<HTMLSelectElement>('[data-filter]'));
+    const workbookSelect = root.querySelector<HTMLSelectElement>('[data-workbook-target]');
+    const workbookTargetError = root.querySelector<HTMLElement>('[data-workbook-target-error]');
     const resetButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-reset]'));
     const resetBar = root.querySelector<HTMLElement>('[data-reset-bar]');
+    const activeChips = root.querySelector<HTMLElement>('[data-active-chips]');
+    const filterError = root.querySelector<HTMLElement>('[data-filter-error]');
     const countEl = root.querySelector<HTMLElement>('[data-result-count]');
     const grid = root.querySelector<HTMLElement>('[data-problem-grid]');
     const emptyState = root.querySelector<HTMLElement>('[data-empty-state]');
@@ -186,12 +281,102 @@ const hasActiveFilters =
     const totalPagesEl = root.querySelector<HTMLElement>('[data-total-pages]');
     const paginationControls = root.querySelector<HTMLElement>('[data-pagination-controls]');
     const paginationBar = root.querySelector<HTMLElement>('[data-pagination-bar]');
+    const addFilteredBtn = root.querySelector<HTMLButtonElement>('[data-add-filtered]');
+    const addFilteredLabel = root.querySelector<HTMLElement>('[data-add-filtered-label]');
+    const addFilteredStatus = root.querySelector<HTMLElement>('[data-add-filtered-status]');
+    let bulkAdding = false;
+    let lastVisibleCount = TOTAL;
+
+    const setAddFilteredStatus = (
+      message: string,
+      tone: 'info' | 'success' | 'error' = 'info'
+    ) => {
+      if (!addFilteredStatus) return;
+      if (!message) {
+        addFilteredStatus.textContent = '';
+        addFilteredStatus.setAttribute('hidden', '');
+        return;
+      }
+      addFilteredStatus.textContent = message;
+      addFilteredStatus.className = `px-1 text-xs font-semibold ${
+        tone === 'error'
+          ? 'text-rose-600'
+          : tone === 'success'
+            ? 'text-emerald-700'
+            : 'text-slate-600'
+      }`;
+      addFilteredStatus.removeAttribute('hidden');
+    };
+
+    const renderWorkbookTarget = () => {
+      if (!workbookSelect) return;
+      const workbooks = readWorkbooks();
+      const activeId = getActiveWorkbookId();
+      workbookSelect.replaceChildren(
+        ...workbooks.map((workbook) =>
+          new Option(`${workbook.name} (${workbook.ids.length}문항)`, workbook.id)
+        )
+      );
+      workbookSelect.value = activeId;
+      workbookSelect.disabled = workbooks.length === 0;
+    };
+    renderWorkbookTarget();
+    workbookSelect?.addEventListener('change', () => {
+      if (!workbookSelect.value) return;
+      try {
+        setActiveWorkbook(workbookSelect.value);
+        setAddFilteredStatus('');
+        if (workbookTargetError) {
+          workbookTargetError.textContent = '';
+          workbookTargetError.setAttribute('hidden', '');
+        }
+      } catch (error) {
+        console.error('[problems] failed to switch active workbook', error);
+        if (workbookTargetError) {
+          workbookTargetError.textContent = '문제집 선택을 저장하지 못했습니다.';
+          workbookTargetError.removeAttribute('hidden');
+        }
+      }
+    });
+    window.addEventListener(CART_EVENT, renderWorkbookTarget);
+    window.addEventListener('storage', renderWorkbookTarget);
+
+    const syncProgressBadges = () => {
+      const progress = readProgressMap();
+      root.querySelectorAll<HTMLElement>('[data-progress-badge]').forEach((badge) => {
+        const id = badge.dataset.progressBadge;
+        const status = id ? progress[id] : undefined;
+        if (status === 'solved') {
+          badge.hidden = false;
+          badge.textContent = '풀었음';
+          badge.className = 'ml-1 rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        } else if (status === 'review') {
+          badge.hidden = false;
+          badge.textContent = '다시 풀기';
+          badge.className = 'ml-1 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700';
+        } else {
+          badge.hidden = true;
+          badge.textContent = '';
+        }
+      });
+    };
+    window.addEventListener(PROGRESS_EVENT, syncProgressBadges);
+    syncProgressBadges();
 
     const params = new URLSearchParams(window.location.search);
     const state: Record<string, string> = {
       q: params.get('q') ?? '',
       year: params.get('year') ?? 'all',
+      exam: params.get('exam') ?? 'all',
       subject: params.get('subject') ?? '전체',
+      chapter: params.get('chapter') ?? '',
+      subChapter: params.get('subChapter') ?? '',
+      concept: params.get('concept') ?? '',
+      difficulty: params.get('difficulty') ?? 'all',
+      points: params.get('points') ?? 'all',
+      answerType: params.get('answerType') ?? 'all',
+      multi: params.get('multi') ?? 'all',
+      sort: params.get('sort') ?? 'newest',
       page: params.get('page') ?? '1',
     };
 
@@ -199,7 +384,30 @@ const hasActiveFilters =
     let lastTotalPages = TOTAL_PAGES_ALL;
     let renderToken = 0;
 
-    type IndexItem = { id: string; p: number; y: number; s: string; q: string };
+    type IndexItem = {
+      id: string;
+      p: number;
+      y: number;
+      m: number;
+      e: string;
+      s: string;
+      n: number;
+      pt: number;
+      at?: string;
+      scCnt?: number;
+      geoCnt?: number;
+      pitCnt?: number;
+      solCnt?: number;
+      ch: string;
+      co: number;
+      sc: string;
+      so: number;
+      u?: string;
+      /** 개념 태그 목록 */
+      c: string[];
+      d: number;
+      q: string;
+    };
     type IndexResponse = {
       total: number;
       pageSize: number;
@@ -208,7 +416,6 @@ const hasActiveFilters =
     };
     type PageResponse = { cards: string[] };
 
-    // 한 번에 너무 많은 카드 DOM을 메모리에 들고 있지 않도록 페이지 캐시를 제한합니다.
     const pageCache = new Map<number, HTMLElement[]>();
     const MAX_CACHED_PAGES = 10;
     const rememberPage = (page: number, nodes: HTMLElement[]) => {
@@ -222,13 +429,13 @@ const hasActiveFilters =
       }
     };
 
-    // 서버가 렌더링한 첫 페이지 카드는 다시 내려받지 않고 그대로 재사용합니다.
     const serverCards = Array.from(
       grid?.querySelectorAll<HTMLElement>('[data-problem-card]') ?? []
     );
     if (serverCards.length > 0) pageCache.set(1, serverCards);
 
     let indexPromise: Promise<IndexItem[]> | null = null;
+    let indexItems: IndexItem[] | null = null;
     const loadIndex = (): Promise<IndexItem[]> => {
       if (!indexPromise) {
         indexPromise = fetch('/api/problems/index.json', {
@@ -238,13 +445,91 @@ const hasActiveFilters =
             if (!response.ok) throw new Error(`index: ${response.status}`);
             return response.json() as Promise<IndexResponse>;
           })
-          .then((data) => data.items)
+          .then((data) => {
+            indexItems = data.items;
+            return data.items;
+          })
           .catch((error) => {
             indexPromise = null;
             throw error;
           });
       }
       return indexPromise;
+    };
+
+    const uniqueChoices = (
+      items: IndexItem[],
+      getValue: (item: IndexItem) => string,
+      getLabel: (item: IndexItem) => string,
+      getOrder: (item: IndexItem) => number
+    ) => {
+      const choices = new Map<string, { value: string; label: string; order: number }>();
+      items.forEach((item) => {
+        const value = getValue(item);
+        if (value && !choices.has(value)) {
+          choices.set(value, { value, label: getLabel(item), order: getOrder(item) });
+        }
+      });
+      return [...choices.values()].sort(
+        (a, b) => a.order - b.order || a.label.localeCompare(b.label, 'ko')
+      );
+    };
+
+    const fillSelect = (
+      key: 'chapter' | 'subChapter' | 'concept',
+      placeholder: string,
+      choices: { value: string; label: string; order: number }[],
+      disabled: boolean
+    ) => {
+      const select = filterSelects.find((item) => item.dataset.filter === key);
+      if (!select) return;
+
+      const selectedValue = state[key];
+      const options = [new Option(placeholder, '')];
+      choices.forEach((choice) => options.push(new Option(choice.label, choice.value)));
+      select.replaceChildren(...options);
+      select.disabled = disabled;
+      if (choices.some((choice) => choice.value === selectedValue)) {
+        select.value = selectedValue;
+      } else {
+        state[key] = '';
+        select.value = '';
+      }
+    };
+
+    const refreshHierarchyControls = (items: IndexItem[]) => {
+      const subjectItems =
+        state.subject === '전체' ? [] : items.filter((item) => item.s === state.subject);
+      const chapters = uniqueChoices(
+        subjectItems,
+        (item) => item.ch,
+        (item) => item.ch.replace(/^\s*\d+\.\s*/, ''),
+        (item) => item.co
+      );
+      fillSelect('chapter', '전체 단원', chapters, state.subject === '전체');
+
+      const chapterItems = subjectItems.filter((item) => item.ch === state.chapter);
+      const subChapters = uniqueChoices(
+        chapterItems,
+        (item) => item.sc,
+        (item) => item.sc,
+        (item) => item.so
+      );
+      fillSelect('subChapter', '전체 소단원', subChapters, state.chapter === '');
+
+      const subChapterItems = chapterItems.filter((item) => item.sc === state.subChapter);
+      const conceptChoices = new Map<string, { value: string; label: string; order: number }>();
+      subChapterItems.forEach((item) => {
+        (item.c ?? []).forEach((concept) => {
+          if (concept && !conceptChoices.has(concept)) {
+            conceptChoices.set(concept, { value: concept, label: concept, order: 0 });
+          }
+        });
+      });
+      const concepts = [...conceptChoices.values()].sort((a, b) =>
+        a.label.localeCompare(b.label, 'ko')
+      );
+      fillSelect('concept', '전체 개념 태그', concepts, state.subChapter === '');
     };
 
     const loadPage = async (page: number): Promise<HTMLElement[]> => {
@@ -267,29 +552,183 @@ const hasActiveFilters =
     };
 
     const hasFilters = (): boolean =>
-      state.q.trim() !== '' || state.year !== 'all' || state.subject !== '전체';
+      state.q.trim() !== '' ||
+      state.year !== 'all' ||
+      state.exam !== 'all' ||
+      state.subject !== '전체' ||
+      state.chapter !== '' ||
+      state.subChapter !== '' ||
+      state.concept !== '' ||
+      state.difficulty !== 'all' ||
+      state.points !== 'all' ||
+      state.answerType !== 'all' ||
+      state.multi !== 'all';
+
+    const needsIndex = (): boolean => hasFilters() || state.sort !== 'newest';
 
     const filterItems = (items: IndexItem[]): IndexItem[] => {
       const q = state.q.trim().toLowerCase();
       return items.filter((item) => {
         if (state.year !== 'all' && String(item.y) !== state.year) return false;
+        if (state.exam === 'csat' && item.e !== '수능') return false;
+        if ((state.exam === '6' || state.exam === '9') && String(item.m) !== state.exam) return false;
         if (state.subject !== '전체' && item.s !== state.subject) return false;
+        if (state.chapter && item.ch !== state.chapter) return false;
+        if (state.subChapter && item.sc !== state.subChapter) return false;
+        if (state.concept && !(item.c ?? []).includes(state.concept)) return false;
+        if (state.difficulty !== 'all' && String(item.d) !== state.difficulty) return false;
+        if (state.points !== 'all' && String(item.pt) !== state.points) return false;
+        if (state.answerType !== 'all' && item.at !== state.answerType) return false;
+        if (state.multi === '1') {
+          const isMulti = (item.solCnt ?? 1) >= 2 || (item.scCnt ?? 0) > 0 || (item.geoCnt ?? 0) > 0;
+          if (!isMulti) return false;
+        } else if (state.multi === 'shortcut' && (item.scCnt ?? 0) === 0) {
+          return false;
+        } else if (state.multi === 'geometric' && (item.geoCnt ?? 0) === 0) {
+          return false;
+        }
         if (q && !item.q.includes(q)) return false;
         return true;
       });
+    };
+
+    const sortItems = (items: IndexItem[]): IndexItem[] => {
+      const sorted = [...items];
+      switch (state.sort) {
+        case 'oldest':
+          sorted.sort((a, b) => a.y - b.y || a.m - b.m || a.n - b.n);
+          break;
+        case 'diff-desc':
+          sorted.sort((a, b) => b.d - a.d || b.pt - a.pt || b.y - a.y || b.m - a.m || a.n - b.n);
+          break;
+        case 'diff-asc':
+          sorted.sort((a, b) => a.d - b.d || a.pt - b.pt || b.y - a.y || b.m - a.m || a.n - b.n);
+          break;
+        case 'num-asc':
+          sorted.sort((a, b) => a.n - b.n || b.y - a.y || b.m - a.m);
+          break;
+        default:
+          sorted.sort((a, b) => b.y - a.y || b.m - a.m || a.n - b.n);
+          break;
+      }
+      return sorted;
     };
 
     const syncUrl = () => {
       const next = new URLSearchParams();
       if (state.q) next.set('q', state.q);
       if (state.year !== 'all') next.set('year', state.year);
+      if (state.exam !== 'all') next.set('exam', state.exam);
       if (state.subject !== '전체') next.set('subject', state.subject);
+      if (state.chapter) next.set('chapter', state.chapter);
+      if (state.subChapter) next.set('subChapter', state.subChapter);
+      if (state.concept) next.set('concept', state.concept);
+      if (state.difficulty !== 'all') next.set('difficulty', state.difficulty);
+      if (state.points !== 'all') next.set('points', state.points);
+      if (state.answerType !== 'all') next.set('answerType', state.answerType);
+      if (state.multi !== 'all') next.set('multi', state.multi);
+      if (state.sort !== 'newest') next.set('sort', state.sort);
       if (currentPage > 1) next.set('page', String(currentPage));
       const query = next.toString();
       history.replaceState(
         null,
         '',
         query ? `${window.location.pathname}?${query}` : window.location.pathname
+      );
+    };
+
+    const renderChips = () => {
+      if (!activeChips) return;
+      const chips: { label: string; clear: () => void }[] = [];
+      if (state.q.trim()) {
+        chips.push({
+          label: `검색: ${state.q.trim()}`,
+          clear: () => { state.q = ''; if (searchInput) searchInput.value = ''; },
+        });
+      }
+      if (state.year !== 'all') {
+        chips.push({ label: `${state.year}학년도`, clear: () => { state.year = 'all'; } });
+      }
+      if (state.exam !== 'all') {
+        const examText = state.exam === 'csat' ? '수능' : `${state.exam}월 모평`;
+        chips.push({ label: examText, clear: () => { state.exam = 'all'; } });
+      }
+      if (state.subject !== '전체') {
+        chips.push({
+          label: state.subject,
+          clear: () => {
+            state.subject = '전체';
+            state.chapter = '';
+            state.subChapter = '';
+            state.concept = '';
+            if (indexItems) refreshHierarchyControls(indexItems);
+          },
+        });
+      }
+      if (state.chapter) {
+        chips.push({
+          label: state.chapter.replace(/^\s*\d+\.\s*/, ''),
+          clear: () => {
+            state.chapter = '';
+            state.subChapter = '';
+            state.concept = '';
+            if (indexItems) refreshHierarchyControls(indexItems);
+          },
+        });
+      }
+      if (state.subChapter) {
+        chips.push({
+          label: state.subChapter,
+          clear: () => {
+            state.subChapter = '';
+            state.concept = '';
+            if (indexItems) refreshHierarchyControls(indexItems);
+          },
+        });
+      }
+      if (state.concept) {
+        chips.push({
+          label: state.concept,
+          clear: () => { state.concept = ''; },
+        });
+      }
+      if (state.difficulty !== 'all') {
+        chips.push({ label: `난이도 ${state.difficulty}`, clear: () => { state.difficulty = 'all'; } });
+      }
+      if (state.points !== 'all') {
+        chips.push({ label: `${state.points}점`, clear: () => { state.points = 'all'; } });
+      }
+      if (state.answerType !== 'all') {
+        chips.push({
+          label: state.answerType === 'mcq' ? '객관식' : '단답형',
+          clear: () => { state.answerType = 'all'; },
+        });
+      }
+      if (state.multi !== 'all') {
+        const label =
+          state.multi === 'shortcut'
+            ? '스킬 풀이 포함'
+            : state.multi === 'geometric'
+              ? '그래프 풀이 포함'
+              : '다각도·스킬 포함';
+        chips.push({ label, clear: () => { state.multi = 'all'; } });
+      }
+
+      activeChips.replaceChildren(
+        ...chips.map((chip) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-chip';
+          btn.setAttribute('aria-label', `${chip.label} 필터 해제`);
+          btn.textContent = `${chip.label} ✕`;
+          btn.addEventListener('click', () => {
+            chip.clear();
+            currentPage = 1;
+            syncUrl();
+            void render();
+          });
+          return btn;
+        })
       );
     };
 
@@ -302,27 +741,27 @@ const hasActiveFilters =
         onClick: () => void,
         disabled = false,
         active = false,
-        big = false
+        ariaLabel?: string
       ) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `flex items-center justify-center rounded-xl font-bold transition-all shadow-sm ${
-          big
-            ? 'px-4 py-2.5 text-sm bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95'
-            : active
-              ? 'px-3 py-2 text-sm bg-amber-400 text-slate-900 shadow-amber-200/50'
-              : disabled
-                ? 'px-3 py-2 text-sm bg-slate-100 text-slate-300 cursor-default'
-                : 'px-3 py-2 text-sm bg-white border-2 border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 active:scale-95'
+        btn.className = `inline-flex min-w-9 items-center justify-center rounded-lg border px-2.5 py-2 text-xs font-bold transition-colors ${
+          active
+            ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+            : disabled
+              ? 'border-slate-200 bg-slate-50 text-slate-300 cursor-default'
+              : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700'
         }`;
         btn.textContent = label;
         btn.disabled = disabled;
+        if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+        if (active) btn.setAttribute('aria-current', 'page');
         btn.addEventListener('click', onClick);
         paginationControls.appendChild(btn);
       };
 
-      makeBtn('◀◀ 처음', () => goPage(1), currentPage <= 1, false, true);
-      makeBtn('◀ 이전', () => goPage(currentPage - 1), currentPage <= 1, false, false);
+      makeBtn('«', () => goPage(1), currentPage <= 1, false, '첫 페이지');
+      makeBtn('이전', () => goPage(currentPage - 1), currentPage <= 1, false, '이전 페이지');
       for (let i = 1; i <= totalPages; i++) {
         if (
           totalPages <= 7 ||
@@ -330,39 +769,52 @@ const hasActiveFilters =
           i === totalPages ||
           (i >= currentPage - 1 && i <= currentPage + 1)
         ) {
-          makeBtn(String(i), () => goPage(i), false, i === currentPage, false);
+          makeBtn(String(i), () => goPage(i), false, i === currentPage, `${i}페이지`);
         } else if (i === currentPage - 2 || i === currentPage + 2) {
           const el = document.createElement('span');
-          el.className = 'px-1.5 py-2 text-sm text-slate-400 font-bold select-none';
+          el.className = 'px-1 text-xs font-bold text-slate-400 select-none';
           el.textContent = '\u2026';
           paginationControls.appendChild(el);
         }
       }
-      makeBtn('다음 ▶', () => goPage(currentPage + 1), currentPage >= totalPages, false, false);
-      makeBtn('마지막 ▶▶', () => goPage(totalPages), currentPage >= totalPages, false, true);
+      makeBtn('다음', () => goPage(currentPage + 1), currentPage >= totalPages, false, '다음 페이지');
+      makeBtn('»', () => goPage(totalPages), currentPage >= totalPages, false, '마지막 페이지');
     };
 
     const updateControls = (visibleCount: number) => {
-      filterButtons.forEach((btn) => {
-        btn.setAttribute(
-          'data-active',
-          String(state[btn.dataset.filter ?? ''] === btn.dataset.value)
-        );
+      lastVisibleCount = visibleCount;
+      filterSelects.forEach((select) => {
+        const key = select.dataset.filter;
+        if (key && select.value !== state[key]) select.value = state[key];
       });
 
+      if (addFilteredLabel) {
+        addFilteredLabel.textContent = `현재 결과 ${visibleCount}문항 모두 담기`;
+      }
+      if (addFilteredBtn) {
+        addFilteredBtn.disabled = bulkAdding || visibleCount === 0;
+        addFilteredBtn.setAttribute(
+          'aria-label',
+          `현재 검색 결과 ${visibleCount}문항을 현재 문제집에 모두 담기`
+        );
+      }
+
       if (resetBar) resetBar.toggleAttribute('hidden', !hasFilters());
+      renderChips();
       if (clearBtn) clearBtn.toggleAttribute('hidden', state.q === '');
+      if (filterError) filterError.toggleAttribute('hidden', !filterError.textContent);
       if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
 
       if (pageInfo) {
         const start = visibleCount === 0 ? 0 : (currentPage - 1) * PAGE + 1;
         const end = Math.min(currentPage * PAGE, visibleCount);
-        pageInfo.innerHTML = `페이지 <strong class="text-indigo-600 font-bold">${currentPage}</strong> / <strong>${lastTotalPages}</strong> · <span class="text-slate-400 font-normal">(${start}-${end} / ${visibleCount})</span>`;
+        pageInfo.innerHTML = `페이지 <strong class="font-bold text-indigo-600">${currentPage}</strong> / <strong>${lastTotalPages}</strong> · <span class="font-normal text-slate-400">(${start}-${end} / ${visibleCount})</span>`;
       }
     };
 
     const render = async () => {
       const token = ++renderToken;
+      if (!bulkAdding) setAddFilteredStatus('');
       if (grid) {
         grid.setAttribute('aria-busy', 'true');
         grid.classList.add('opacity-60');
@@ -372,11 +824,12 @@ const hasActiveFilters =
         let visibleCount: number;
         let cardsToShow: HTMLElement[];
 
-        if (hasFilters()) {
+        if (needsIndex()) {
           const items = await loadIndex();
           if (token !== renderToken) return;
 
-          const matched = filterItems(items);
+          refreshHierarchyControls(items);
+          const matched = sortItems(filterItems(items));
           visibleCount = matched.length;
           lastTotalPages = Math.max(1, Math.ceil(visibleCount / PAGE));
           currentPage = Math.max(1, Math.min(currentPage, lastTotalPages));
@@ -417,6 +870,7 @@ const hasActiveFilters =
           grid.toggleAttribute('hidden', visibleCount === 0);
         }
 
+        syncProgressBadges();
         if (countEl) countEl.textContent = String(visibleCount);
         if (emptyState) emptyState.toggleAttribute('hidden', visibleCount > 0);
         if (paginationBar) paginationBar.toggleAttribute('hidden', visibleCount === 0);
@@ -448,6 +902,64 @@ const hasActiveFilters =
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    addFilteredBtn?.addEventListener('click', async () => {
+      if (bulkAdding) return;
+      bulkAdding = true;
+      addFilteredBtn.disabled = true;
+      if (addFilteredLabel) addFilteredLabel.textContent = '현재 결과를 담는 중…';
+      setAddFilteredStatus('');
+
+      try {
+        const items = await loadIndex();
+        const matched = sortItems(filterItems(items));
+        if (matched.length === 0) {
+          setAddFilteredStatus('조건에 맞는 문항이 없어 담을 수 없습니다.', 'info');
+          return;
+        }
+
+        const workbook = getActiveWorkbook();
+        const report = addManyToCartWithReport(matched.map((item) => item.id));
+        const skipped: string[] = [];
+        if (report.skippedDuplicate > 0) {
+          skipped.push(`이미 담긴 ${report.skippedDuplicate}문항 제외`);
+        }
+        if (report.skippedLimit > 0) {
+          skipped.push(`최대 ${MAX_ITEMS}문항 제한으로 ${report.skippedLimit}문항 제외`);
+        }
+        const detail = skipped.length > 0 ? ` (${skipped.join(', ')})` : '';
+
+        if (report.added > 0) {
+          setAddFilteredStatus(
+            `현재 필터 결과 ${matched.length}문항 중 ${report.added}문항을 '${workbook.name}'에 담았습니다.${detail}`,
+            'success'
+          );
+        } else if (report.skippedLimit > 0) {
+          setAddFilteredStatus(
+            `'${workbook.name}'이(가) 최대 ${MAX_ITEMS}문항으로 가득 차 더 담을 수 없습니다.${detail}`,
+            'error'
+          );
+        } else {
+          setAddFilteredStatus(
+            `현재 필터 결과 ${matched.length}문항은 이미 '${workbook.name}'에 모두 담겨 있습니다.${detail}`,
+            'info'
+          );
+        }
+        renderWorkbookTarget();
+      } catch (error) {
+        console.error('[problems] failed to add filtered problems to workbook', error);
+        setAddFilteredStatus(
+          '현재 결과를 문제집에 담지 못했습니다. 잠시 후 다시 시도해 주세요.',
+          'error'
+        );
+      } finally {
+        bulkAdding = false;
+        if (addFilteredLabel) {
+          addFilteredLabel.textContent = `현재 결과 ${lastVisibleCount}문항 모두 담기`;
+        }
+        if (addFilteredBtn) addFilteredBtn.disabled = lastVisibleCount === 0;
+      }
+    });
+
     let searchTimer: number | undefined;
     searchInput?.addEventListener('input', () => {
       state.q = searchInput.value;
@@ -468,9 +980,37 @@ const hasActiveFilters =
       searchInput?.focus();
     });
 
-    filterButtons.forEach((btn) =>
-      btn.addEventListener('click', () => {
-        state[btn.dataset.filter ?? ''] = btn.dataset.value ?? '';
+    filterSelects.forEach((select) =>
+      select.addEventListener('change', async () => {
+        const key = select.dataset.filter;
+        if (!key) return;
+        state[key] = select.value;
+        if (key === 'subject') {
+          state.chapter = '';
+          state.subChapter = '';
+          state.concept = '';
+        } else if (key === 'chapter') {
+          state.subChapter = '';
+          state.concept = '';
+        } else if (key === 'subChapter') {
+          state.concept = '';
+        }
+
+        if (key === 'subject' || key === 'chapter' || key === 'subChapter') {
+          try {
+            const items = await loadIndex();
+            refreshHierarchyControls(items);
+          } catch (error) {
+            console.error('[problems] failed to load curriculum filters', error);
+            if (filterError) {
+              filterError.textContent = '분류 필터를 불러오지 못했습니다. 다시 시도해 주세요.';
+              filterError.removeAttribute('hidden');
+            }
+            return;
+          }
+        }
+
+        if (filterError) filterError.textContent = '';
         currentPage = 1;
         syncUrl();
         void render();
@@ -481,18 +1021,28 @@ const hasActiveFilters =
       btn.addEventListener('click', () => {
         state.q = '';
         state.year = 'all';
+        state.exam = 'all';
         state.subject = '전체';
+        state.chapter = '';
+        state.subChapter = '';
+        state.concept = '';
+        state.difficulty = 'all';
+        state.points = 'all';
+        state.answerType = 'all';
+        state.multi = 'all';
+        state.sort = 'newest';
         currentPage = 1;
         if (searchInput) searchInput.value = '';
+        if (indexItems) refreshHierarchyControls(indexItems);
         syncUrl();
         void render();
       })
     );
 
-    // 검색창/필터를 누르는 순간 인덱스를 미리 받아 첫 입력 지연을 줄입니다.
-    // (초기 로드에서는 받지 않아 Core Web Vitals 측정에 영향을 주지 않습니다.)
     const prefetchIndex = () => {
-      void loadIndex().catch(() => {});
+      void loadIndex()
+        .then((items) => refreshHierarchyControls(items))
+        .catch((error) => console.error('[problems] failed to prefetch filter index', error));
     };
     searchInput?.addEventListener('focus', prefetchIndex, { once: true });
     searchInput?.addEventListener('pointerdown', prefetchIndex, { once: true });
@@ -501,8 +1051,7 @@ const hasActiveFilters =
       if (target?.closest('[data-filter], [data-filter-reset]')) prefetchIndex();
     });
 
-    // URL에 페이지/필터가 있으면 첫 화면 카드를 잠시 숨겨 잘못된 페이지가 보이지 않게 합니다.
-    if (currentPage !== 1 || hasFilters()) {
+    if (currentPage !== 1 || needsIndex()) {
       if (grid) grid.setAttribute('hidden', '');
     }
 

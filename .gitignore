@@ -1,11 +1,49 @@
-node_modules/
-build/
-dist/
-.astro/
-coverage/
-.DS_Store
-*.log
-.env*
-!.env.example
-README.md
-cwv
+# ============================================================
+# 화이트리스트 .gitignore
+# 빌드/배포에 필요한 파일만 허용하고 나머지는 모두 무시합니다.
+# 규칙 순서: 전체 무시(*) -> 허용(!) -> 허용 범위 내 제외
+# ============================================================
+
+# 1) 기본: 모든 파일과 디렉터리 무시
+*
+
+# 2) 프로젝트/빌드 설정
+!/.gitignore
+!/.nvmrc
+!/astro.config.mjs
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+
+# 3) GitHub Actions (IndexNow 배포 후 제출 워크플로)
+!/.github/
+!/.github/workflows/
+!/.github/workflows/indexnow.yml
+
+# 4) 정적 자산 (robots, _redirects, 인증 파일, 문항 이미지 등)
+!/public/
+!/public/**
+
+# 5) Astro 소스
+!/src/
+!/src/**
+
+# 6) 문항 콘텐츠: 빌드에 쓰이는 MDX와 메타데이터만 허용
+#    (merged_output/, remove.py, 분류.jsonl 등은 제외)
+/src/content/problems/*
+!/src/content/problems/*.mdx
+!/src/content/problems/_metadata.json
+
+# 7) 배포 후 IndexNow 제출에 쓰는 스크립트
+!/scripts/
+!/scripts/indexnow.mjs
+!/scripts/indexnow-changed.mjs
+!/scripts/wait-for-deploy.mjs
+
+# 8) 허용된 디렉터리 안의 OS/로그/비밀 파일은 항상 제외
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+**/*.log
+**/.env
+**/.env.*

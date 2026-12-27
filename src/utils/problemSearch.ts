@@ -16,10 +16,10 @@ export function problemSearchBlob(problem: Problem): string {
     problem.subject,
     problem.unitName,
     problem.subChapter,
+    ...problem.concepts,
     `${problem.problemNumber}`,
     `${problem.problemNumber}번`,
     problem.problemBody,
-    problem.keyInsight,
     solutionText,
   ]
     .join(' ')

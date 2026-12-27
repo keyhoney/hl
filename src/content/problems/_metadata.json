@@ -7,7 +7,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수법칙을 이용한 식의 연산·변형과 간단히 하기"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -20,7 +22,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "도함수와 함숫값 조건을 이용한 원래 함수 구하기"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -33,7 +37,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 정의와 사분면별 부호·기본 관계식"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -46,7 +52,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "그래프·표를 이용한 극한값 판정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -59,7 +67,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "다항함수의 실수배·합·차·곱의 미분"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -72,7 +82,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "직선·접선과 다항함수로 둘러싸인 넓이·넓이비"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -85,7 +97,10 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열의 첫째항부터 제n항까지의 합(Sₙ)",
+      "등차수열의 공차·일반항·특정 항 계산 및 역산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -98,7 +113,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "구간별 함수의 연속과 경계점·구간 끝점에서의 연속 조건·미정계수 결정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -111,7 +128,10 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "홀짝·구간·대소 등 조건에 따라 나뉘는 점화식의 항 나열·규칙성 추론",
+      "특정 항으로부터 첫째항·다른 항·미정계수 역추론"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -124,7 +144,10 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "지수·로그방정식의 풀이(밑 통일·치환·로그 변환·정의역 검산)",
+      "실근의 개수·부호·범위 조건을 이용한 방정식의 미정계수 결정 및 모든 실수에서 성립하는 부등식의 계수 조건"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -137,7 +160,11 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "우함수·기함수·선대칭·점대칭·주기성을 이용한 정적분",
+      "절댓값·구간별 함수의 정적분",
+      "평행이동·대칭이동 및 그래프·도형의 넓이 관계를 이용한 정적분 계산·값 추론"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -150,7 +177,10 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙·코사인법칙을 이용한 변·각 계산과 외접원의 반지름",
+      "삼각함수의 정의와 사분면별 부호·기본 관계식"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -163,7 +193,11 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "교대·주기·블록 등 규칙적인 수의 나열과 패턴 추론 및 합",
+      "Σ의 뜻과 기본 성질·첨자 및 합의 구간 변환",
+      "자연수의 거듭제곱의 합 및 다항식 일반항의 합"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -176,7 +210,11 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분가능성",
+    "concepts": [
+      "절댓값 함수의 꺾임점·영점에서의 미분가능성 판정",
+      "구간별 함수의 연속과 경계점·구간 끝점에서의 연속 조건·미정계수 결정",
+      "그래프·극값·대칭 조건을 이용한 다항함수의 식·계수 결정"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -189,7 +227,11 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "삼각방정식·삼각부등식의 풀이와 해의 개수·해의 합",
+      "사인·코사인·탄젠트함수의 그래프 개형·주기·대칭성·영점·점근선",
+      "삼각함수의 정의와 사분면별 부호·기본 관계식"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 2
@@ -202,7 +244,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 기본 성질과 사칙연산"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 2
@@ -215,7 +259,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "도함수의 부호를 이용한 증가·감소 구간·극대·극소 판정과 극값 계산"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 11
@@ -228,7 +274,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열의 공비·일반항·특정 항 계산 및 역산"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 4
@@ -241,7 +289,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도함수의 정적분을 이용한 위치 변화·위치 계산"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 6
@@ -254,7 +304,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "피적분함수에 x와 t가 함께 있는 정적분 함수의 미분",
+      "정적분으로 정의된 함수의 도함수·극대·극소·그래프 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 8
@@ -267,7 +320,12 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "거듭제곱근",
+    "concepts": [
+      "n제곱근의 뜻·기호와 실수인 n제곱근의 개수",
+      "유리수·실수 지수와 거듭제곱근 표현의 상호 변환·계산",
+      "지수식의 값이 자연수·정수 등 특정 범위에 들도록 하는 미지수 결정",
+      "도함수·함숫값·계수 조건을 이용한 다항함수·항등식·중근·나머지정리 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 24
@@ -280,7 +338,12 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수 그래프와 직선의 교점을 이용한 방정식의 서로 다른 실근 개수 판정",
+      "삼차함수의 그래프·극값·근·점대칭성과 극점·변곡점",
+      "곡선 위의 점·접선 기울기가 주어진 경우의 접선 방정식",
+      "도함수·함숫값·계수 조건을 이용한 다항함수·항등식·중근·나머지정리 추론"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 61
@@ -293,7 +356,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "이항정리의 일반항과 특정 항의 계수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -306,7 +371,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "표·분할표·나무도표·사건 분할을 이용한 조건부확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -319,7 +386,10 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "표본공간·사건을 경우의 수로 구성하여 수학적 확률 계산",
+      "중복순열의 수와 함수의 개수·신호·자릿수 구성"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -332,7 +402,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복조합의 수 계산과 같은 종류의 물건 분배"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -345,7 +417,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "표본공간·사건을 경우의 수로 구성하여 수학적 확률 계산"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -358,7 +432,10 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열과 특정 위치·이웃·양 끝·분리 등 조건이 있는 나열",
+      "중복순열의 수와 함수의 개수·신호·자릿수 구성"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -371,7 +448,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "원순열",
+    "concepts": [
+      "원순열"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 48
@@ -384,7 +463,10 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "방정식·부등식·배수 조건을 만족하는 여사건의 확률",
+      "중복순열의 수와 함수의 개수·신호·자릿수 구성"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 47
@@ -397,7 +479,10 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "유리수·실수 지수와 거듭제곱근 표현의 상호 변환·계산",
+      "지수법칙을 이용한 식의 연산·변형과 간단히 하기"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -410,7 +495,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "다항함수의 실수배·합·차·곱의 미분"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -423,7 +510,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열의 공비·일반항·특정 항 계산 및 역산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -436,7 +525,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "구간별 함수의 연속과 경계점·구간 끝점에서의 연속 조건·미정계수 결정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -449,7 +540,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "도함수의 부호를 이용한 증가·감소 구간·극대·극소 판정과 극값 계산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -462,7 +555,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 정의와 사분면별 부호·기본 관계식"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -475,7 +570,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "부분분수 전개를 이용한 소거형 수열의 합"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -488,7 +585,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "극한 조건을 만족하는 다항함수·함수식과 미정계수 추론"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -501,7 +600,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속력 |v(t)|의 정적분을 이용한 총 이동거리 계산",
+      "수직선 위를 움직이는 점의 위치·속도·가속도 관계와 시각별 값 계산"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -514,7 +616,10 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 그래프",
+    "concepts": [
+      "계수·주기·위상·평행이동·대칭이동에 따른 그래프의 식·미정계수 결정",
+      "삼각방정식·삼각부등식의 풀이와 해의 개수·해의 합"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -527,7 +632,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "변수 상한·하한을 포함한 정적분 함수의 값·극한·미분",
+      "도함수와 함숫값 조건을 이용한 원래 함수 구하기"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -540,7 +648,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙·코사인법칙을 이용한 변·각 계산과 외접원의 반지름"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -553,7 +663,10 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "Sₙ의 이차함수적 해석과 합의 최대·최소·부호",
+      "등차수열의 공차·일반항·특정 항 계산 및 역산"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -566,7 +679,11 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "구간별 함수의 경계점 미분가능 조건·계수 결정",
+      "도함수·함숫값·계수 조건을 이용한 다항함수·항등식·중근·나머지정리 추론",
+      "미적분학의 기본정리를 이용한 정적분 계산"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -579,7 +696,10 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "홀짝·구간·대소 등 조건에 따라 나뉘는 점화식의 항 나열·규칙성 추론",
+      "특정 항으로부터 첫째항·다른 항·미정계수 역추론"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 1
@@ -592,7 +712,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 기본 성질과 사칙연산"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 2
@@ -605,7 +727,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "도함수와 함숫값 조건을 이용한 원래 함수 구하기"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 8
@@ -618,7 +742,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "Σ의 뜻과 기본 성질·첨자 및 합의 구간 변환"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 9
@@ -631,7 +757,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "평균변화율의 정의·계산과 기하학적 의미",
+      "다항함수의 실수배·합·차·곱의 미분"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 11
@@ -644,7 +773,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "함수 그래프와 직선의 교점을 이용한 방정식의 서로 다른 실근 개수 판정",
+      "삼차함수의 그래프·극값·근·점대칭성과 극점·변곡점"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 21
@@ -657,7 +789,12 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프와 직선의 교점·도형을 이용한 길이·넓이 계산",
+      "지수함수와 로그함수의 역함수 관계 및 y=x에 대한 대칭성과 교점",
+      "밑·계수·평행이동·대칭이동에 따른 그래프 변화와 점근선 방정식 결정",
+      "그래프 위의 점·교점·직선과의 교점을 이용한 계수·상수·기울기·내분점 결정"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 192
@@ -670,7 +807,11 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "곱·합에서 불연속성이 상쇄되는 조건과 인수 역추론",
+      "절댓값 함수의 꺾임점·영점에서의 미분가능성 판정",
+      "삼차함수의 그래프·극값·근·점대칭성과 극점·변곡점"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 108
@@ -683,7 +824,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이항분포",
+    "concepts": [
+      "이항분포의 평균·분산·표준편차"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -696,7 +839,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "표본공간·사건을 경우의 수로 구성하여 수학적 확률 계산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -709,7 +854,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "이항정리의 일반항과 특정 항의 계수"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -722,7 +869,10 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "사건의 단계별 발생 경로와 경우 분할을 이용한 조건부확률",
+      "표본공간·사건을 경우의 수로 구성하여 수학적 확률 계산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -735,7 +885,11 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "표본평균의 분포",
+    "concepts": [
+      "표본평균의 정규분포·표준화를 이용한 확률 계산",
+      "표본평균의 평균·분산·표준편차와 표본분포",
+      "대칭성·표준화를 이용한 평균·표준편차·경계값 역추론"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -748,7 +902,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복순열의 수와 함수의 개수·신호·자릿수 구성"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -761,7 +917,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이산확률분포",
+    "concepts": [
+      "E(X²)과 V(X)의 관계 및 분포표의 미정값 완성·역산"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 78
@@ -774,7 +932,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "음이 아닌 정수해·양의 정수해의 개수"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 218
@@ -787,7 +947,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수법칙을 이용한 식의 연산·변형과 간단히 하기"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -800,7 +962,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "다항함수의 실수배·합·차·곱의 미분"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -813,7 +977,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열의 공차·일반항·특정 항 계산 및 역산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -826,7 +992,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "그래프·표를 이용한 극한값 판정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -839,7 +1007,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "홀짝·구간·대소 등 조건에 따라 나뉘는 점화식의 항 나열·규칙성 추론"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -852,7 +1022,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "함수 그래프와 직선의 교점을 이용한 방정식의 서로 다른 실근 개수 판정",
+      "삼차함수의 그래프·극값·근·점대칭성과 극점·변곡점"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -865,7 +1038,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 정의와 사분면별 부호·기본 관계식"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -878,7 +1053,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "넓이의 이등분·넓이비·면적 조건을 이용한 계수 결정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -891,7 +1068,10 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프 위의 점·교점·직선과의 교점을 이용한 계수·상수·기울기·내분점 결정",
+      "지수·로그방정식의 풀이(밑 통일·치환·로그 변환·정의역 검산)"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -904,7 +1084,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "두 곡선의 공통접선과 접선의 직교·기울기 관계",
+      "다항함수의 실수배·합·차·곱의 미분"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -917,7 +1100,10 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 그래프",
+    "concepts": [
+      "사인·코사인·탄젠트함수의 그래프 개형·주기·대칭성·영점·점근선",
+      "특수각·각의 변환 공식을 이용한 삼각함숫값·식의 계산·정리"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -930,7 +1116,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "조건을 만족하는 함수의 추론",
+    "concepts": [
+      "구간별 함수의 연속과 경계점·구간 끝점에서의 연속 조건·미정계수 결정"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -943,7 +1131,11 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "밑의 변환 공식·연쇄법칙을 이용한 로그식의 변형·계산",
+      "로그의 기본 성질과 사칙연산",
+      "지수법칙을 이용한 식의 연산·변형과 간단히 하기"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -956,7 +1148,11 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속력 |v(t)|의 정적분을 이용한 총 이동거리 계산",
+      "속도함수의 정적분을 이용한 위치 변화·위치 계산",
+      "속도의 부호를 이용한 운동 방향·정지·방향 전환 시각 판정"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -969,7 +1165,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙·코사인법칙을 이용한 변·각 계산과 외접원의 반지름"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 2
@@ -982,7 +1180,10 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "밑의 변환 공식·연쇄법칙을 이용한 로그식의 변형·계산",
+      "로그의 기본 성질과 사칙연산"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 3
@@ -995,7 +1196,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "도함수와 함숫값 조건을 이용한 원래 함수 구하기"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 4
@@ -1008,7 +1211,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "Σ의 뜻과 기본 성질·첨자 및 합의 구간 변환"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 12
@@ -1021,7 +1226,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "그래프의 개형",
+    "concepts": [
+      "실수 전체 또는 특정 구간에서 증가·감소가 되기 위한 계수 조건"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 6
@@ -1034,7 +1241,10 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "구간별 함수의 경계점 미분가능 조건·계수 결정",
+      "미적분학의 기본정리를 이용한 정적분 계산"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 110
@@ -1047,7 +1257,10 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "이웃하는 두 항·세 항 사이의 점화식 해석과 항 계산",
+      "등비수열의 첫째항부터 제n항까지의 합"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 678
@@ -1060,7 +1273,11 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "구간별 함수·합성함수의 좌극한·우극한 판정",
+      "근의 부호·위치·구간 조건을 이용한 미정계수 결정",
+      "도함수와 함숫값 조건을 이용한 원래 함수 구하기"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 9
@@ -1073,7 +1290,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "이항정리의 일반항과 특정 항의 계수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -1086,7 +1305,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이항분포",
+    "concepts": [
+      "이항분포를 따르는 aX+b의 평균·분산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -1099,7 +1320,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "음이 아닌 정수해·양의 정수해의 개수"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -1112,7 +1335,10 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "여사건을 이용한 확률 계산",
+      "표본공간·사건을 경우의 수로 구성하여 수학적 확률 계산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -1125,7 +1351,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "모평균의 추정",
+    "concepts": [
+      "모평균의 신뢰구간 계산과 신뢰구간의 길이·오차의 한계"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -1138,7 +1366,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복순열의 수와 함수의 개수·신호·자릿수 구성"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -1151,7 +1381,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "연속확률분포",
+    "concepts": [
+      "확률밀도함수의 성질과 넓이를 이용한 확률 계산"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 31
@@ -1164,7 +1396,10 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "독립과 종속",
+    "concepts": [
+      "사건의 단계별 발생 경로와 경우 분할을 이용한 조건부확률",
+      "독립시행에서 특정 순서·성공 횟수·특정 배열 조건의 확률"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 191
@@ -1177,7 +1412,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -1190,7 +1427,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -1203,7 +1442,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -1216,7 +1457,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -1229,7 +1472,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -1242,7 +1487,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -1255,7 +1502,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "함수의 최대 또는 최소",
+    "concepts": [
+      "함수의 최대 또는 최소"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -1268,7 +1517,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "그래프의 개형",
+    "concepts": [
+      "그래프의 개형"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -1281,7 +1532,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -1294,7 +1547,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -1307,7 +1562,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -1320,7 +1577,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -1333,7 +1592,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프에서 도형의 성질"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -1346,7 +1607,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -1359,7 +1622,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 2
@@ -1372,7 +1637,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 6
@@ -1385,7 +1652,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 15
@@ -1398,7 +1667,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 3
@@ -1411,7 +1682,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 2
@@ -1424,7 +1697,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 13
@@ -1437,7 +1712,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "지수, 로그가 정수가 되기 위한 조건",
+    "concepts": [
+      "지수, 로그가 정수가 되기 위한 조건"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 426
@@ -1450,7 +1727,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 19
@@ -1463,7 +1742,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -1476,7 +1757,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -1489,7 +1772,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "독립과 종속",
+    "concepts": [
+      "독립과 종속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -1502,7 +1787,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -1515,7 +1802,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복 순열"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -1528,7 +1817,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -1541,7 +1832,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 115
@@ -1554,7 +1847,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 9
@@ -1567,7 +1862,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -1580,7 +1877,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -1593,7 +1892,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -1606,7 +1907,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -1619,7 +1922,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -1632,7 +1937,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -1645,7 +1952,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -1658,7 +1967,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -1671,7 +1982,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -1684,7 +1997,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -1697,7 +2012,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "거듭제곱근",
+    "concepts": [
+      "거듭제곱근"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -1710,7 +2027,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "그래프와 도형의 성질에 관한 극한",
+    "concepts": [
+      "그래프와 도형의 성질에 관한 극한"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -1723,7 +2042,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -1736,7 +2057,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -1749,7 +2072,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 3
@@ -1762,7 +2087,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 7
@@ -1775,7 +2102,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 16
@@ -1788,7 +2117,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 13
@@ -1801,7 +2132,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 4
@@ -1814,7 +2147,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 80
@@ -1827,7 +2162,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프에서 도형의 성질"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 220
@@ -1840,7 +2177,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 58
@@ -1853,7 +2192,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -1866,7 +2207,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -1879,7 +2222,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "정규분포",
+    "concepts": [
+      "정규분포"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -1892,7 +2237,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "원순열",
+    "concepts": [
+      "원순열"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -1905,7 +2252,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이산확률분포",
+    "concepts": [
+      "이산확률분포"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -1918,7 +2267,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -1931,7 +2282,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "표본평균",
+    "concepts": [
+      "표본평균"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 175
@@ -1944,7 +2297,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복 순열"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 260
@@ -1957,7 +2312,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -1970,7 +2327,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -1983,7 +2342,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -1996,7 +2357,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -2009,7 +2372,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -2022,7 +2387,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -2035,7 +2402,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -2048,7 +2417,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -2061,7 +2432,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "함수의 최대 또는 최소",
+    "concepts": [
+      "함수의 최대 또는 최소"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -2074,7 +2447,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -2087,7 +2462,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -2100,7 +2477,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -2113,7 +2492,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "지수, 로그가 정수가 되기 위한 조건",
+    "concepts": [
+      "지수, 로그가 정수가 되기 위한 조건"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -2126,7 +2507,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "조건을 만족하는 함수의 추론",
+    "concepts": [
+      "조건을 만족하는 함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -2139,7 +2522,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 5
@@ -2152,7 +2537,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 10
@@ -2165,7 +2552,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 15
@@ -2178,7 +2567,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 22
@@ -2191,7 +2582,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 7
@@ -2204,7 +2597,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 17
@@ -2217,7 +2612,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "로그함수의 그래프",
+    "concepts": [
+      "로그함수의 그래프"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 33
@@ -2230,7 +2627,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 13
@@ -2243,7 +2642,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -2256,7 +2657,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -2269,7 +2672,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -2282,7 +2687,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -2295,7 +2702,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "모평균의 추정",
+    "concepts": [
+      "모평균의 추정"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -2308,7 +2717,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "연속확률분포",
+    "concepts": [
+      "연속확률분포"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -2321,7 +2732,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 49
@@ -2334,7 +2747,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 100
@@ -2347,7 +2762,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -2360,7 +2777,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -2373,7 +2792,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -2386,7 +2807,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -2399,7 +2822,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -2412,7 +2837,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -2425,7 +2852,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "로그함수의 그래프",
+    "concepts": [
+      "로그함수의 그래프"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -2438,7 +2867,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -2451,7 +2882,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "수열의 합과 일반항 사이의 관계",
+    "concepts": [
+      "수열의 합과 일반항 사이의 관계"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -2464,7 +2897,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -2477,7 +2912,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "그래프와 도형의 성질에 관한 극한",
+    "concepts": [
+      "그래프와 도형의 성질에 관한 극한"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -2490,7 +2927,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -2503,7 +2942,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -2516,7 +2957,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -2529,7 +2972,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 2
@@ -2542,7 +2987,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 3
@@ -2555,7 +3002,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 33
@@ -2568,7 +3017,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 6
@@ -2581,7 +3032,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 8
@@ -2594,7 +3047,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 39
@@ -2607,7 +3062,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "명제의 진위 판단",
+    "concepts": [
+      "명제의 진위 판단"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 110
@@ -2620,7 +3077,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "그래프의 개형",
+    "concepts": [
+      "그래프의 개형"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 380
@@ -2633,7 +3092,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -2646,7 +3107,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -2659,7 +3122,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -2672,7 +3137,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -2685,7 +3152,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -2698,7 +3167,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복 순열"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 5
@@ -2711,7 +3182,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 25
@@ -2724,7 +3197,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 51
@@ -2737,7 +3212,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -2750,7 +3227,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -2763,7 +3242,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -2776,7 +3257,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -2789,7 +3272,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -2802,7 +3287,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -2815,7 +3302,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 연산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -2828,7 +3317,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -2841,7 +3332,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -2854,7 +3347,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -2867,7 +3362,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -2880,7 +3377,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -2893,7 +3392,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "그래프의 개형",
+    "concepts": [
+      "그래프의 개형"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -2906,7 +3407,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "지수함수의 그래프",
+    "concepts": [
+      "지수함수의 그래프"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -2919,7 +3422,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 4
@@ -2932,7 +3437,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 6
@@ -2945,7 +3452,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 24
@@ -2958,7 +3467,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 5
@@ -2971,7 +3482,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 4
@@ -2984,7 +3497,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 98
@@ -2997,7 +3512,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 19
@@ -3010,7 +3527,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 10
@@ -3023,7 +3542,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이항분포",
+    "concepts": [
+      "이항분포"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -3036,7 +3557,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -3049,7 +3572,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -3062,7 +3587,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "정규분포",
+    "concepts": [
+      "정규분포"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -3075,7 +3602,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -3088,7 +3617,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "표본평균",
+    "concepts": [
+      "표본평균"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -3101,7 +3632,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "독립과 종속",
+    "concepts": [
+      "독립과 종속"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 62
@@ -3114,7 +3647,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 336
@@ -3127,7 +3662,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -3140,7 +3677,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -3153,7 +3692,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -3166,7 +3707,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -3179,7 +3722,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -3192,7 +3737,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -3205,7 +3752,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -3218,7 +3767,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -3231,7 +3782,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 연산"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -3244,7 +3797,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -3257,7 +3812,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -3270,7 +3827,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -3283,7 +3842,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -3296,7 +3857,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -3309,7 +3872,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 3
@@ -3322,7 +3887,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 2
@@ -3335,7 +3902,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 8
@@ -3348,7 +3917,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 9
@@ -3361,7 +3932,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 32
@@ -3374,7 +3947,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 25
@@ -3387,7 +3962,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "제한된 범위에서 최대 또는 최소",
+    "concepts": [
+      "제한된 범위에서 최대 또는 최소"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 10
@@ -3400,7 +3977,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 483
@@ -3413,7 +3992,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -3426,7 +4007,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "독립과 종속",
+    "concepts": [
+      "독립과 종속"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -3439,7 +4022,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -3452,7 +4037,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이산확률분포",
+    "concepts": [
+      "이산확률분포"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -3465,7 +4052,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "모평균의 추정",
+    "concepts": [
+      "모평균의 추정"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -3478,7 +4067,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 4
@@ -3491,7 +4082,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 196
@@ -3504,7 +4097,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "정규분포",
+    "concepts": [
+      "정규분포"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 673
@@ -3517,7 +4112,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -3530,7 +4127,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -3543,7 +4142,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -3556,7 +4157,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -3569,7 +4172,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -3582,7 +4187,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -3595,7 +4202,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -3608,7 +4217,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -3621,7 +4232,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -3634,7 +4247,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -3647,7 +4262,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -3660,7 +4277,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프에서 도형의 성질"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -3673,7 +4292,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -3686,7 +4307,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -3699,7 +4322,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 2
@@ -3712,7 +4337,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 7
@@ -3725,7 +4352,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 23
@@ -3738,7 +4367,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 2
@@ -3751,7 +4382,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "속도와 거리",
+    "concepts": [
+      "속도와 거리"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 16
@@ -3764,7 +4397,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 그래프",
+    "concepts": [
+      "삼각함수의 그래프"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 24
@@ -3777,7 +4412,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 15
@@ -3790,7 +4427,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 231
@@ -3803,7 +4442,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -3816,7 +4457,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -3829,7 +4472,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -3842,7 +4487,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -3855,7 +4502,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "원순열",
+    "concepts": [
+      "원순열"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -3868,7 +4517,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -3881,7 +4532,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 6
@@ -3894,7 +4547,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 108
@@ -3907,7 +4562,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -3920,7 +4577,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -3933,7 +4592,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -3946,7 +4607,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -3959,7 +4622,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -3972,7 +4637,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -3985,7 +4652,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -3998,7 +4667,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 연산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -4011,7 +4682,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -4024,7 +4697,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -4037,7 +4712,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "속도와 가속도",
+    "concepts": [
+      "속도와 가속도"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -4050,7 +4727,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -4063,7 +4742,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -4076,7 +4757,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프에서 도형의 성질"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -4089,7 +4772,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 1
@@ -4102,7 +4787,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 7
@@ -4115,7 +4802,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 5
@@ -4128,7 +4817,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 29
@@ -4141,7 +4832,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 4
@@ -4154,7 +4847,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 15
@@ -4167,7 +4862,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 31
@@ -4180,7 +4877,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 8
@@ -4193,7 +4892,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -4206,7 +4907,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "독립과 종속",
+    "concepts": [
+      "독립과 종속"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -4219,7 +4922,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -4232,7 +4937,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "표본평균의 분포",
+    "concepts": [
+      "표본평균의 분포"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -4245,7 +4952,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이산확률분포",
+    "concepts": [
+      "이산확률분포"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -4258,7 +4967,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -4271,7 +4982,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이항분포와 정규분포의 관계",
+    "concepts": [
+      "이항분포와 정규분포의 관계"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 994
@@ -4284,7 +4997,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 93
@@ -4297,7 +5012,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -4310,7 +5027,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -4323,7 +5042,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -4336,7 +5057,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -4349,7 +5072,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -4362,7 +5087,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -4375,7 +5102,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -4388,7 +5117,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 연산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -4401,7 +5132,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -4414,7 +5147,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "함수의 최대 또는 최소",
+    "concepts": [
+      "함수의 최대 또는 최소"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -4427,7 +5162,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "속도와 가속도",
+    "concepts": [
+      "속도와 가속도"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -4440,7 +5177,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "수열의 합과 일반항 사이의 관계",
+    "concepts": [
+      "수열의 합과 일반항 사이의 관계"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -4453,7 +5192,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -4466,7 +5207,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -4479,7 +5222,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분가능성",
+    "concepts": [
+      "미분가능성"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 2
@@ -4492,7 +5237,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 7
@@ -4505,7 +5252,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 33
@@ -4518,7 +5267,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 96
@@ -4531,7 +5282,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 41
@@ -4544,7 +5297,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "지수함수의 그래프",
+    "concepts": [
+      "지수함수의 그래프"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 36
@@ -4557,7 +5312,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 16
@@ -4570,7 +5327,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 64
@@ -4583,7 +5342,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -4596,7 +5357,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -4609,7 +5372,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "모평균의 추정",
+    "concepts": [
+      "모평균의 추정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -4622,7 +5387,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -4635,7 +5402,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "표본평균의 분포",
+    "concepts": [
+      "표본평균의 분포"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -4648,7 +5417,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -4661,7 +5432,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "정규분포",
+    "concepts": [
+      "정규분포"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 25
@@ -4674,7 +5447,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 19
@@ -4687,7 +5462,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 2
@@ -4700,7 +5477,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -4713,7 +5492,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -4726,7 +5507,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -4739,7 +5522,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -4752,7 +5537,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 그래프",
+    "concepts": [
+      "삼각함수의 그래프"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 4
@@ -4765,7 +5552,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -4778,7 +5567,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -4791,7 +5582,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -4804,7 +5597,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "그래프에서 도형의 성질",
+    "concepts": [
+      "그래프에서 도형의 성질"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -4817,7 +5612,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "속도와 가속도",
+    "concepts": [
+      "속도와 가속도"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -4830,7 +5627,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -4843,7 +5642,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -4856,7 +5657,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -4869,7 +5672,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "함수의 추론",
+    "concepts": [
+      "함수의 추론"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 1
@@ -4882,7 +5687,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 2
@@ -4895,7 +5702,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 6
@@ -4908,7 +5717,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 133
@@ -4921,7 +5732,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 8
@@ -4934,7 +5747,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 85
@@ -4947,7 +5762,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "조건을 만족하는 함수의 추론",
+    "concepts": [
+      "조건을 만족하는 함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 42
@@ -4960,7 +5777,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "로그함수의 그래프",
+    "concepts": [
+      "로그함수의 그래프"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 38
@@ -4973,7 +5792,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "같은 것이 있는 순열",
+    "concepts": [
+      "같은 것이 있는 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -4986,7 +5807,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -4999,7 +5822,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "N. 이항정리와 이항계수",
-    "concept": "전개식의 계수",
+    "concepts": [
+      "전개식의 계수"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -5012,7 +5837,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -5025,7 +5852,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "원순열",
+    "concepts": [
+      "원순열"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 1
@@ -5038,7 +5867,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -5051,7 +5882,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 44
@@ -5064,7 +5897,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 115
@@ -5077,7 +5912,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -5090,7 +5927,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -5103,7 +5942,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -5116,7 +5957,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -5129,7 +5972,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -5142,7 +5987,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -5155,7 +6002,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -5168,7 +6017,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 연산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -5181,7 +6032,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 2
@@ -5194,7 +6047,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -5207,7 +6062,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "속도와 가속도",
+    "concepts": [
+      "속도와 가속도"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 5
@@ -5220,7 +6077,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "지수함수의 그래프",
+    "concepts": [
+      "지수함수의 그래프"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 1
@@ -5233,7 +6092,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "G. 함수의 극한",
-    "concept": "함수의 극한",
+    "concepts": [
+      "함수의 극한"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -5246,7 +6107,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 그래프",
+    "concepts": [
+      "삼각함수의 그래프"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 3
@@ -5259,7 +6122,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 5
@@ -5272,7 +6137,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 8
@@ -5285,7 +6152,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "정적분",
+    "concepts": [
+      "정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 17
@@ -5298,7 +6167,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등차수열",
+    "concepts": [
+      "등차수열"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 30
@@ -5311,7 +6182,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 10
@@ -5324,7 +6197,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 12
@@ -5337,7 +6212,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 296
@@ -5350,7 +6227,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "로그함수의 그래프",
+    "concepts": [
+      "로그함수의 그래프"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 73
@@ -5363,7 +6242,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -5376,7 +6257,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -5389,7 +6272,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -5402,7 +6287,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "모평균의 추정",
+    "concepts": [
+      "모평균의 추정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -5415,7 +6302,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이산확률분포",
+    "concepts": [
+      "이산확률분포"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -5428,7 +6317,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -5441,7 +6332,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이항분포와 정규분포의 관계",
+    "concepts": [
+      "이항분포와 정규분포의 관계"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 23
@@ -5454,7 +6347,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 80
@@ -5467,7 +6362,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "지수의 연산",
+    "concepts": [
+      "지수의 연산"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -5480,7 +6377,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "미분계수와 도함수",
+    "concepts": [
+      "미분계수와 도함수"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 4
@@ -5493,7 +6392,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "시그마의 뜻과 성질",
+    "concepts": [
+      "시그마의 뜻과 성질"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 5
@@ -5506,7 +6407,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "함수의 연속",
+    "concepts": [
+      "함수의 연속"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -5519,7 +6422,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "I. 도함수",
-    "concept": "곱함수의 미분법",
+    "concepts": [
+      "곱함수의 미분법"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 3
@@ -5532,7 +6437,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "A. 지수와 로그",
-    "concept": "로그의 연산",
+    "concepts": [
+      "로그의 연산"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -5545,7 +6452,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "곡선 사이의 넓이",
+    "concepts": [
+      "곡선 사이의 넓이"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -5558,7 +6467,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "삼각함수의 값",
+    "concepts": [
+      "삼각함수의 값"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 1
@@ -5571,7 +6482,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "극대와 극소",
+    "concepts": [
+      "극대와 극소"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -5584,7 +6497,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "지수함수의 그래프",
+    "concepts": [
+      "지수함수의 그래프"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -5597,7 +6512,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "속도와 가속도",
+    "concepts": [
+      "속도와 가속도"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 3
@@ -5610,7 +6527,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "D. 등차수열과 등비수열",
-    "concept": "등비수열",
+    "concepts": [
+      "등비수열"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -5623,7 +6542,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "접선의 방정식",
+    "concepts": [
+      "접선의 방정식"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 5
@@ -5636,7 +6557,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 4
@@ -5649,7 +6572,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "L. 정적분",
-    "concept": "미적분학의 기본 정리",
+    "concepts": [
+      "미적분학의 기본 정리"
+    ],
     "difficulty": 5,
     "answerType": "mcq",
     "answer": 4
@@ -5662,7 +6587,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "F. 수학적 귀납법",
-    "concept": "수열의 귀납적 정의",
+    "concepts": [
+      "수열의 귀납적 정의"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 9
@@ -5675,7 +6602,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "3. 적분",
     "subChapter": "K. 부정적분",
-    "concept": "부정적분",
+    "concepts": [
+      "부정적분"
+    ],
     "difficulty": 1,
     "answerType": "short",
     "answer": 16
@@ -5688,7 +6617,9 @@
     "subject": "대수",
     "chapter": "2. 삼각함수",
     "subChapter": "C. 삼각함수",
-    "concept": "사인법칙과 코사인법칙",
+    "concepts": [
+      "사인법칙과 코사인법칙"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 12
@@ -5701,7 +6632,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "2. 미분",
     "subChapter": "J. 도함수의 활용",
-    "concept": "방정식과 부등식에의 활용",
+    "concepts": [
+      "방정식과 부등식에의 활용"
+    ],
     "difficulty": 3,
     "answerType": "short",
     "answer": 15
@@ -5714,7 +6647,9 @@
     "subject": "대수",
     "chapter": "3. 수열",
     "subChapter": "E. 수열의 합",
-    "concept": "여러 가지 수열의 합",
+    "concepts": [
+      "여러 가지 수열의 합"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 130
@@ -5727,7 +6662,9 @@
     "subject": "미적분Ⅰ",
     "chapter": "1. 함수의 극한과 연속",
     "subChapter": "H. 함수의 연속",
-    "concept": "조건을 만족하는 함수의 추론",
+    "concepts": [
+      "조건을 만족하는 함수의 추론"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 65
@@ -5740,7 +6677,9 @@
     "subject": "대수",
     "chapter": "1. 지수함수와 로그함수",
     "subChapter": "B. 지수함수와 로그함수",
-    "concept": "로그함수의 그래프",
+    "concepts": [
+      "로그함수의 그래프"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 457
@@ -5753,7 +6692,9 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 순열",
+    "concepts": [
+      "중복 순열"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 3
@@ -5766,7 +6707,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 1,
     "answerType": "mcq",
     "answer": 1
@@ -5779,7 +6722,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "O. 수학적 확률",
-    "concept": "수학적 확률",
+    "concepts": [
+      "수학적 확률"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 2
@@ -5792,7 +6737,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "R. 통계적 추정",
-    "concept": "모평균의 추정",
+    "concepts": [
+      "모평균의 추정"
+    ],
     "difficulty": 2,
     "answerType": "mcq",
     "answer": 5
@@ -5805,7 +6752,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이산확률분포",
+    "concepts": [
+      "이산확률분포"
+    ],
     "difficulty": 3,
     "answerType": "mcq",
     "answer": 4
@@ -5818,7 +6767,9 @@
     "subject": "확률과 통계",
     "chapter": "2. 확률",
     "subChapter": "P. 조건부 확률",
-    "concept": "조건부 확률",
+    "concepts": [
+      "조건부 확률"
+    ],
     "difficulty": 4,
     "answerType": "mcq",
     "answer": 2
@@ -5831,7 +6782,9 @@
     "subject": "확률과 통계",
     "chapter": "3. 통계",
     "subChapter": "Q. 확률분포",
-    "concept": "이항분포와 정규분포의 관계",
+    "concepts": [
+      "이항분포와 정규분포의 관계"
+    ],
     "difficulty": 4,
     "answerType": "short",
     "answer": 977
@@ -5844,9 +6797,1181 @@
     "subject": "확률과 통계",
     "chapter": "1. 경우의 수",
     "subChapter": "M. 여러 가지 순열과 중복 조합",
-    "concept": "중복 조합",
+    "concepts": [
+      "중복 조합"
+    ],
     "difficulty": 5,
     "answerType": "short",
     "answer": 262
+  },
+  "20270601": {
+    "source": "2027학년도 6월 모평 1번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270602": {
+    "source": "2027학년도 6월 모평 2번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270603": {
+    "source": "2027학년도 6월 모평 3번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270604": {
+    "source": "2027학년도 6월 모평 4번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270605": {
+    "source": "2027학년도 6월 모평 5번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270606": {
+    "source": "2027학년도 6월 모평 6번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270607": {
+    "source": "2027학년도 6월 모평 7번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270608": {
+    "source": "2027학년도 6월 모평 8번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270609": {
+    "source": "2027학년도 6월 모평 9번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270610": {
+    "source": "2027학년도 6월 모평 10번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270611": {
+    "source": "2027학년도 6월 모평 11번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270612": {
+    "source": "2027학년도 6월 모평 12번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270613": {
+    "source": "2027학년도 6월 모평 13번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270614": {
+    "source": "2027학년도 6월 모평 14번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270615": {
+    "source": "2027학년도 6월 모평 15번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270616": {
+    "source": "2027학년도 6월 모평 16번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "short",
+    "answer": 2
+  },
+  "20270617": {
+    "source": "2027학년도 6월 모평 17번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "short",
+    "answer": 10
+  },
+  "20270618": {
+    "source": "2027학년도 6월 모평 18번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "short",
+    "answer": 15
+  },
+  "20270619": {
+    "source": "2027학년도 6월 모평 19번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "short",
+    "answer": 9
+  },
+  "20270620": {
+    "source": "2027학년도 6월 모평 20번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 48
+  },
+  "20270621": {
+    "source": "2027학년도 6월 모평 21번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 11
+  },
+  "20270622": {
+    "source": "2027학년도 6월 모평 22번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "short",
+    "answer": 32
+  },
+  "20270623": {
+    "source": "2027학년도 6월 모평 23번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270624": {
+    "source": "2027학년도 6월 모평 24번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270625": {
+    "source": "2027학년도 6월 모평 25번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270626": {
+    "source": "2027학년도 6월 모평 26번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270627": {
+    "source": "2027학년도 6월 모평 27번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270628": {
+    "source": "2027학년도 6월 모평 28번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270629": {
+    "source": "2027학년도 6월 모평 29번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 98
+  },
+  "20270630": {
+    "source": "2027학년도 6월 모평 30번",
+    "year": 2027,
+    "month": 6,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "short",
+    "answer": 780
+  },
+  "20270901": {
+    "source": "2027학년도 9월 모평 1번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270902": {
+    "source": "2027학년도 9월 모평 2번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270903": {
+    "source": "2027학년도 9월 모평 3번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270904": {
+    "source": "2027학년도 9월 모평 4번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270905": {
+    "source": "2027학년도 9월 모평 5번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270906": {
+    "source": "2027학년도 9월 모평 6번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270907": {
+    "source": "2027학년도 9월 모평 7번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270908": {
+    "source": "2027학년도 9월 모평 8번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270909": {
+    "source": "2027학년도 9월 모평 9번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270910": {
+    "source": "2027학년도 9월 모평 10번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270911": {
+    "source": "2027학년도 9월 모평 11번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270912": {
+    "source": "2027학년도 9월 모평 12번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270913": {
+    "source": "2027학년도 9월 모평 13번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270914": {
+    "source": "2027학년도 9월 모평 14번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270915": {
+    "source": "2027학년도 9월 모평 15번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270916": {
+    "source": "2027학년도 9월 모평 16번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "short",
+    "answer": 6
+  },
+  "20270917": {
+    "source": "2027학년도 9월 모평 17번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "short",
+    "answer": 11
+  },
+  "20270918": {
+    "source": "2027학년도 9월 모평 18번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "short",
+    "answer": 38
+  },
+  "20270919": {
+    "source": "2027학년도 9월 모평 19번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "short",
+    "answer": 15
+  },
+  "20270920": {
+    "source": "2027학년도 9월 모평 20번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 17
+  },
+  "20270921": {
+    "source": "2027학년도 9월 모평 21번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 12
+  },
+  "20270922": {
+    "source": "2027학년도 9월 모평 22번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "short",
+    "answer": 97
+  },
+  "20270923": {
+    "source": "2027학년도 9월 모평 23번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20270924": {
+    "source": "2027학년도 9월 모평 24번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20270925": {
+    "source": "2027학년도 9월 모평 25번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270926": {
+    "source": "2027학년도 9월 모평 26번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20270927": {
+    "source": "2027학년도 9월 모평 27번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20270928": {
+    "source": "2027학년도 9월 모평 28번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20270929": {
+    "source": "2027학년도 9월 모평 29번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 190
+  },
+  "20270930": {
+    "source": "2027학년도 9월 모평 30번",
+    "year": 2027,
+    "month": 9,
+    "examType": "모평",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "short",
+    "answer": 170
+  },
+  "20271101": {
+    "source": "2027학년도 수능 1번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20271102": {
+    "source": "2027학년도 수능 2번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20271103": {
+    "source": "2027학년도 수능 3번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20271104": {
+    "source": "2027학년도 수능 4번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20271105": {
+    "source": "2027학년도 수능 5번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20271106": {
+    "source": "2027학년도 수능 6번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20271107": {
+    "source": "2027학년도 수능 7번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20271108": {
+    "source": "2027학년도 수능 8번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20271109": {
+    "source": "2027학년도 수능 9번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20271110": {
+    "source": "2027학년도 수능 10번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20271111": {
+    "source": "2027학년도 수능 11번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20271112": {
+    "source": "2027학년도 수능 12번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20271113": {
+    "source": "2027학년도 수능 13번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20271114": {
+    "source": "2027학년도 수능 14번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 4
+  },
+  "20271115": {
+    "source": "2027학년도 수능 15번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20271116": {
+    "source": "2027학년도 수능 16번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "short",
+    "answer": 2
+  },
+  "20271117": {
+    "source": "2027학년도 수능 17번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "short",
+    "answer": 20
+  },
+  "20271118": {
+    "source": "2027학년도 수능 18번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "short",
+    "answer": 5
+  },
+  "20271119": {
+    "source": "2027학년도 수능 19번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "short",
+    "answer": 31
+  },
+  "20271120": {
+    "source": "2027학년도 수능 20번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 169
+  },
+  "20271121": {
+    "source": "2027학년도 수능 21번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 135
+  },
+  "20271122": {
+    "source": "2027학년도 수능 22번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "short",
+    "answer": 98
+  },
+  "20271123": {
+    "source": "2027학년도 수능 23번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20271124": {
+    "source": "2027학년도 수능 24번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 1,
+    "answerType": "mcq",
+    "answer": 2
+  },
+  "20271125": {
+    "source": "2027학년도 수능 25번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20271126": {
+    "source": "2027학년도 수능 26번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 2,
+    "answerType": "mcq",
+    "answer": 5
+  },
+  "20271127": {
+    "source": "2027학년도 수능 27번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 3,
+    "answerType": "mcq",
+    "answer": 1
+  },
+  "20271128": {
+    "source": "2027학년도 수능 28번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "mcq",
+    "answer": 3
+  },
+  "20271129": {
+    "source": "2027학년도 수능 29번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 4,
+    "answerType": "short",
+    "answer": 41
+  },
+  "20271130": {
+    "source": "2027학년도 수능 30번",
+    "year": 2027,
+    "month": 11,
+    "examType": "수능",
+    "subject": "",
+    "chapter": "",
+    "subChapter": "",
+    "concepts": "",
+    "difficulty": 5,
+    "answerType": "short",
+    "answer": 15
   }
 }

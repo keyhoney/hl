@@ -1,0 +1,80 @@
+## 문제
+
+그림과 같이 $\overline{AB}=4$, $\overline{AC}=5$, $\cos(\angle BAC)=\frac{1}{8}$인 삼각형 $ABC$의 외접원에서 점 $A$를 포함하지 않는 호 $BC$ 위에 점 $D$가 있다.
+
+$\sin(\angle BCD)=\frac{\sqrt{14}}{4}$일 때, 선분 $BD$의 길이는?
+
+![삼각형 ABC의 외접원과 호 BC 위의 점 D](/images/docx2mdx/270912-20261223-150636-968180/media/image0.webp)
+
+[4점]
+
+① $2\sqrt{7}$ ② $\frac{12\sqrt{5}}{5}$ ③ $\frac{7\sqrt{10}}{4}$ ④ $4\sqrt{2}$ ⑤ $\frac{9\sqrt{10}}{5}$
+
+## 풀이
+
+삼각형 $ABC$에서 **코사인법칙**에 의하여
+
+$$
+\begin{aligned}
+\overline{BC}^{2}
+&=4^{2}+5^{2}-2\times4\times5\times\frac{1}{8}\\
+&=36
+\end{aligned}
+$$
+
+이에요.
+
+$\overline{BC}>0$이므로
+
+$$
+\overline{BC}=6
+$$
+
+이에요.
+
+이때 $\sin(\angle BAC)>0$이므로
+
+$$
+\begin{aligned}
+\sin(\angle BAC)
+&=\sqrt{1-\cos^{2}(\angle BAC)}\\
+&=\sqrt{1-\left(\frac{1}{8}\right)^{2}}\\
+&=\frac{3\sqrt{7}}{8}
+\end{aligned}
+$$
+
+이에요.
+
+삼각형 $ABC$의 외접원의 반지름의 길이를 $R$이라 하면 **사인법칙**에 의하여
+
+$$
+\begin{aligned}
+2R
+&=\frac{\overline{BC}}{\sin(\angle BAC)}\\
+&=\frac{6}{\frac{3\sqrt{7}}{8}}\\
+&=\frac{16\sqrt{7}}{7}
+\end{aligned}
+$$
+
+이에요.
+
+삼각형 $BCD$도 반지름의 길이가 $R$인 원에 내접하는 삼각형이므로, 삼각형 $BCD$에서 사인법칙에 의하여
+
+$$
+\frac{\overline{BD}}{\sin(\angle BCD)}=2R
+$$
+
+이에요.
+
+따라서
+
+$$
+\begin{aligned}
+\overline{BD}
+&=2R\times\sin(\angle BCD)\\
+&=\frac{16\sqrt{7}}{7}\times\frac{\sqrt{14}}{4}\\
+&=4\sqrt{2}
+\end{aligned}
+$$
+
+이므로 정답은 **④**

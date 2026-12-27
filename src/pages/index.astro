@@ -1,255 +1,672 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getArchiveStats } from '../data/problems';
+import { getProblems } from '../data/problems';
 
-const stats = await getArchiveStats();
-const newest = stats.years[0] ?? 0;
-const oldestYear = stats.years[stats.years.length - 1] ?? newest;
+type ConceptSummary = {
+  name: string;
+  count: number;
+  difficulty: number[];
+  ids: string[];
+};
 
-const archiveTiles = [
-  {
-    label: '등록 기출',
-    value: stats.total,
-    unit: '문항',
-    note: '수능·모평 기출',
-    accent: 'bg-indigo-500',
-  },
-  {
-    label: '누적 힌트',
-    value: stats.hintCount,
-    unit: '개',
-    note: '단계별 조건 해석 가이드',
-    accent: 'bg-emerald-500',
-  },
-  {
-    label: '누적 등록 풀이',
-    value: stats.solutionCount,
-    unit: '개',
-    note: '정석 풀이 · 스킬 숏컷',
-    accent: 'bg-amber-500',
-  },
-  {
-    label: '수록 학년도',
-    value: stats.years.length,
-    unit: '개년',
-    note: `${oldestYear}~${newest}학년도`,
-    accent: 'bg-slate-500',
-  },
+type SubChapterGroup = {
+  name: string;
+  order: number;
+  problemCount: number;
+  concepts: Map<string, ConceptSummary>;
+};
+
+type ChapterGroup = {
+  key: string;
+  name: string;
+  order: number;
+  problemCount: number;
+  subChapters: Map<string, SubChapterGroup>;
+};
+
+type SubjectGroup = {
+  name: string;
+  problemCount: number;
+  chapters: Map<string, ChapterGroup>;
+};
+
+const problems = await getProblems();
+const subjectMap = new Map<string, SubjectGroup>();
+
+let multiSolutionCount = 0;
+let totalSolutions = 0;
+let minYear = Infinity;
+let maxYear = 0;
+
+for (const problem of problems) {
+  if (problem.year < minYear) minYear = problem.year;
+  if (problem.year > maxYear) maxYear = problem.year;
+  totalSolutions += problem.solutions.length;
+  if (
+    problem.solutions.length >= 2 ||
+    problem.solutions.some((s) => s.type === 'shortcut' || s.type === 'geometric')
+  ) {
+    multiSolutionCount += 1;
+  }
+
+  let subject = subjectMap.get(problem.subject);
+  if (!subject) {
+    subject = {
+      name: problem.subject,
+      problemCount: 0,
+      chapters: new Map(),
+    };
+    subjectMap.set(problem.subject, subject);
+  }
+  subject.problemCount += 1;
+
+  let chapter = subject.chapters.get(problem.chapter);
+  if (!chapter) {
+    chapter = {
+      key: problem.chapter,
+      name: problem.unitName || '분류 미정',
+      order: problem.chapterOrder,
+      problemCount: 0,
+      subChapters: new Map(),
+    };
+    subject.chapters.set(problem.chapter, chapter);
+  }
+  chapter.problemCount += 1;
+
+  const subChapterName = problem.subChapter || '분류 미정';
+  let subChapter = chapter.subChapters.get(subChapterName);
+  if (!subChapter) {
+    subChapter = {
+      name: subChapterName,
+      order: problem.subChapterOrder,
+      problemCount: 0,
+      concepts: new Map(),
+    };
+    chapter.subChapters.set(subChapterName, subChapter);
+  }
+  subChapter.problemCount += 1;
+
+  const conceptNames = problem.concepts.length > 0 ? problem.concepts : ['분류 미정'];
+  for (const conceptName of conceptNames) {
+    let concept = subChapter.concepts.get(conceptName);
+    if (!concept) {
+      concept = { name: conceptName, count: 0, difficulty: [0, 0, 0, 0, 0], ids: [] };
+      subChapter.concepts.set(conceptName, concept);
+    }
+    concept.count += 1;
+    concept.ids.push(problem.id);
+    if (problem.difficulty >= 1 && problem.difficulty <= 5) {
+      concept.difficulty[problem.difficulty - 1] += 1;
+    }
+  }
+}
+
+const subjectOrder = ['대수', '미적분 I', '확률과 통계'];
+const subjects = [...subjectMap.values()].sort(
+  (a, b) => subjectOrder.indexOf(a.name) - subjectOrder.indexOf(b.name)
+);
+const firstSubject = subjects[0]?.name;
+const sortedChapters = (subject: SubjectGroup) =>
+  [...subject.chapters.values()].sort(
+    (a, b) => a.order - b.order || a.name.localeCompare(b.name, 'ko')
+  );
+const sortedSubChapters = (chapter: ChapterGroup) =>
+  [...chapter.subChapters.values()].sort(
+    (a, b) => a.order - b.order || a.name.localeCompare(b.name, 'ko')
+  );
+
+const levelBarColors = [
+  'bg-emerald-500',
+  'bg-teal-500',
+  'bg-indigo-500',
+  'bg-amber-500',
+  'bg-rose-500',
 ];
-
-const pillars = [
-  {
-    num: '1',
-    numClass: 'bg-indigo-50 border-indigo-200 text-indigo-700',
-    accentBar: 'bg-indigo-500',
-    title: '원리로 증명하는 정석 풀이',
-    badge: '변형에도 흔들리지 않는 기본기',
-    badgeClass: 'bg-indigo-50 text-indigo-700',
-    body: '정의와 정리에서 출발해 답까지 가는 과정을 빠짐없이 보여줍니다. 해설을 외우는 대신 “왜 이 조건에서 이 식이 나오는지”를 이해하므로, 숫자만 바꾼 변형 문항에도 그대로 적용할 수 있습니다.',
-  },
-  {
-    num: '2',
-    numClass: 'bg-amber-50 border-amber-200 text-amber-700',
-    accentBar: 'bg-amber-500',
-    title: '3분을 벌어주는 스킬 숏컷',
-    badge: '계산량 절감 · 시간 확보',
-    badgeClass: 'bg-amber-50 text-amber-700',
-    body: '비율 관계·대칭성·면적 공식처럼 시험장에서 바로 쓸 수 있는 압축 풀이를 함께 제공합니다. 정석으로 푸는 시간을 줄이고, 남긴 시간을 검산과 고난도 문항에 투자할 수 있습니다.',
-  },
-  {
-    num: '3',
-    numClass: 'bg-emerald-50 border-emerald-200 text-emerald-700',
-    accentBar: 'bg-emerald-500',
-    title: '막힘을 없애는 단계별 힌트',
-    badge: '전 문항 제공 · 자기주도 완주',
-    badgeClass: 'bg-emerald-50 text-emerald-700',
-    body: '모든 문항에 조건을 어떻게 읽고 식으로 옮길지 안내하는 힌트를 1~5단계로 제공합니다. 정답을 먼저 보지 않고 스스로 첫 단계를 열어, 혼자서도 풀이를 끝까지 완주하는 힘을 기릅니다.',
-  },
-];
-
-const studySteps = [
-  {
-    title: '취약 유형부터 찾기',
-    body: `${stats.total}문항을 처음부터 모두 풀 필요는 없습니다. 학년도·과목·계산량 필터로 내가 자주 틀리는 4점 문항부터 추립니다.`,
-    link: '/problems',
-    linkLabel: '문항 검색으로 시작',
-    accent: 'text-indigo-700 bg-indigo-50 border-indigo-200',
-  },
-  {
-    title: '힌트로 조건 해석하기',
-    body: '정답부터 보지 말고 단계별 힌트를 따라 조건을 식으로 옮깁니다. 막힌 지점을 스스로 찾아내는 과정 자체가 실전 사고력을 만듭니다.',
-    link: '/about',
-    linkLabel: '학습법 자세히 보기',
-    accent: 'text-amber-700 bg-amber-50 border-amber-200',
-  },
-  {
-    title: '정석과 숏컷으로 검산하기',
-    body: '같은 문항을 정석 풀이와 스킬 숏컷으로 각각 풀어 보며 계산량과 정확성을 비교합니다. 다른 경로로 같은 답에 도달하는 경험이 검산 습관을 만듭니다.',
-    link: '/problems',
-    linkLabel: '전체 문항 둘러보기',
-    accent: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-  },
-];
+const yearSpan =
+  Number.isFinite(minYear) && maxYear > 0
+    ? minYear === maxYear
+      ? `${maxYear}학년도`
+      : `${minYear}–${maxYear}학년도`
+    : '';
 ---
 
-<BaseLayout>
-  <div class="space-y-16">
-    {/* Hero Section */}
-    <section class="bg-gradient-to-b from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-8 sm:p-12 shadow-md relative overflow-hidden">
-      <div class="max-w-3xl space-y-5 relative z-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
-          <span>✨ HowLearn · 수능 수학 4점 최신 기출 다각도 분석 완료</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          수능 수학, <br />
-          <span class="text-indigo-300">하나의 해법</span>만으로는 부족합니다.
-        </h1>
-
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-          수능 시험장 100분 동안 4점 킬러를 정석대로만 풀면 시간이 부족하고, 숏컷에만 의존하면 낯선 변형에 무너집니다.
-          <strong> 정석 풀이</strong>의 엄밀함, <strong>스킬 숏컷</strong>의 속도, 그리고 막힘을 풀어주는 <strong>단계별 힌트</strong>까지 —
-          문항마다 다른 해법 조합을 비교하며 완성하는 수능 수학 아카이브입니다.
-        </p>
-
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a
-            href="/problems"
-            class="px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm shadow-md transition-colors"
-          >
-            전체 4점 문항 해법 탐색하기
-          </a>
-          <a
-            href="/about"
-            class="px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 transition-colors"
-          >
-            다각도 해법 학습법 소개
-          </a>
-        </div>
-      </div>
-
-      {/* Decorative math symbol backdrop watermark */}
-      <div aria-hidden="true" class="absolute -right-3 -bottom-5 hidden select-none pointer-events-none md:block">
-        <div class="absolute -inset-8 rounded-full border border-indigo-300/10"></div>
-        <div class="absolute -inset-3 rounded-full border border-dashed border-indigo-300/10"></div>
-        <div class="relative -rotate-6 bg-gradient-to-br from-white/25 via-indigo-200/10 to-indigo-400/5 bg-clip-text px-6 pb-4 font-serif text-[10rem] font-semibold italic leading-none tracking-[-0.08em] text-transparent drop-shadow-[0_0_28px_rgba(129,140,248,0.2)]">
-          HowLearn
-          <span class="absolute bottom-0 right-8 font-sans text-[9px] font-bold not-italic tracking-[0.35em] text-indigo-200/30">MATH · INSIGHT</span>
-        </div>
-      </div>
-    </section>
-
-    {/* Archive at a Glance */}
-    <section class="space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider">
-          ARCHIVE AT A GLANCE
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          숫자로 보는 다각도 해법 아카이브
-        </h2>
-        <p class="text-sm text-slate-500">
-          기출 문항과 축적된 힌트·풀이가 함께 쌓입니다. 지금까지 정리된 학습 자산을 한눈에 확인하세요.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {archiveTiles.map((tile) => (
-          <div class="relative overflow-hidden bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-            <span class:list={['absolute inset-x-0 top-0 h-1', tile.accent]} aria-hidden="true"></span>
-            <div class="text-xs font-semibold text-slate-500">{tile.label}</div>
-            <div class="mt-2 flex items-baseline gap-1">
-              <span class="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
-                {tile.value}
-              </span>
-              <span class="text-sm font-bold text-slate-400">{tile.unit}</span>
-            </div>
-            <p class="mt-1 text-[11px] text-slate-400">{tile.note}</p>
+<BaseLayout
+  title="HowLearn | 수능 수학 기출 다각도 해법 & 맞춤 문제집"
+  description="수능·모의평가 수학 기출문항을 정석·스킬·그래프 풀이로 비교 학습하고, 과목·단원·개념별로 탐색해 맞춤형 A4 2단 문제집 PDF를 무료로 만드세요."
+>
+  <div class="space-y-8 sm:space-y-10">
+    {/* Compact Hero + Search */}
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 px-6 py-8 text-white shadow-md sm:px-9 sm:py-10">
+      <div class="relative z-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/20 px-3 py-1 text-[11px] font-bold tracking-wide text-indigo-200">
+            <span>{yearSpan}</span>
+            <span aria-hidden="true">·</span>
+            <span>평가원 수능·모평 수학</span>
           </div>
-        ))}
-      </div>
-    </section>
 
-    {/* 3 Pillars of Solution Section */}
-    <section class="space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          왜 다각도 해법인가?
-        </h2>
-        <p class="text-sm text-slate-500">
-          한 문항을 원리로 이해하고, 실전 속도로 풀고, 힌트로 스스로 완주하는 세 가지 축을 제공합니다.
-        </p>
-      </div>
+          <h1 class="text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            한 문제를 <span class="text-indigo-300">여러 관점</span>으로 풀고,<br class="hidden sm:block" />
+            나만의 <span class="text-indigo-300">문제집 PDF</span>로 완성하세요
+          </h1>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {pillars.map((pillar) => (
-          <div class="group relative overflow-hidden bg-white border border-slate-200 rounded-xl p-6 pt-7 shadow-xs space-y-3 hover:border-indigo-300 hover:shadow-md hover:-translate-y-0.5 transition-all">
-            <span class:list={['absolute inset-x-0 top-0 h-1', pillar.accentBar]} aria-hidden="true"></span>
-            <div class:list={['w-10 h-10 rounded-lg border flex items-center justify-center font-bold text-lg', pillar.numClass]}>
-              {pillar.num}
+          <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
+            정석·스킬·그래프 풀이를 비교하고, 원하는 문항만 골라 A4 2단 문제집 PDF로 인쇄할 수 있습니다.
+          </p>
+
+          <form action="/problems" method="GET" class="flex max-w-xl flex-col gap-2 pt-1 sm:flex-row" role="search" aria-label="문항 빠른 검색">
+            <div class="relative flex-1">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="search"
+                name="q"
+                placeholder="개념·키워드·번호 검색 (예: 22번, 극값, 사차함수)"
+                class="w-full rounded-xl border border-white/15 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-400"
+              />
             </div>
-            <h3 class="text-lg font-bold text-slate-900">{pillar.title}</h3>
-            <span class:list={['inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full', pillar.badgeClass]}>
-              {pillar.badge}
-            </span>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              {pillar.body}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <p class="text-center text-xs text-slate-500 max-w-2xl mx-auto">
-        문항마다 제공되는 풀이의 구성은 다르지만, 모든 문항에 단계별 힌트가 함께 제공됩니다.
-        정답만 확인하는 학습이 아니라 조건을 해석하는 과정을 남깁니다.
-      </p>
-    </section>
-
-    {/* Study Workflow */}
-    <section class="space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider">
-          STUDY WORKFLOW
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          4점 문항, 이렇게 학습하세요
-        </h2>
-        <p class="text-sm text-slate-500">
-          문항을 고르고, 힌트로 조건을 해석하고, 정석과 숏컷으로 검산하는 3단계 루틴입니다.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {studySteps.map((step, index) => (
-          <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col hover:border-indigo-300 hover:shadow-md transition-all">
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <span class:list={['text-xs font-bold px-2.5 py-1 rounded-md border', step.accent]}>
-                STEP {index + 1}
-              </span>
-              <span aria-hidden="true" class="text-3xl font-extrabold leading-none text-slate-100 tabular-nums">
-                0{index + 1}
-              </span>
-            </div>
-
-            <h3 class="text-lg font-bold text-slate-900">{step.title}</h3>
-            <p class="mt-2 text-xs text-slate-600 leading-relaxed grow">
-              {step.body}
-            </p>
-
-            <a
-              href={step.link}
-              class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+            <button
+              type="submit"
+              class="shrink-0 rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-400"
             >
-              {step.linkLabel} →
-            </a>
+              문항 검색
+            </button>
+          </form>
+        </div>
+
+        <dl class="grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-white/5 p-4 text-center backdrop-blur-xs lg:grid-cols-1 lg:gap-3 lg:text-left">
+          <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between">
+            <dt class="text-[11px] font-medium text-indigo-200">수록 문항</dt>
+            <dd class="mt-0.5 text-xl font-extrabold tabular-nums text-white lg:mt-0 lg:text-2xl">{problems.length}<span class="ml-0.5 text-xs font-semibold text-indigo-300">개</span></dd>
           </div>
-        ))}
+          <div class="flex flex-col border-l border-white/10 lg:flex-row lg:items-baseline lg:justify-between lg:border-l-0 lg:border-t lg:pt-2.5">
+            <dt class="text-[11px] font-medium text-indigo-200">수록 풀이</dt>
+            <dd class="mt-0.5 text-xl font-extrabold tabular-nums text-white lg:mt-0 lg:text-2xl">{totalSolutions}<span class="ml-0.5 text-xs font-semibold text-indigo-300">개</span></dd>
+          </div>
+          <div class="flex flex-col border-l border-white/10 lg:flex-row lg:items-baseline lg:justify-between lg:border-l-0 lg:border-t lg:pt-2.5">
+            <dt class="text-[11px] font-medium text-indigo-200">다각도·스킬</dt>
+            <dd class="mt-0.5 text-xl font-extrabold tabular-nums text-white lg:mt-0 lg:text-2xl">{multiSolutionCount}<span class="ml-0.5 text-xs font-semibold text-indigo-300">문항</span></dd>
+          </div>
+        </dl>
       </div>
 
-      <p class="text-center text-xs text-slate-500 max-w-2xl mx-auto">
-        정답을 맞히는 것보다 <strong>왜 그 해법이 통하는지</strong>를 비교하는 것이 목표입니다.
-        힌트로 조건을 정리하고, 정석과 숏컷으로 각각 풀어 보며 스스로 검산하는 습관을 만드세요.
-      </p>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl"></div>
+    </section>
+
+    {/* Quick Entry Cards */}
+    <section aria-label="빠른 바로가기" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <a
+        href={`/problems?year=${maxYear}`}
+        class="group flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white" aria-hidden="true">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-700">{maxYear}학년도 최신 기출</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">가장 최근 6·9월 모평 및 수능 문항 바로 보기</p>
+        </div>
+      </a>
+
+      <a
+        href="/problems?multi=1"
+        class="group flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-amber-300 hover:shadow-md"
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 transition-colors group-hover:bg-amber-500 group-hover:text-white" aria-hidden="true">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold text-slate-900 group-hover:text-amber-700">스킬·그래프 풀이 모음</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">다각도 해법·숏컷이 수록된 {multiSolutionCount}문항 모아보기</p>
+        </div>
+      </a>
+
+      <a
+        href="/print"
+        class="group flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-emerald-300 hover:shadow-md"
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-600 group-hover:text-white" aria-hidden="true">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700">맞춤형 A4 2단 문제집 PDF</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">내 문제집·과목별·전체 문항을 PDF로 즉시 인쇄</p>
+        </div>
+      </a>
+    </section>
+
+    {/* Curriculum Explorer */}
+    <section class="space-y-4" data-curriculum-explorer id="curriculum">
+      <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">교육과정 탐색</h2>
+          <p class="mt-1 text-sm text-slate-500">과목 → 단원 → 소단원 → 개념 태그 순서로 문항 수와 난이도 분포를 살펴보세요.</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <label for="concept-filter-input" class="sr-only">개념 태그명 빠른 필터</label>
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="concept-filter-input"
+            type="search"
+            data-concept-filter
+            placeholder="현재 과목 개념 태그 필터…"
+            class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-800 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+      </header>
+
+      <div class="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs lg:grid-cols-[220px_minmax(0,1fr)_300px]">
+        <nav aria-label="과목 선택" class="border-b border-slate-200 bg-slate-50 p-4 lg:border-b-0 lg:border-r">
+          <h3 class="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">과목</h3>
+          <div class="grid grid-cols-1 gap-2">
+            {subjects.map((subject) => {
+              const conceptCount = [...subject.chapters.values()].reduce(
+                (total, chapter) =>
+                  total +
+                  [...chapter.subChapters.values()].reduce(
+                    (subTotal, subChapter) => subTotal + subChapter.concepts.size,
+                    0
+                  ),
+                0
+              );
+              const active = subject.name === firstSubject;
+              return (
+                <button
+                  type="button"
+                  class="subject-tab"
+                  data-subject-choice={subject.name}
+                  data-active={String(active)}
+                  aria-pressed={active}
+                >
+                  <span class="block text-sm font-bold">{subject.name}</span>
+                  <span class="subject-tab-count block">
+                    {conceptCount}개 개념 태그 · {subject.problemCount}문항
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        <section class="min-w-0 p-4 sm:p-6" aria-label="단원과 개념">
+          {subjects.map((subject) => {
+            const subjectUrl = `/problems?${new URLSearchParams({ subject: subject.name }).toString()}`;
+            return (
+              <div data-subject-panel={subject.name} hidden={subject.name !== firstSubject}>
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <h3 class="text-lg font-extrabold text-slate-900">{subject.name}</h3>
+                  <a href={subjectUrl} class="text-xs font-bold text-indigo-600 hover:text-indigo-800">
+                    {subject.problemCount}문항 전체 보기 →
+                  </a>
+                </div>
+                <div class="space-y-5">
+                  {sortedChapters(subject).map((chapter) => {
+                    const chapterUrl = `/problems?${new URLSearchParams({
+                      subject: subject.name,
+                      chapter: chapter.key,
+                    }).toString()}`;
+                    return (
+                      <section data-chapter-block>
+                        <div class="mb-2 flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-2">
+                          <h4 class="flex min-w-0 items-center gap-2 text-sm font-bold text-slate-700">
+                            <svg class="h-4 w-4 shrink-0 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                            </svg>
+                            <span class="truncate">{chapter.name}</span>
+                          </h4>
+                          <a href={chapterUrl} class="shrink-0 text-[11px] font-bold text-indigo-600 hover:text-indigo-800">
+                            {chapter.problemCount}문항 →
+                          </a>
+                        </div>
+                        <div class="space-y-3 pl-2 sm:pl-3">
+                          {sortedSubChapters(chapter).map((subChapter) => {
+                            const subChapterUrl = `/problems?${new URLSearchParams({
+                              subject: subject.name,
+                              chapter: chapter.key,
+                              subChapter: subChapter.name,
+                            }).toString()}`;
+                            return (
+                              <div data-subchapter-block>
+                                <div class="mb-1.5 flex items-center justify-between gap-2 pr-1">
+                                  <h5 class="text-xs font-bold text-slate-500">{subChapter.name}</h5>
+                                  <a href={subChapterUrl} class="text-[11px] font-semibold text-slate-400 hover:text-indigo-600">
+                                    보기 →
+                                  </a>
+                                </div>
+                                <div class="grid gap-1 sm:grid-cols-2">
+                                  {[...subChapter.concepts.values()]
+                                    .sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+                                    .map((concept) => {
+                                      const params = new URLSearchParams({
+                                        subject: subject.name,
+                                        chapter: chapter.key,
+                                        subChapter: subChapter.name,
+                                        concept: concept.name,
+                                      });
+                                      return (
+                                        <button
+                                          type="button"
+                                          class="concept-choice flex min-w-0 items-center justify-between gap-2 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50"
+                                          data-concept-choice={concept.name}
+                                          data-subject={subject.name}
+                                          data-chapter={chapter.name}
+                                          data-subchapter={subChapter.name}
+                                          data-count={concept.count}
+                                          data-difficulty={JSON.stringify(concept.difficulty)}
+                                          data-problem-ids={concept.ids.join(',')}
+                                          data-problem-url={`/problems?${params.toString()}`}
+                                          aria-pressed="false"
+                                        >
+                                          <span class="min-w-0 truncate font-semibold">{concept.name}</span>
+                                          <span class="shrink-0 text-xs tabular-nums text-slate-400">{concept.count}문항</span>
+                                        </button>
+                                      );
+                                    })}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+                <p data-concept-empty hidden class="py-10 text-center text-sm text-slate-500">
+                  일치하는 개념 태그가 없습니다.
+                </p>
+              </div>
+            );
+          })}
+        </section>
+
+        <dialog data-concept-dialog open aria-label="선택한 개념 상세" class="concept-dialog border-t border-slate-200 bg-slate-50/70 p-4 sm:p-6 lg:border-l lg:border-t-0">
+          <button type="button" data-dialog-close class="mb-3 ml-auto block rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 lg:hidden">
+            닫기
+          </button>
+          <div data-concept-placeholder class="flex min-h-64 flex-col items-center justify-center text-center">
+            <div class="mb-3 grid h-12 w-12 place-items-center rounded-full bg-indigo-50 text-indigo-600" aria-hidden="true">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800">개념 태그를 선택하세요</h3>
+            <p class="mt-1 max-w-56 text-xs leading-5 text-slate-500">
+              선택한 개념 태그의 문항 수와 난이도 분포를 확인하고 문제집에 한 번에 담을 수 있습니다.
+            </p>
+          </div>
+
+          <div data-concept-detail hidden>
+            <span class="text-xs font-bold text-indigo-600">선택한 개념 태그</span>
+            <h3 data-detail-concept class="mt-1 text-xl font-extrabold tracking-tight text-slate-900"></h3>
+            <p data-detail-location class="mt-1 text-xs text-slate-500"></p>
+            <div class="my-5 border-y border-slate-200 py-4">
+              <div class="flex items-baseline gap-1">
+                <strong data-detail-total class="text-3xl font-extrabold tabular-nums text-indigo-600"></strong>
+                <span class="text-sm font-semibold text-slate-500">문항</span>
+              </div>
+              <h4 class="mb-3 mt-4 text-xs font-bold text-slate-700">난이도 분포</h4>
+              <div class="space-y-2.5">
+                {[1, 2, 3, 4, 5].map((level, idx) => (
+                  <div class="grid grid-cols-[52px_minmax(0,1fr)_42px] items-center gap-2 text-xs">
+                    <span class="font-medium text-slate-600">난이도 {level}</span>
+                    <div
+                      class="h-2 overflow-hidden rounded-full bg-slate-200"
+                      role="meter"
+                      aria-label={`난이도 ${level} 문항 비율`}
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                      data-level-meter={level}
+                    >
+                      <div class:list={['h-full rounded-full transition-[width]', levelBarColors[idx]]} data-level-bar={level} style="width: 0%"></div>
+                    </div>
+                    <span class="text-right tabular-nums text-slate-500" data-level-count={level}>0</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <a
+                data-detail-link
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700"
+                href="/problems"
+              >
+                이 개념 태그 문항 보기 <span aria-hidden="true">→</span>
+              </a>
+              <button
+                type="button"
+                data-detail-add-all
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100"
+              >
+                현재 문제집에 모두 담기
+              </button>
+              <p data-detail-add-status aria-live="polite" class="min-h-4 text-center text-[11px] font-semibold text-emerald-700"></p>
+            </div>
+          </div>
+        </dialog>
+      </div>
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  import { addManyToCartWithReport } from '../utils/cartClient';
+
+  const explorer = document.querySelector<HTMLElement>('[data-curriculum-explorer]');
+
+  if (explorer) {
+    const subjectButtons = explorer.querySelectorAll<HTMLButtonElement>('[data-subject-choice]');
+    const subjectPanels = explorer.querySelectorAll<HTMLElement>('[data-subject-panel]');
+    const conceptButtons = explorer.querySelectorAll<HTMLButtonElement>('[data-concept-choice]');
+    const conceptFilter = explorer.querySelector<HTMLInputElement>('[data-concept-filter]');
+    const placeholder = explorer.querySelector<HTMLElement>('[data-concept-placeholder]');
+    const detail = explorer.querySelector<HTMLElement>('[data-concept-detail]');
+    const conceptTitle = explorer.querySelector<HTMLElement>('[data-detail-concept]');
+    const location = explorer.querySelector<HTMLElement>('[data-detail-location]');
+    const total = explorer.querySelector<HTMLElement>('[data-detail-total]');
+    const detailLink = explorer.querySelector<HTMLAnchorElement>('[data-detail-link]');
+    const addAllBtn = explorer.querySelector<HTMLButtonElement>('[data-detail-add-all]');
+    const addStatus = explorer.querySelector<HTMLElement>('[data-detail-add-status]');
+    const dialog = explorer.querySelector<HTMLDialogElement>('[data-concept-dialog]');
+
+    let currentIds: string[] = [];
+
+    const applyConceptFilter = () => {
+      const keyword = (conceptFilter?.value ?? '').trim().toLowerCase();
+      subjectPanels.forEach((panel) => {
+        let panelMatches = 0;
+        panel.querySelectorAll<HTMLElement>('[data-chapter-block]').forEach((chapterEl) => {
+          let chapterMatches = 0;
+          chapterEl.querySelectorAll<HTMLElement>('[data-subchapter-block]').forEach((subEl) => {
+            let subMatches = 0;
+            subEl.querySelectorAll<HTMLButtonElement>('[data-concept-choice]').forEach((btn) => {
+              const name = (btn.dataset.conceptChoice ?? '').toLowerCase();
+              const matched = !keyword || name.includes(keyword);
+              btn.hidden = !matched;
+              if (matched) subMatches += 1;
+            });
+            subEl.hidden = subMatches === 0;
+            chapterMatches += subMatches;
+          });
+          chapterEl.hidden = chapterMatches === 0;
+          panelMatches += chapterMatches;
+        });
+        const emptyMsg = panel.querySelector<HTMLElement>('[data-concept-empty]');
+        if (emptyMsg) emptyMsg.hidden = panelMatches > 0;
+      });
+    };
+
+    conceptFilter?.addEventListener('input', applyConceptFilter);
+
+    subjectButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedSubject = button.dataset.subjectChoice;
+        if (!selectedSubject) return;
+
+        subjectButtons.forEach((item) => {
+          const active = item === button;
+          item.dataset.active = String(active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        subjectPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.subjectPanel !== selectedSubject;
+        });
+        conceptButtons.forEach((item) => {
+          item.dataset.active = 'false';
+          item.setAttribute('aria-pressed', 'false');
+        });
+        currentIds = [];
+        if (addStatus) addStatus.textContent = '';
+        if (placeholder) placeholder.hidden = false;
+        if (detail) detail.hidden = true;
+        if (dialog?.open && dialog.matches(':modal')) dialog.close();
+        applyConceptFilter();
+      });
+    });
+
+    conceptButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.conceptChoice;
+        const subject = button.dataset.subject;
+        const count = Number(button.dataset.count ?? 0);
+        const difficulty = JSON.parse(button.dataset.difficulty ?? '[0,0,0,0,0]') as number[];
+        currentIds = (button.dataset.problemIds ?? '').split(',').filter(Boolean);
+
+        conceptButtons.forEach((item) => {
+          const active = item === button;
+          item.dataset.active = String(active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        if (conceptTitle) conceptTitle.textContent = name ?? '';
+        if (location) {
+          location.textContent = [
+            subject,
+            button.dataset.chapter,
+            button.dataset.subchapter,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+        }
+        if (total) total.textContent = String(count);
+        if (detailLink) detailLink.href = button.dataset.problemUrl ?? '/problems';
+        if (addStatus) addStatus.textContent = '';
+
+        difficulty.forEach((value, index) => {
+          const level = index + 1;
+          const meter = explorer.querySelector<HTMLElement>(`[data-level-meter="${level}"]`);
+          const bar = explorer.querySelector<HTMLElement>(`[data-level-bar="${level}"]`);
+          const label = explorer.querySelector<HTMLElement>(`[data-level-count="${level}"]`);
+          const percentage = count ? Math.round((value / count) * 100) : 0;
+          if (meter) {
+            meter.setAttribute('aria-valuenow', String(percentage));
+            meter.setAttribute('title', `${value}개 (${percentage}%)`);
+          }
+          if (bar) bar.style.width = `${percentage}%`;
+          if (label) label.textContent = `${value}개`;
+        });
+
+        if (placeholder) placeholder.hidden = true;
+        if (detail) detail.hidden = false;
+        if (dialog && window.matchMedia('(max-width: 1023px)').matches && !dialog.open) {
+          dialog.showModal();
+        }
+      });
+    });
+
+    addAllBtn?.addEventListener('click', () => {
+      if (currentIds.length === 0) return;
+      try {
+        const report = addManyToCartWithReport(currentIds);
+        if (addStatus) {
+          if (report.skippedLimit > 0) {
+            addStatus.textContent = `${report.added}문항 추가 (문제집 최대 500문항 제한으로 ${report.skippedLimit}건 제외)`;
+          } else if (report.added > 0) {
+            addStatus.textContent = `현재 문제집에 ${report.added}문항을 담았습니다.`;
+          } else {
+            addStatus.textContent = '이미 현재 문제집에 모두 담겨 있습니다.';
+          }
+        }
+      } catch {
+        if (addStatus) addStatus.textContent = '저장 공간을 확인해 주세요.';
+      }
+    });
+
+    explorer.querySelector<HTMLButtonElement>('[data-dialog-close]')?.addEventListener('click', () => {
+      if (dialog?.matches(':modal')) dialog.close();
+    });
+
+    // 모바일 모달 백드롭(바깥 영역) 클릭 시 닫기
+    dialog?.addEventListener('click', (event) => {
+      if (dialog.matches(':modal') && event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    const dialogBreakpoint = window.matchMedia('(max-width: 1023px)');
+    const syncDialogMode = () => {
+      if (!dialog) return;
+      if (dialogBreakpoint.matches) {
+        if (dialog.open && !dialog.matches(':modal')) {
+          const hasSelection = detail && !detail.hidden;
+          dialog.close();
+          if (hasSelection) dialog.showModal();
+        }
+      } else if (!dialog.open) {
+        dialog.show();
+      } else if (dialog.matches(':modal')) {
+        dialog.close();
+        dialog.show();
+      }
+    };
+    dialogBreakpoint.addEventListener('change', syncDialogMode);
+    syncDialogMode();
+  }
+</script>
+
+<style>
+  .concept-dialog[open] {
+    position: static;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 100%;
+    margin: 0;
+    border: 0;
+    color: inherit;
+  }
+
+  .concept-dialog::backdrop {
+    background: rgb(15 23 42 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (max-width: 1023px) {
+    .concept-dialog:not([open]) {
+      display: none;
+    }
+
+    .concept-dialog:modal {
+      position: fixed;
+      inset: 0;
+      width: min(calc(100vw - 2rem), 30rem);
+      max-height: min(85dvh, 42rem);
+      min-height: 0;
+      overflow-y: auto;
+      margin: auto;
+      border-radius: 1rem;
+      background: white;
+      padding: 1.25rem;
+      box-shadow: 0 24px 70px rgb(15 23 42 / 0.25);
+    }
+  }
+</style>

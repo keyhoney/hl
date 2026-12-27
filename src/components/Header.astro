@@ -7,9 +7,18 @@ interface Props {
 
 const { currentPath } = Astro.props;
 
-const navItems = [
+interface NavItem {
+  label: string;
+  href: string;
+  match: string;
+  cartCount?: boolean;
+}
+
+const navItems: NavItem[] = [
   { label: '홈', href: '/', match: '/' },
   { label: '문항 검색·목록', href: '/problems', match: '/problems' },
+  { label: '문제집', href: '/cart', match: '/cart', cartCount: true },
+  { label: '문제집 PDF', href: '/print', match: '/print' },
   { label: '사이트 소개', href: '/about', match: '/about' },
   { label: '문의·제보', href: '/contact', match: '/contact' },
 ];
@@ -20,7 +29,7 @@ function isActive(match: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+<header data-site-chrome class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       {/* Logo & Brand */}
@@ -33,7 +42,7 @@ function isActive(match: string): boolean {
           <span class="flex items-center gap-2.5">
             <Brand />
             <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 hidden sm:inline-block">
-              4점 다각도 해법
+              수능 수학 다각도 해법
             </span>
           </span>
         </a>
@@ -55,6 +64,9 @@ function isActive(match: string): boolean {
               aria-current={active ? 'page' : undefined}
             >
               {item.label}
+              {item.cartCount && (
+                <span class="cart-count-badge ml-1" data-cart-count data-empty="true" aria-label="현재 문제집 0문항">0</span>
+              )}
             </a>
           );
         })}
@@ -63,15 +75,28 @@ function isActive(match: string): boolean {
       {/* Right Header action */}
       <div class="hidden lg:flex items-center gap-2">
         <a
-          href="/problems"
-          class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 rounded-lg transition-colors shadow-xs"
+          href="/print"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 rounded-lg transition-colors shadow-xs"
         >
-          4점 킬러 해법 검색
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          문제집 PDF 출력
         </a>
       </div>
 
-      {/* Mobile hamburger menu button */}
-      <div class="flex md:hidden">
+      {/* Mobile cart shortcut + hamburger menu button */}
+      <div class="flex items-center gap-1 md:hidden">
+        <a
+          href="/cart"
+          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+          aria-label="문제집 보관함으로 이동"
+        >
+          <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="cart-count-badge" data-cart-count data-empty="true" aria-label="현재 문제집 0문항">0</span>
+        </a>
         <button
           type="button"
           data-menu-toggle
@@ -117,7 +142,12 @@ function isActive(match: string): boolean {
           ]}
           aria-current={active ? 'page' : undefined}
         >
-          {item.label}
+          <span class="flex items-center justify-between gap-2">
+            <span>{item.label}</span>
+            {item.cartCount && (
+              <span class="cart-count-badge" data-cart-count data-empty="true" aria-label="현재 문제집 0문항">0</span>
+            )}
+          </span>
         </a>
       );
     })}

@@ -1,0 +1,47 @@
+## 문제
+
+삼각형 $ABC$에서 $\sin A:\sin B=3:4$이고 $\cos C=\frac{1}{3}$이다. 삼각형 $ABC$의 외접원의 넓이가 $17\pi$일 때, 선분 $BC$의 길이는?
+
+[4점]
+
+① $3\sqrt{3}$ ② $4\sqrt{2}$ ③ $4\sqrt{3}$ ④ $5\sqrt{2}$ ⑤ $3\sqrt{6}$
+
+## 풀이
+
+$\overline{BC}=a$, $\overline{CA}=b$, $\overline{AB}=c$라 하고 삼각형 $ABC$의 외접원의 반지름의 길이를 $R$이라 하자. 사인법칙에서
+$$
+a=2R\sin A,\qquad b=2R\sin B
+$$
+이므로 $\sin A:\sin B=3:4$에서 $a:b=3:4$예요. 따라서 $a=3k$, $b=4k$ $(k>0)$로 놓을 수 있어요.
+
+코사인법칙에서
+$$
+c^{2}=a^{2}+b^{2}-2ab\cos C
+=9k^{2}+16k^{2}-2\cdot 3k\cdot 4k\cdot\frac{1}{3}
+=17k^{2}
+$$
+이므로 $c=\sqrt{17}k$예요.
+
+외접원의 넓이가 $17\pi$이므로 $\pi R^{2}=17\pi$, 즉 $R=\sqrt{17}$이에요. 또 $0^\circ<C<180^\circ$에서 $\sin C>0$이므로
+$$
+\sin C=\sqrt{1-\cos^{2}C}
+=\sqrt{1-\left(\frac{1}{3}\right)^{2}}
+=\frac{2\sqrt{2}}{3}
+$$
+예요. 사인법칙에서
+$$
+c=2R\sin C=2\sqrt{17}\cdot\frac{2\sqrt{2}}{3}=\frac{4\sqrt{34}}{3}
+$$
+이므로
+$$
+\sqrt{17}k=\frac{4\sqrt{34}}{3}
+\quad\Rightarrow\quad
+k=\frac{4\sqrt{2}}{3}
+$$
+예요. 따라서
+$$
+\overline{BC}=a=3k=3\cdot\frac{4\sqrt{2}}{3}=4\sqrt{2}
+$$
+예요.
+
+그래서 정답은 **②**예요.

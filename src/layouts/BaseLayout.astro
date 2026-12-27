@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import 'katex/dist/katex.min.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -14,11 +13,15 @@ interface Props {
   ogImageHeight?: number;
   ogImageAlt?: string;
   twitterCard?: 'summary' | 'summary_large_image';
+  /** 인쇄·PDF 전용 화면: 사이트 헤더·푸터는 화면에서만 보이고 인쇄 시 숨깁니다. */
+  bare?: boolean;
+  /** 검색엔진 색인에서 제외합니다. */
+  noindex?: boolean;
 }
 
 const {
   title = 'HowLearn | 수능 수학 다각도 해법',
-  description = '한국 수능 수학 4점 킬러·준킬러 문항에 대해 정석 풀이, 스킬 숏컷, 단계별 힌트 등 다각도 해법과 분석을 제공하는 교육 플랫폼',
+  description = '한국 수능 수학 4점 킬러·준킬러 문항에 대해 정석 풀이, 스킬 풀이, 그래프 풀이 등 다각도 해법과 분석을 제공하는 교육 플랫폼',
   ogType = 'website',
   ogImage = '/og-image.png',
   ogImageType = 'image/png',
@@ -26,6 +29,8 @@ const {
   ogImageHeight = 630,
   ogImageAlt = 'HowLearn 수능 수학 4점 기출 학습 아카이브',
   twitterCard = 'summary_large_image',
+  bare = false,
+  noindex = false,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -47,6 +52,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#4f46e5" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link
       rel="alternate"
@@ -95,7 +101,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
       gtag.js(약 176 KiB)는 초기 렌더링과 대역폭을 두고 경쟁하지 않도록
       load 이벤트 이후에 비동기로 내려받습니다. pageview 큐는 그 전에 쌓아 둡니다.
     */}
-    {import.meta.env.PROD && (
+    {!bare && import.meta.env.PROD && (
       <script is:inline>
         window.dataLayer = window.dataLayer || [];
         function gtag() {
@@ -116,23 +122,35 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
       </script>
     )}
 
-    {/* Google AdSense 로더 — PUBLIC_ADSENSE_CLIENT 설정 시에만 삽입됩니다. */}
-    {import.meta.env.PUBLIC_ADSENSE_CLIENT && (
-      <script
-        is:inline
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${import.meta.env.PUBLIC_ADSENSE_CLIENT}`}
-        crossorigin="anonymous"
-      ></script>
-    )}
   </head>
-  <body>
-    <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
-      <Header currentPath={currentPath} />
-      <main class="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+  <body class={bare ? 'print-body' : undefined}>
+    {bare ? (
+      <div class="print-shell flex min-h-screen flex-col">
+        <Header currentPath={currentPath} />
+        <main class="w-full grow">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    ) : (
+      <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+        <a
+          href="#main-content"
+          class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-hidden"
+        >
+          본문으로 건너뛰기
+        </a>
+        <Header currentPath={currentPath} />
+        <main id="main-content" class="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    )}
+
+    <script>
+      import { initCartUI } from '../utils/cartClient';
+      initCartUI();
+    </script>
   </body>
 </html>

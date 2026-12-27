@@ -14,7 +14,6 @@ import { stripMarkdown } from './render';
  * `scripts/build-all-problems.mjs`의 MDX 해석 규칙을 그대로 옮긴 모듈입니다.
  *
  * - `## 문제`   : 문제 지문 (①~⑤ 선지는 별도 배열로 분리)
- * - `## 힌트`   : 여러 개 가능
  * - `## 풀이` / `## 풀이: 제목` / `## 스킬` / `## 그래프 풀이` / `## 함정 포인트`
  *   → 각각 독립된 해법으로 분리하고, 제목이 없으면 유형별 순번을 자동 부여
  * - `## 풀이 [스킬]`, `## 풀이 2` 같은 레거시 표기도 인식
@@ -117,6 +116,40 @@ export function normalizeExamType(examType: string): ExamType {
   return String(examType).includes('수능') ? '수능' : '모평';
 }
 
+function normalizeTagList(value: unknown): string[] {
+  const raw = Array.isArray(value) ? value : typeof value === 'string' ? [value] : [];
+  const seen = new Set<string>();
+  const tags: string[] = [];
+
+  for (const item of raw) {
+    if (typeof item !== 'string') continue;
+    const tag = item.trim();
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+  }
+
+  return tags;
+}
+
+/**
+ * 메타데이터의 개념 태그를 배열로 정규화합니다.
+ * - 신규 형식: `concepts: string[]`
+ * - 구 형식: `concept: string` 또는 `concept: string[]`
+ */
+export function resolveConcepts(meta: Pick<ProblemMetadata, 'concept' | 'concepts'>): string[] {
+  const seen = new Set<string>();
+  const concepts: string[] = [];
+
+  for (const tag of [...normalizeTagList(meta.concepts), ...normalizeTagList(meta.concept)]) {
+    if (seen.has(tag)) continue;
+    seen.add(tag);
+    concepts.push(tag);
+  }
+
+  return concepts;
+}
+
 function cleanUnitName(chapter: string): string {
   return String(chapter || '')
     .replace(/^\s*\d+\.\s*/, '')
@@ -127,6 +160,18 @@ function cleanSubChapter(subChapter: string): string {
   return String(subChapter || '')
     .replace(/^\s*[A-Za-z]\.\s*/, '')
     .trim();
+}
+
+/** `1. 지수함수와 로그함수` → 1 */
+function chapterOrder(chapter: string): number {
+  const match = String(chapter || '').match(/^\s*(\d+)/);
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+/** `A. 지수와 로그` → 65 (A) */
+function subChapterOrder(subChapter: string): number {
+  const match = String(subChapter || '').match(/^\s*([A-Za-z])/);
+  return match ? match[1].toUpperCase().charCodeAt(0) : Number.MAX_SAFE_INTEGER;
 }
 
 function examTitle(meta: ProblemMetadata): string {
@@ -187,11 +232,6 @@ export function parseProblem(id: string, source: string, meta: ProblemMetadata):
   const problemSection =
     sections.find((section) => section.heading === '문제') ?? sections[0] ?? { heading: '', content: '' };
 
-  const hints = sections
-    .filter((section) => /^힌트/.test(section.heading))
-    .map((section) => section.content)
-    .filter(Boolean);
-
   const solutionSections = sections
     .map((section) => ({ ...section, parsed: parseSolutionHeading(section.heading) }))
     .filter((section) => section.parsed.isSolution)
@@ -228,7 +268,8 @@ export function parseProblem(id: string, source: string, meta: ProblemMetadata):
   const examType = normalizeExamType(meta.examType);
   const unitName = cleanUnitName(meta.chapter);
   const subChapter = cleanSubChapter(meta.subChapter);
-  const subTopic = [subChapter, meta.concept].filter(Boolean).join(' · ');
+  const concepts = resolveConcepts(meta);
+  const subTopic = [subChapter, ...concepts].filter(Boolean).join(' · ');
   const problemNumber = problemNumberFromId(id);
 
   const searchText = [
@@ -237,10 +278,9 @@ export function parseProblem(id: string, source: string, meta: ProblemMetadata):
     subject,
     unitName,
     subTopic,
-    meta.concept,
+    ...concepts,
     `${problemNumber}번`,
     problemBody,
-    ...hints,
     ...solutions.map((solution) => `${solution.title} ${solution.content}`),
   ]
     .join(' ')
@@ -259,8 +299,10 @@ export function parseProblem(id: string, source: string, meta: ProblemMetadata):
     chapter: meta.chapter,
     unitName,
     subChapter,
-    concept: meta.concept,
+    concepts,
     subTopic,
+    chapterOrder: chapterOrder(meta.chapter),
+    subChapterOrder: subChapterOrder(meta.subChapter),
     problemNumber,
     points,
     difficulty: meta.difficulty,
@@ -270,8 +312,6 @@ export function parseProblem(id: string, source: string, meta: ProblemMetadata):
     answerValue: String(meta.answer ?? ''),
     choices,
     problemBody,
-    hints,
-    keyInsight: hints[0] ?? '',
     solutions,
     searchText,
     related: [],
