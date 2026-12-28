@@ -1,5 +1,5 @@
 import probStatRaw from './prob-stat-conversions.json';
-import { getProblems } from './problems';
+import { getAllProblemsIncludingExcluded } from './problems';
 import type { Problem } from '../types/mathProblem';
 import {
   buildSessionConversionBundle,
@@ -13,8 +13,10 @@ export interface MockExamSession {
   month: number;
   /** 화면 표시용 회차명 (예: 2026학년도 6월 모평) */
   label: string;
-  /** 1번~30번 순서로 정렬된 문항 */
+  /** 1번~30번 순서로 정렬된 문항 (교육과정 제외 문항 포함) */
   problems: Problem[];
+  /** 현행 교육과정 제외 문항 번호 목록 (정렬됨) */
+  excludedNumbers: number[];
 }
 
 export function toMockExamSessionId(problem: Pick<Problem, 'year' | 'month'>): string {
@@ -28,7 +30,7 @@ function sessionLabel(problem: Pick<Problem, 'year' | 'month'>): string {
 
 /** 1번부터 30번까지 빠짐없이 구성된 회차만 모의고사로 제공합니다. */
 export async function getMockExamSessions(): Promise<MockExamSession[]> {
-  const problems = await getProblems();
+  const problems = await getAllProblemsIncludingExcluded();
   const grouped = new Map<string, Problem[]>();
 
   for (const problem of problems) {
@@ -51,6 +53,9 @@ export async function getMockExamSessions(): Promise<MockExamSession[]> {
       month: sorted[0]!.month,
       label: sessionLabel(sorted[0]!),
       problems: sorted,
+      excludedNumbers: sorted
+        .filter((problem) => problem.excludedFromCurriculum)
+        .map((problem) => problem.problemNumber),
     });
   }
 

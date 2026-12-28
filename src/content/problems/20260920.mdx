@@ -166,3 +166,61 @@ $$
 
 
 따라서 $p+q+r=\boxed{12}$예요.
+
+## 풀이: 삼각형의 넓이와 외접원의 반지름 공식($R=\dfrac{abc}{4S}$) 이용
+
+$\overline{PB}:\overline{PC}=\overline{PD}:\overline{PA}$에서 $7k(7k+l)=5k(5k+3l)$이므로 $l=3k$이고 $p=3$이에요. 닮음비 $\overline{PB}:\overline{PD}=7k:14k=1:2$이므로 $q=2$예요.
+
+$\overline{PB}:\overline{PC}:\overline{BC}=7:5:\sqrt{14}$이므로 삼각형 $BPC$의 세 변의 길이는
+
+$$
+\overline{PB}=7k,\quad \overline{PC}=5k,\quad \overline{BC}=\sqrt{14}k
+$$
+
+예요. 이때 $\overline{BC}=\dfrac{1}{2}\overline{AD}=2\sqrt{13}$이므로 $\sqrt{14}k=2\sqrt{13}$이에요. $\cos\theta=\dfrac{6}{7}$에서 $\sin\theta=\dfrac{\sqrt{13}}{7}$이므로 삼각형 $BPC$의 넓이 $S$는
+
+$$
+S=\frac{1}{2}\cdot\overline{PB}\cdot\overline{PC}\cdot\sin\theta=\frac{1}{2}\cdot 7k\cdot 5k\cdot\frac{\sqrt{13}}{7}=\frac{5\sqrt{13}}{2}k^2
+$$
+
+이에요. 외접원의 반지름의 길이 $R$은
+
+$$
+R=\frac{\overline{PB}\cdot\overline{PC}\cdot\overline{BC}}{4S}=\frac{7k\cdot 5k\cdot\sqrt{14}k}{4\cdot\frac{5\sqrt{13}}{2}k^2}=\frac{7\sqrt{14}k}{2\sqrt{13}}
+$$
+
+이고, 여기에 $\sqrt{14}k=2\sqrt{13}$을 대입하면
+
+$$
+R=\frac{7\cdot 2\sqrt{13}}{2\sqrt{13}}=7
+$$
+
+이므로 $r=7$이에요. 따라서 $p+q+r=3+2+7=12$예요.
+
+따라서 $p+q+r=\boxed{12}$예요.
+
+## 풀이: 큰 삼각형 $DPA$의 외접원 반지름과 닮음비 이용
+
+$\overline{PB}=7k$, $\overline{PC}=5k$, $\overline{PA}=7k+l$, $\overline{PD}=5k+3l$에서 $\triangle BPC\sim\triangle DPA$이므로
+
+$$
+\frac{7k}{5k+3l}=\frac{5k}{7k+l} \quad\Longrightarrow\quad 49k+7l=25k+15l \quad\Longrightarrow\quad l=3k
+$$
+
+에서 $p=3$이에요. 닮음비는 $\dfrac{\overline{PC}}{\overline{PA}}=\dfrac{5k}{10k}=\dfrac{1}{2}$, 즉 $1:2$이므로 $q=2$예요.
+
+삼각형 $DPA$의 외접원의 반지름의 길이를 $R'$이라 하면, $\triangle DPA$에서 $\angle DPA=\theta$, $\sin\theta=\dfrac{\sqrt{13}}{7}$, $\overline{AD}=4\sqrt{13}$이므로 사인법칙에 의하여
+
+$$
+2R'=\frac{\overline{AD}}{\sin\theta}=\frac{4\sqrt{13}}{\frac{\sqrt{13}}{7}}=28 \quad\Longrightarrow\quad R'=14
+$$
+
+이에요. $\triangle BPC$와 $\triangle DPA$의 닮음비가 $1:2$이므로 외접원의 반지름의 길이의 비도 $R:R'=1:2$예요. 따라서
+
+$$
+R=\frac{R'}{2}=\frac{14}{2}=7
+$$
+
+이므로 $r=7$이고, $p+q+r=3+2+7=12$예요.
+
+따라서 $p+q+r=\boxed{12}$예요.

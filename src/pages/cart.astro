@@ -8,14 +8,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="여러 문제집을 만들고 문항을 나누어 담아 관리하세요."
 >
   <div data-cart-page class="space-y-8">
-    <div class="flex flex-col gap-4 border-b border-slate-200 pb-5">
+    <div class="flex flex-col gap-4 border-b border-slate-200/90 pb-5">
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">LOCAL WORKBOOKS</p>
-        <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <p class="section-kicker">LOCAL WORKBOOKS</p>
+        <h1 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           문제집 보관함
         </h1>
-        <p class="mt-1 max-w-2xl text-sm text-slate-500">
-          문제집을 여러 개 만들어 문항을 분류하고 A4 2단 PDF로 출력하세요. 모든 목록은 이 브라우저에만 저장됩니다.
+        <p class="mt-1.5 max-w-2xl text-sm text-slate-500">
+          문제집을 목적별로 나누어 관리하고 A4 2단 PDF로 출력하실 수 있습니다. 모든 목록은 현재 브라우저에만 저장됩니다.
         </p>
       </div>
 
@@ -36,11 +36,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <form data-workbook-create-form class="flex flex-col justify-between gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
-          <label class="text-xs font-bold text-indigo-900" for="new-workbook-name">새 문제집 만들기</label>
+        <form data-workbook-create-form class="flex flex-col justify-between gap-2 rounded-xl border border-indigo-200/70 bg-indigo-50/40 p-4">
+          <label class="text-xs font-bold text-indigo-950" for="new-workbook-name">새 문제집 만들기</label>
           <div class="flex items-center gap-2">
             <input id="new-workbook-name" data-workbook-new-name maxlength="80" placeholder="예: 2학기 중간 대비" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" />
-            <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700">
+            <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-900 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-800">
               추가
             </button>
           </div>
@@ -72,33 +72,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <section data-cart-bulk class="space-y-4 rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4 sm:p-5">
+    <section data-cart-bulk class="space-y-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 sm:p-5">
       <div>
         <h2 class="text-base font-extrabold text-slate-900">교육과정 분류로 문항 일괄 담기</h2>
         <p class="mt-1 text-xs text-slate-500">
-          과목부터 차례로 고르세요. 선택한 단계까지만 지정하면 그 범위의 문항을 한 번에 담습니다.
+          과목부터 차례로 선택하세요. 원하는 단계까지만 고르면 해당 범위의 문항을 한 번에 담을 수 있습니다.
         </p>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label class="text-xs font-bold text-slate-600">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="min-w-0 text-xs font-bold text-slate-600">
           과목
           <select data-bulk-filter="subject" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
             <option value="">과목 선택</option>
           </select>
         </label>
-        <label class="text-xs font-bold text-slate-600">
+        <label class="min-w-0 text-xs font-bold text-slate-600">
           단원
           <select data-bulk-filter="chapter" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
             <option value="">전체 단원</option>
           </select>
         </label>
-        <label class="text-xs font-bold text-slate-600">
-          소단원
-          <select data-bulk-filter="subChapter" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
-            <option value="">전체 소단원</option>
-          </select>
-        </label>
-        <label class="text-xs font-bold text-slate-600">
+        <div class="min-w-0">
+          <label class="block text-xs font-bold text-slate-600">
+            소단원 (성취기준)
+            <select data-bulk-filter="subChapter" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
+              <option value="">전체 소단원</option>
+            </select>
+          </label>
+          <p data-bulk-subchapter-hint hidden class="mt-1.5 rounded-md bg-white/80 px-2.5 py-1.5 text-[11px] leading-relaxed text-slate-600"></p>
+        </div>
+        <label class="min-w-0 text-xs font-bold text-slate-600">
           개념 태그
           <select data-bulk-filter="concept" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm disabled:bg-slate-100">
             <option value="">전체 개념 태그</option>
@@ -111,7 +114,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           type="button"
           data-bulk-add
           disabled
-          class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+          class="inline-flex items-center justify-center rounded-lg bg-indigo-900 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
         >
           선택한 범위 문항 담기
         </button>
@@ -134,7 +137,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         위의 분류 선택에서 문항을 한 번에 담거나, 문항 검색에서 원하는 문항만 골라 담아 보세요.
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <a href="/problems" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-700">
+        <a href="/problems" class="rounded-lg bg-indigo-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-800">
           문항 둘러보기
         </a>
         <a href="/" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50">
@@ -170,7 +173,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <button
             type="button"
             data-cart-download
-            class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+            class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-900 px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
             disabled
           >
             현재 문제집 인쇄 / PDF 저장 →
@@ -197,6 +200,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     writeCart,
   } from '../utils/cartClient';
   import { ALL_SUBJECTS } from '../utils/routes';
+  import { splitSubChapter } from '../utils/mathHelpers';
 
   interface CartMetaItem {
     id: string;
@@ -246,6 +250,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const bulkSubject = root.querySelector<HTMLSelectElement>('[data-bulk-filter="subject"]');
     const bulkChapter = root.querySelector<HTMLSelectElement>('[data-bulk-filter="chapter"]');
     const bulkSubChapter = root.querySelector<HTMLSelectElement>('[data-bulk-filter="subChapter"]');
+    const bulkSubChapterHint = root.querySelector<HTMLElement>('[data-bulk-subchapter-hint]');
     const bulkConcept = root.querySelector<HTMLSelectElement>('[data-bulk-filter="concept"]');
     const bulkCount = root.querySelector<HTMLElement>('[data-bulk-count]');
     const bulkAdd = root.querySelector<HTMLButtonElement>('[data-bulk-add]');
@@ -338,10 +343,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const selected = select.value;
       select.replaceChildren(
         new Option(placeholder, ''),
-        ...options.map((option) => new Option(option.label, option.value))
+        ...options.map((option) => {
+          const opt = new Option(option.label, option.value);
+          opt.title = option.label;
+          return opt;
+        })
       );
       select.value = options.some((option) => option.value === selected) ? selected : '';
       select.disabled = !enabled;
+      select.title = select.selectedOptions[0]?.text ?? '';
+    }
+
+    function renderSubChapterMeta(container: HTMLElement, raw: string, badgeBg: string): void {
+      const { code, label } = splitSubChapter(raw);
+      if (code) {
+        const badge = document.createElement('span');
+        badge.className = `mr-1.5 inline-block rounded border border-slate-200 ${badgeBg} px-1.5 py-0.5 align-baseline font-mono text-[10px] font-bold text-slate-600`;
+        badge.textContent = code;
+        const desc = document.createElement('span');
+        desc.textContent = label;
+        container.replaceChildren(badge, desc);
+      } else {
+        container.textContent = label;
+      }
     }
 
     function matchingBulkItems(): CartMetaItem[] {
@@ -385,6 +409,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .sort((a, b) => a.localeCompare(b, 'ko'))
         .map((value) => ({ value, label: value || '분류 미정' }));
       setBulkOptions(bulkConcept, '전체 개념 태그', conceptOptions, Boolean(bulkSubChapter?.value));
+
+      if (bulkSubChapterHint) {
+        const selectedSc = bulkSubChapter?.value ?? '';
+        if (selectedSc) {
+          renderSubChapterMeta(bulkSubChapterHint, selectedSc, 'bg-slate-50');
+          bulkSubChapterHint.hidden = false;
+        } else {
+          bulkSubChapterHint.replaceChildren();
+          bulkSubChapterHint.hidden = true;
+        }
+      }
 
       const matches = matchingBulkItems();
       if (bulkCount) {
@@ -560,16 +595,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       subject.textContent = item.s;
 
       const points = document.createElement('span');
-      points.className = 'rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700';
+      points.className = 'rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 tabular-nums';
       points.textContent = `${item.pt}점`;
 
       top.append(link, subject, points);
 
       const meta = document.createElement('p');
-      meta.className = 'mt-1 line-clamp-1 text-[11px] font-medium text-slate-500';
-      meta.textContent = [item.u, item.sc, ...(item.c ?? [])].filter(Boolean).join(' · ');
+      meta.className = 'mt-1 line-clamp-1 text-[11px] font-medium text-slate-600';
+      const primaryMeta = [item.u, ...(item.c ?? [])].filter(Boolean).join(' · ');
+      meta.textContent = primaryMeta;
+      meta.title = primaryMeta;
 
       main.append(top, meta);
+      if (item.sc) {
+        const subMeta = document.createElement('p');
+        subMeta.className = 'mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-slate-400';
+        subMeta.title = item.sc;
+        renderSubChapterMeta(subMeta, item.sc, 'bg-slate-100');
+        main.append(subMeta);
+      }
 
       const controls = document.createElement('div');
       controls.className = 'ml-auto flex shrink-0 items-center gap-1';

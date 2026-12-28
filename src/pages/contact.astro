@@ -3,23 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const categories = [
   { value: '오류제보', label: '해설 오타 및 계산식 오류 제보' },
-  { value: '문항추천', label: '새로운 스킬 숏컷 및 대안 해법 제안' },
-  { value: '콘텐츠의견', label: '추가 희망 4점 기출 문항 요청' },
+  { value: '문항추천', label: '스킬·대안 해법 제안' },
+  { value: '콘텐츠의견', label: '추가 희망 기출 문항 요청' },
   { value: '기타', label: '사이트 개선 및 기타 문의' },
 ];
 
 const faqs = [
   {
-    q: 'Q. 스킬 숏컷 풀이만 공부해도 되나요?',
-    a: '권장하지 않습니다. 정석 풀이로 수학적 원리를 완전히 이해한 뒤 숏컷을 적용해야 조건 변형에 대처할 수 있습니다.',
+    q: 'Q. 스킬 풀이만 공부해도 되나요?',
+    a: '권장하지 않습니다. 정석 풀이로 수학적 원리를 먼저 이해한 뒤 스킬 풀이를 익혀야 조건 변형에 안정적으로 대응할 수 있습니다.',
   },
   {
     q: 'Q. 콘텐츠는 앞으로도 계속 무료인가요?',
-    a: '네, HowLearn의 모든 4점 해법과 기출 분석 아카이브는 공교육 및 학생들의 자율 학습을 위해 100% 무료로 개방됩니다.',
+    a: '네. HowLearn의 모든 기출 해설, 실전 모의고사, 등급컷 조회, 문제집 PDF 출력 기능은 학생과 교사의 자율 학습을 위해 무료로 제공됩니다.',
   },
   {
     q: 'Q. 다른 학년도 기출은 언제 올라오나요?',
-    a: '최근 주요 문항을 시작으로, 6월·9월 모의평가 및 대학수학능력시험 4점 문항도 정기 업데이트됩니다.',
+    a: '최근 시행된 6·9월 모의평가 및 대학수학능력시험 문항을 중심으로 순차적으로 정리·업데이트됩니다.',
   },
 ];
 ---
@@ -31,7 +31,7 @@ const faqs = [
   <div class="max-w-4xl mx-auto space-y-12" data-contact>
     {/* Header */}
     <div class="border-b border-slate-200 pb-5">
-      <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">COMMUNICATION &amp; ERRATA</span>
+      <span class="section-kicker">COMMUNICATION &amp; ERRATA</span>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
         문의 및 풀이 오류 제보
       </h1>
@@ -127,7 +127,7 @@ const faqs = [
                 <button
                   type="submit"
                   data-contact-submit
-                  class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-70 disabled:cursor-wait text-white font-bold text-sm shadow-xs transition-colors"
+                  class="w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 disabled:opacity-70 disabled:cursor-wait text-white font-bold text-sm shadow-xs transition-colors"
                 >
                   제보 내용 접수하기
                 </button>
@@ -140,10 +140,10 @@ const faqs = [
               ✓
             </div>
             <h3 class="text-base font-bold text-emerald-900">
-              제보가 성공적으로 접수되었습니다!
+              제보가 접수되었습니다.
             </h3>
             <p class="text-xs text-emerald-800 leading-relaxed max-w-sm mx-auto">
-              HowLearn의 질적 향상에 기여해 주셔서 감사드립니다. 확인 후 필요한 경우 문항 해설을 보완하겠습니다.
+              HowLearn의 품질 향상에 도움을 주셔서 감사합니다. 내용을 확인한 뒤 필요한 경우 해설을 보완하겠습니다.
             </p>
             <div class="pt-2">
               <button
@@ -163,7 +163,7 @@ const faqs = [
         {/* Editorial info box */}
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
           <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            <span class="w-2 h-2 rounded-full bg-indigo-800"></span>
             검토 및 반영 프로세스
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed">

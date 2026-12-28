@@ -2,39 +2,39 @@
 import Brand from './Brand.astro';
 
 const contentLinks = [
-  { label: '홈페이지', href: '/' },
-  { label: '문항 검색 및 전체 목록', href: '/problems' },
-  { label: '문제집 보관함', href: '/cart' },
+  { label: '홈', href: '/' },
+  { label: '문항 검색·목록', href: '/problems' },
   { label: '실전 모의고사', href: '/mock-exam' },
   { label: '수학 등급컷·표준점수', href: '/grade-cut' },
+  { label: '문제집 보관함', href: '/cart' },
   { label: '문제집 PDF 출력', href: '/print' },
   { label: '전체 문항 문제집 PDF', href: '/print/all' },
   { label: 'RSS 피드', href: '/rss.xml' },
 ];
 
 const policyLinks = [
-  { label: '사이트 소개 및 철학', href: '/about' },
+  { label: '사이트 소개 및 원칙', href: '/about' },
   { label: '개인정보처리방침', href: '/privacy' },
-  { label: '오류 제보 및 문의', href: '/contact' },
+  { label: '문의·오류 제보', href: '/contact' },
 ];
 ---
 
-<footer data-site-chrome class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-20">
+<footer data-site-chrome class="mt-20 border-t border-slate-800/80 bg-[#0f1328] text-slate-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       {/* Brand Col */}
       <div class="md:col-span-2">
-        <div class="flex items-center gap-2 mb-3">
+        <div class="flex items-center gap-2 mb-3.5">
           <Brand tone="dark" size="sm" />
         </div>
-        <p class="text-xs text-slate-400 leading-relaxed max-w-md mb-4">
-          평가원 수능·모의평가 수학 기출 전 문항에 대해 정석 풀이, 스킬 풀이, 그래프 풀이, 맞춤형 A4 2단 문제집 PDF 제작을 지원하는 무료 학습 아카이브입니다.
+        <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+          평가원 수능·모의평가 수학 기출 문항을 정석·스킬·그래프 풀이로 비교하고, 실전 모의고사와 등급컷 조회, 맞춤형 A4 2단 문제집 PDF 제작까지 한곳에서 이용하는 무료 학습 아카이브입니다.
         </p>
       </div>
 
       {/* Quick Nav Col */}
       <div>
-        <h4 class="text-xs font-bold text-white tracking-wider uppercase mb-3">콘텐츠 바로가기</h4>
+        <h4 class="text-[11px] font-semibold text-slate-200 tracking-[0.1em] uppercase mb-3.5">아카이브</h4>
         <ul class="space-y-2 text-xs text-slate-400">
           {contentLinks.map((link) => (
             <li>
@@ -46,7 +46,7 @@ const policyLinks = [
 
       {/* Policy & Info Col */}
       <div>
-        <h4 class="text-xs font-bold text-white tracking-wider uppercase mb-3">안내 및 정책</h4>
+        <h4 class="text-[11px] font-semibold text-slate-200 tracking-[0.1em] uppercase mb-3.5">안내 및 정책</h4>
         <ul class="space-y-2 text-xs text-slate-400">
           {policyLinks.map((link) => (
             <li>
@@ -58,12 +58,12 @@ const policyLinks = [
     </div>
 
     {/* Legal & Copyright */}
-    <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
+    <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
       <p>
-        © {new Date().getFullYear()} HowLearn. 본 사이트의 해설 및 다각도 분석 콘텐츠는 교육적 목적으로 제작되었습니다.
+        © {new Date().getFullYear()} HowLearn. 해설과 분석 콘텐츠는 교육적 목적으로 제작되었습니다.
       </p>
       <p class="text-slate-500">
-        문제 출처: 한국교육과정평가원(KICE) 공공데이터 인용
+        문항 출처: 한국교육과정평가원(KICE) 기출 인용
       </p>
     </div>
   </div>

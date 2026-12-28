@@ -73,9 +73,10 @@ function buildRelated(problems: Problem[]): Problem[] {
   });
 }
 
+let allProblemsCache: Problem[] | undefined;
 let problemsCache: Problem[] | undefined;
 
-function buildProblems(): Problem[] {
+function buildAllProblems(): Problem[] {
   const metadata = loadMetadata();
   const missingMeta: string[] = [];
 
@@ -103,12 +104,22 @@ function buildProblems(): Problem[] {
     );
   }
 
-  return buildRelated(problems);
+  return problems;
 }
 
-/** 전체 450문항 (정렬: 최근 학년도 → 최근 시행 → 번호 오름차순) */
+/** 교육과정 제외 문항을 포함한 전체 문항 (모의고사 회차 1~30번 완결성 유지용) */
+export async function getAllProblemsIncludingExcluded(): Promise<Problem[]> {
+  if (!allProblemsCache) allProblemsCache = buildAllProblems();
+  return allProblemsCache;
+}
+
+/** 사용자에게 노출되는 전체 문항 (교육과정 제외 문항 제외, 최근 학년도 → 최근 시행 → 번호 오름차순) */
 export async function getProblems(): Promise<Problem[]> {
-  if (!problemsCache) problemsCache = buildProblems();
+  if (!problemsCache) {
+    const all = await getAllProblemsIncludingExcluded();
+    const visible = all.filter((problem) => !problem.excludedFromCurriculum);
+    problemsCache = buildRelated(visible);
+  }
   return problemsCache;
 }
 

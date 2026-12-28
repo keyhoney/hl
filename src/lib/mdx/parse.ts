@@ -315,5 +315,7 @@ export function parseProblem(id: string, source: string, meta: ProblemMetadata):
     solutions,
     searchText,
     related: [],
+    ...(meta.excludedFromCurriculum ? { excludedFromCurriculum: true } : {}),
+    ...(meta.exclusionReason ? { exclusionReason: meta.exclusionReason } : {}),
   } satisfies Problem;
 }

@@ -31,12 +31,12 @@ export const SOLUTION_TYPE_SHORT_LABELS: Record<SolutionType, string> = {
   pitfall: '함정',
 };
 
-/** 유형별 대표 색상 */
+/** 유형별 대표 색상 (딥 인디고·슬레이트 중심, 함정 포인트만 의미색 rose) */
 export const SOLUTION_TYPE_DOT_COLORS: Record<SolutionType, string> = {
-  standard: 'bg-indigo-500',
-  shortcut: 'bg-amber-500',
-  geometric: 'bg-emerald-500',
-  pitfall: 'bg-rose-500',
+  standard: 'bg-indigo-700',
+  shortcut: 'bg-slate-900',
+  geometric: 'bg-indigo-400',
+  pitfall: 'bg-rose-600',
 };
 
 const CIRCLED_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];

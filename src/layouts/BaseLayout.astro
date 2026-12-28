@@ -21,13 +21,13 @@ interface Props {
 
 const {
   title = 'HowLearn | 수능 수학 다각도 해법',
-  description = '한국 수능 수학 4점 킬러·준킬러 문항에 대해 정석 풀이, 스킬 풀이, 그래프 풀이 등 다각도 해법과 분석을 제공하는 교육 플랫폼',
+  description = '평가원 수능·모의평가 수학 기출 전 문항에 대해 정석·스킬·그래프 풀이, 실전 모의고사, 등급컷, 맞춤형 A4 2단 문제집 PDF를 제공하는 학습 아카이브',
   ogType = 'website',
   ogImage = '/og-image.png',
   ogImageType = 'image/png',
   ogImageWidth = 1200,
   ogImageHeight = 630,
-  ogImageAlt = 'HowLearn 수능 수학 4점 기출 학습 아카이브',
+  ogImageAlt = 'HowLearn 수능 수학 기출 학습 아카이브',
   twitterCard = 'summary_large_image',
   bare = false,
   noindex = false,
@@ -51,7 +51,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="#1e1b4b" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link
@@ -133,10 +133,10 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
         <Footer />
       </div>
     ) : (
-      <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+      <div class="min-h-screen flex flex-col bg-[#f6f7f9] text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-950">
         <a
           href="#main-content"
-          class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-hidden"
+          class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-900 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-hidden"
         >
           본문으로 건너뛰기
         </a>

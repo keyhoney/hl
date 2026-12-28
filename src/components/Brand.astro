@@ -22,9 +22,9 @@ const { tone = 'light', size = 'md', class: className = '' } = Astro.props;
 const isDark = tone === 'dark';
 const isMd = size === 'md';
 
-const tileBg = isDark ? 'bg-indigo-500' : 'bg-indigo-600';
+const tileBg = isDark ? 'bg-indigo-600 ring-1 ring-white/15' : 'bg-indigo-900';
 const tileSecond = isDark ? 'text-indigo-200' : 'text-indigo-300';
-const howTone = isDark ? 'text-indigo-300' : 'text-indigo-600';
+const howTone = isDark ? 'text-indigo-300' : 'text-indigo-800';
 const learnTone = isDark ? 'text-white' : 'text-slate-900';
 ---
 

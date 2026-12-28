@@ -165,3 +165,111 @@ $$
 
 
 따라서 정답은 **④**예요.
+
+## 풀이: 두 함수 각각의 정적분 비교
+
+$g(x)=\dfrac{1}{3}x-\dfrac{2}{3}$이라 하면 조건 $(A\text{의 넓이})+(C\text{의 넓이})=(B\text{의 넓이})$는
+
+$$
+\int_{0}^{k}\{f(x)-g(x)\}\,dx=0 \quad\Longleftrightarrow\quad \int_{0}^{k}f(x)\,dx=\int_{0}^{k}g(x)\,dx
+$$
+
+로 정리돼요. 좌변과 우변의 정적분을 각각 계산하면 다음과 같아요.
+
+- 좌변:
+
+$$
+\int_{0}^{k}(3x^2-7x+2)\,dx=\left[x^3-\frac{7}{2}x^2+2x\right]_{0}^{k}=k^3-\frac{7}{2}k^2+2k
+$$
+
+- 우변:
+
+$$
+\int_{0}^{k}\left(\frac{1}{3}x-\frac{2}{3}\right)\,dx=\left[\frac{1}{6}x^2-\frac{2}{3}x\right]_{0}^{k}=\frac{1}{6}k^2-\frac{2}{3}k
+$$
+
+양변을 같다고 놓고 이항하면
+
+$$
+k^3-\left(\frac{7}{2}+\frac{1}{6}\right)k^2+\left(2+\frac{2}{3}\right)k=0
+$$
+
+$$
+k^3-\frac{11}{3}k^2+\frac{8}{3}k=0 \quad\Longrightarrow\quad \frac{1}{3}k(k-1)(3k-8)=0
+$$
+
+이에요. 조건 $k>2$에 의하여 $k=\dfrac{8}{3}$이에요.
+
+따라서 정답은 **④**예요.
+
+## 풀이: 구간 분할과 평행이동 이용
+
+$h(x)=f(x)-\left(\dfrac{1}{3}x-\dfrac{2}{3}\right)=\dfrac{1}{3}(9x-4)(x-2)=3x^2-\dfrac{22}{3}x+\dfrac{8}{3}$이라 하면, 조건 $(A\text{의 넓이})+(C\text{의 넓이})=(B\text{의 넓이})$에서
+
+$$
+(C\text{의 넓이})=(B\text{의 넓이})-(A\text{의 넓이}) \quad\Longrightarrow\quad \int_{2}^{k}h(x)\,dx=-\int_{0}^{2}h(x)\,dx
+$$
+
+이에요. 우변을 먼저 계산하면
+
+$$
+-\int_{0}^{2}h(x)\,dx=-\left[x^3-\frac{11}{3}x^2+\frac{8}{3}x\right]_{0}^{2}=-\left(8-\frac{44}{3}+\frac{16}{3}\right)=\frac{4}{3}
+$$
+
+이에요. 좌변은 $t=x-2$로 평행이동하고 $d=k-2$ ($d>0$)라 하면
+
+$$
+h(t+2)=\frac{1}{3}\{9(t+2)-4\}t=\frac{1}{3}(9t+14)t=3t^2+\frac{14}{3}t
+$$
+
+이므로
+
+$$
+\int_{2}^{k}h(x)\,dx=\int_{0}^{d}\left(3t^2+\frac{14}{3}t\right)\,dt=d^3+\frac{7}{3}d^2
+$$
+
+이에요. 따라서 $d^3+\dfrac{7}{3}d^2=\dfrac{4}{3}$, 즉
+
+$$
+3d^3+7d^2-4=(3d-2)(d^2+3d+2)=(3d-2)(d+1)(d+2)=0
+$$
+
+이에요. $d>0$이므로 $d=\dfrac{2}{3}$이고, $k=2+d=\dfrac{8}{3}$이에요.
+
+따라서 정답은 **④**예요.
+
+## 풀이: 원시함수 $H(x)$의 함숫값 소거 이용
+
+$h(x)=f(x)-\left(\dfrac{1}{3}x-\dfrac{2}{3}\right)=3x^2-\dfrac{22}{3}x+\dfrac{8}{3}$의 한 부정적분을 $H(x)$라 하고 적분상수를 $0$으로 잡으면
+
+$$
+H(x)=x^3-\frac{11}{3}x^2+\frac{8}{3}x
+$$
+
+이고 $H(0)=0$이에요. 두 교점의 $x$좌표를 $\alpha$, $\beta$ ($0<\alpha<\beta=2$)라 하면
+
+- $A\text{의 넓이}=\displaystyle\int_{0}^{\alpha}h(x)\,dx=H(\alpha)-H(0)=H(\alpha)$
+- $B\text{의 넓이}=-\displaystyle\int_{\alpha}^{\beta}h(x)\,dx=-\{H(\beta)-H(\alpha)\}=H(\alpha)-H(\beta)$
+- $C\text{의 넓이}=\displaystyle\int_{\beta}^{k}h(x)\,dx=H(k)-H(\beta)$
+
+이에요. 주어진 조건 $(A\text{의 넓이})+(C\text{의 넓이})=(B\text{의 넓이})$에 대입하면
+
+$$
+H(\alpha)+\{H(k)-H(\beta)\}=H(\alpha)-H(\beta)
+$$
+
+에서 $H(\alpha)$와 $H(\beta)$가 모두 소거되어 $H(k)=0$만 남아요. 즉,
+
+$$
+k^3-\frac{11}{3}k^2+\frac{8}{3}k=0
+$$
+
+이고 $k>2$이므로 양변을 $k$로 나눈 뒤 $3$을 곱하면
+
+$$
+3k^2-11k+8=(k-1)(3k-8)=0
+$$
+
+이에요. $k>2$이므로 $k=\dfrac{8}{3}$이에요.
+
+따라서 정답은 **④**예요.

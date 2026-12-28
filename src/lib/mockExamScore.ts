@@ -189,6 +189,9 @@ export type QuestionResult = {
   correctAnswer: number;
   correct: boolean;
   earned: number;
+  /** 현행 교육과정 제외 문항 (자동 정답 처리) */
+  excluded?: boolean;
+  exclusionReason?: string;
 };
 
 export function gradeMockExam(
@@ -197,6 +200,8 @@ export function gradeMockExam(
     number: number;
     answerType: 'mcq' | 'short';
     answer: number;
+    excludedFromCurriculum?: boolean;
+    exclusionReason?: string;
   }>,
   answers: Record<string, string>,
 ): {
@@ -204,8 +209,9 @@ export function gradeMockExam(
   raw: { common: number; elective: number; total: number };
 } {
   const questions: QuestionResult[] = problems.map((p) => {
-    const userAnswer = answers[p.id] ?? '';
-    const correct = isAnswerCorrect(p.answerType, userAnswer, p.answer);
+    const excluded = Boolean(p.excludedFromCurriculum);
+    const userAnswer = excluded ? '' : (answers[p.id] ?? '');
+    const correct = excluded ? true : isAnswerCorrect(p.answerType, userAnswer, p.answer);
     const points = SAT_MATH_POINTS[p.number] ?? 0;
     return {
       number: p.number,
@@ -216,6 +222,8 @@ export function gradeMockExam(
       correctAnswer: p.answer,
       correct,
       earned: correct ? points : 0,
+      ...(excluded ? { excluded: true } : {}),
+      ...(p.exclusionReason ? { exclusionReason: p.exclusionReason } : {}),
     };
   });
 

@@ -14,6 +14,8 @@ export type MockExamProblemPayload = {
   points: number;
   statementHtml: string;
   choicesHtml: string[];
+  excludedFromCurriculum?: boolean;
+  exclusionReason?: string;
 };
 
 export type MockExamPhase = 'exam' | 'result';

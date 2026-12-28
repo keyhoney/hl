@@ -163,3 +163,69 @@ $$
 
 
 따라서 $p+q=\boxed{73}$예요.
+
+## 풀이: 네 꼭짓점의 좌표와 신발끈 공식 이용
+
+앞선 과정과 같은 방법으로 조건 (가), (나)를 연립하여 네 꼭짓점의 좌표를 구하면
+
+$$
+A(4,2),\quad P(3,3),\quad Q\!\left(-1,\frac{1}{2}\right),\quad B\!\left(\frac{1}{2},-1\right)
+$$
+
+이에요. 사각형 $APQB$의 꼭짓점을 순서대로 $A\to P\to Q\to B$로 나열하여 신발끈 공식을 적용하면 넓이 $S$는
+
+$$
+S=\frac{1}{2}\left|\left(4\cdot 3+3\cdot\frac{1}{2}+(-1)(-1)+\frac{1}{2}\cdot 2\right)-\left(2\cdot 3+3(-1)+\frac{1}{2}\cdot\frac{1}{2}+(-1)\cdot 4\right)\right|
+$$
+
+이에요. 각 괄호 안을 계산하면
+
+- 앞부분: $12+\dfrac{3}{2}+1+1=\dfrac{31}{2}$
+- 뒷부분: $6-3+\dfrac{1}{4}-4=-\dfrac{3}{4}$
+
+이므로
+
+$$
+S=\frac{1}{2}\left|\frac{31}{2}-\left(-\frac{3}{4}\right)\right|=\frac{1}{2}\times\frac{65}{4}=\frac{65}{8}
+$$
+
+이에요. 따라서 $p=8$, $q=65$이고 $p+q=73$이에요.
+
+따라서 $p+q=\boxed{73}$예요.
+
+## 풀이: 비례상수 설정과 직선 $y=x$에 의한 넓이 분할
+
+조건 (나)에서 직선 $AB$의 기울기가 $\dfrac{6}{7}$이므로 $t\neq 0$인 실수 $t$에 대하여
+
+$$
+a-b=7t,\qquad \log_2 a-\log_2 b=6t
+$$
+
+로 놓아요. 조건 (가)는 $(a-b)+(\log_2 a-\log_2 b)=\dfrac{13}{2}$이므로
+
+$$
+7t+6t=\frac{13}{2} \quad\Longrightarrow\quad 13t=\frac{13}{2} \quad\Longrightarrow\quad t=\frac{1}{2}
+$$
+
+이에요. 따라서 $a-b=\dfrac{7}{2}$, $\log_2\dfrac{a}{b}=3$ ($a=8b$)에서 $b=\dfrac{1}{2}$, $a=4$이고, 네 점은
+
+$$
+A(4,2),\quad P(3,3),\quad Q\!\left(-1,\frac{1}{2}\right),\quad B\!\left(\frac{1}{2},-1\right)
+$$
+
+이에요. 선분 $BQ$와 직선 $y=x$의 교점(중점)은 $M\!\left(-\dfrac{1}{4},-\dfrac{1}{4}\right)$이에요.
+
+직선 $y=x$를 기준으로 사각형 $APQB$를 위쪽 직각삼각형 $PMQ$와 아래쪽 사다리꼴 $APMB$로 나눠요. $\overline{PM}=\dfrac{13\sqrt{2}}{4}$, $\overline{AP}=\sqrt{2}$, $\overline{BM}=\overline{MQ}=\dfrac{3\sqrt{2}}{4}$이므로
+
+- $\triangle PMQ=\dfrac{1}{2}\times\overline{PM}\times\overline{MQ}=\dfrac{1}{2}\times\dfrac{13\sqrt{2}}{4}\times\dfrac{3\sqrt{2}}{4}=\dfrac{39}{16}$
+- $\text{사다리꼴 }APMB=\dfrac{1}{2}\times(\overline{AP}+\overline{BM})\times\overline{PM}=\dfrac{1}{2}\times\dfrac{7\sqrt{2}}{4}\times\dfrac{13\sqrt{2}}{4}=\dfrac{91}{16}$
+
+예요. 두 넓이를 더하면
+
+$$
+\frac{39}{16}+\frac{91}{16}=\frac{130}{16}=\frac{65}{8}
+$$
+
+이므로 $p=8$, $q=65$이고 $p+q=73$이에요.
+
+따라서 $p+q=\boxed{73}$예요.

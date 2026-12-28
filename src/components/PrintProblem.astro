@@ -1,5 +1,6 @@
 ---
 import type { Problem } from '../types/mathProblem';
+import { formatSubChapterShort } from '../utils/mathHelpers';
 import MdxContent from './MdxContent.astro';
 
 interface Props {
@@ -36,7 +37,7 @@ const choiceLabels = ['①', '②', '③', '④', '⑤'];
     </div>
 
     <div class="print-problem-tags">
-      {[problem.unitName, problem.subChapter, ...problem.concepts].filter(Boolean).join(' · ')}
+      {[problem.unitName, formatSubChapterShort(problem.subChapter), ...problem.concepts].filter(Boolean).join(' · ')}
     </div>
   </header>
 

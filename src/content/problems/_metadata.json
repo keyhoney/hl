@@ -453,7 +453,9 @@
     ],
     "difficulty": 4,
     "answerType": "short",
-    "answer": 48
+    "answer": 48,
+    "excludedFromCurriculum": true,
+    "exclusionReason": "원순열"
   },
   "20220630": {
     "source": "2022학년도 6월 모평 30번",
@@ -6101,7 +6103,9 @@
     ],
     "difficulty": 3,
     "answerType": "mcq",
-    "answer": 1
+    "answer": 1,
+    "excludedFromCurriculum": true,
+    "exclusionReason": "원순열"
   },
   "20260628": {
     "source": "2026학년도 6월 모평 28번",

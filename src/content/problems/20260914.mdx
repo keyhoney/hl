@@ -75,3 +75,99 @@ $$
 
 
 따라서 정답은 **③**예요.
+
+## 풀이: 선분 $BC$의 중점을 이용한 넓이 분할
+
+함수 $y=\tan\dfrac{x}{k}$의 주기가 $k\pi$이므로 $\overline{AB}=k\pi$예요. $\overline{AB}=3\overline{PA}$에서 $\overline{PA}=\dfrac{k\pi}{3}$이므로
+
+$$
+A\!\left(\frac{k\pi}{3},p\right),\qquad B\!\left(\frac{4k\pi}{3},p\right)
+$$
+
+이고, $p=\tan\dfrac{\pi}{3}=\sqrt{3}$이에요. 점 $C$는 방정식 $\tan\dfrac{x}{k}=-\sqrt{3}$의 해에서 $\dfrac{x}{k}=\pi-\dfrac{\pi}{3}=\dfrac{2\pi}{3}$, 즉 $x=\dfrac{2k\pi}{3}$이므로
+
+$$
+C\!\left(\frac{2k\pi}{3},-\sqrt{3}\right)
+$$
+
+이에요. 선분 $BC$의 중점을 $M$이라 하면
+
+$$
+M\!\left(\frac{\frac{4k\pi}{3}+\frac{2k\pi}{3}}{2},\frac{\sqrt{3}+(-\sqrt{3})}{2}\right)=M(k\pi,0)
+$$
+
+으로 $x$축 위의 점이에요. 중선 $OM$은 삼각형 $OCB$의 넓이를 이등분하므로
+
+$$
+\triangle OCB=\triangle OMC+\triangle OMB=2\triangle OMB
+$$
+
+예요. 삼각형 $OMB$의 밑변은 $\overline{OM}=k\pi$, 높이는 점 $B$의 $y$좌표인 $\sqrt{3}$이므로
+
+$$
+\triangle OCB=2\times\left(\frac{1}{2}\times k\pi\times\sqrt{3}\right)=\sqrt{3}k\pi=\frac{5\pi}{3}
+$$
+
+에서 $k=\dfrac{5\sqrt{3}}{9}$예요. 따라서
+
+$$
+k+p=\frac{5\sqrt{3}}{9}+\sqrt{3}=\frac{14\sqrt{3}}{9}
+$$
+
+예요.
+
+따라서 정답은 **③**예요.
+
+## 풀이: 직선 $BC$의 $y$절편을 이용한 넓이 계산
+
+앞선 과정으로 세 점 $A\!\left(\dfrac{k\pi}{3},\sqrt{3}\right)$, $B\!\left(\dfrac{4k\pi}{3},\sqrt{3}\right)$, $C\!\left(\dfrac{2k\pi}{3},-\sqrt{3}\right)$ 및 $p=\sqrt{3}$을 얻어요. 두 점 $B$, $C$를 지나는 직선의 기울기는
+
+$$
+\frac{\sqrt{3}-(-\sqrt{3})}{\frac{4k\pi}{3}-\frac{2k\pi}{3}}=\frac{2\sqrt{3}}{\frac{2k\pi}{3}}=\frac{3\sqrt{3}}{k\pi}
+$$
+
+이고, 이 직선이 중점 $(k\pi,0)$을 지나므로 직선 $BC$의 방정식은
+
+$$
+y=\frac{3\sqrt{3}}{k\pi}(x-k\pi)=\frac{3\sqrt{3}}{k\pi}x-3\sqrt{3}
+$$
+
+이에요. 직선 $BC$의 $y$절편을 $Q(0,-3\sqrt{3})$이라 하면 $\triangle OCB=\triangle OQB-\triangle OQC$예요. 공통 밑변을 $\overline{OQ}=3\sqrt{3}$으로 두면
+
+$$
+\triangle OCB=\frac{1}{2}\times\overline{OQ}\times\left(\frac{4k\pi}{3}-\frac{2k\pi}{3}\right)=\frac{1}{2}\times 3\sqrt{3}\times\frac{2k\pi}{3}=\sqrt{3}k\pi
+$$
+
+이에요. $\sqrt{3}k\pi=\dfrac{5\pi}{3}$에서 $k=\dfrac{5\sqrt{3}}{9}$이므로
+
+$$
+k+p=\frac{5\sqrt{3}}{9}+\sqrt{3}=\frac{14\sqrt{3}}{9}
+$$
+
+예요.
+
+따라서 정답은 **③**예요.
+
+## 풀이: 사다리꼴에서 두 직각삼각형의 넓이 빼기
+
+앞선 과정으로 $p=\sqrt{3}$, $P(0,\sqrt{3})$, $B\!\left(\dfrac{4k\pi}{3},\sqrt{3}\right)$, $C\!\left(\dfrac{2k\pi}{3},-\sqrt{3}\right)$을 얻어요. 직선 $y=-\sqrt{3}$이 $y$축과 만나는 점을 $D(0,-\sqrt{3})$이라 하면, 사각형 $PDCB$는 $\overline{PB}\parallel\overline{DC}$이고 높이가 $\overline{PD}=2\sqrt{3}$인 사다리꼴이에요. 각 도형의 넓이는 다음과 같아요.
+
+- 사다리꼴 $PDCB$: $\dfrac{1}{2}\times\left(\dfrac{4k\pi}{3}+\dfrac{2k\pi}{3}\right)\times 2\sqrt{3}=2\sqrt{3}k\pi$
+- $\triangle OPB$: $\dfrac{1}{2}\times\dfrac{4k\pi}{3}\times\sqrt{3}=\dfrac{2\sqrt{3}k\pi}{3}$
+- $\triangle ODC$: $\dfrac{1}{2}\times\dfrac{2k\pi}{3}\times\sqrt{3}=\dfrac{\sqrt{3}k\pi}{3}$
+
+따라서
+
+$$
+\triangle OCB=2\sqrt{3}k\pi-\frac{2\sqrt{3}k\pi}{3}-\frac{\sqrt{3}k\pi}{3}=\sqrt{3}k\pi
+$$
+
+이에요. $\sqrt{3}k\pi=\dfrac{5\pi}{3}$에서 $k=\dfrac{5\sqrt{3}}{9}$이므로
+
+$$
+k+p=\frac{5\sqrt{3}}{9}+\sqrt{3}=\frac{14\sqrt{3}}{9}
+$$
+
+예요.
+
+따라서 정답은 **③**예요.

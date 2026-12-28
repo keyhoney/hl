@@ -24,12 +24,13 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
     data-total-pages={totalPages}
   >
     {/* Page Header */}
-    <div class="border-b border-slate-200 pb-5">
+    <div class="border-b border-slate-200/90 pb-5">
+      <p class="section-kicker mb-1.5">PROBLEM ARCHIVE</p>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-        수능 수학 문항 아카이브 &amp; 검색
+        문항 검색·목록
       </h1>
-      <p class="text-sm text-slate-500 mt-1">
-        평가원 수능·모의평가 수학 기출 전 문항({problems.length}문항)을 학년도·과목·개념 태그·배점·다각도 해법 조건으로 검색해 보세요.
+      <p class="text-sm text-slate-500 mt-1.5">
+        평가원 수능·모의평가 기출 {problems.length}문항을 학년도, 교육과정 분류, 배점, 해법 구성 조건으로 찾으실 수 있습니다.
       </p>
     </div>
 
@@ -73,7 +74,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
       <p data-workbook-target-error hidden role="alert" class="text-xs font-semibold text-rose-600"></p>
 
       {/* Primary Curriculum Filters */}
-      <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-4">
         <label class="block text-xs font-semibold text-slate-600">
           학년도
           <select data-filter="year" aria-label="학년도" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
@@ -99,24 +100,27 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
           </select>
         </label>
         <label class="block text-xs font-semibold text-slate-600">
-          소단원
-          <select data-filter="subChapter" aria-label="소단원" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
-            <option value="">전체 소단원</option>
-          </select>
-        </label>
-        <label class="block text-xs font-semibold text-slate-600">
-          개념 태그
-          <select data-filter="concept" aria-label="개념 태그" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
-            <option value="">전체 개념 태그</option>
-          </select>
-        </label>
-        <label class="block text-xs font-semibold text-slate-600">
           난이도
           <select data-filter="difficulty" aria-label="난이도" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
             <option value="all">전체 난이도</option>
             {[1, 2, 3, 4, 5].map((level) => (
               <option value={level}>난이도 {level}</option>
             ))}
+          </select>
+        </label>
+        <div class="min-w-0 sm:col-span-2 lg:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600">
+            소단원 (성취기준)
+            <select data-filter="subChapter" aria-label="소단원" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+              <option value="">전체 소단원</option>
+            </select>
+          </label>
+          <p data-selected-subchapter hidden class="mt-1.5 rounded-md bg-slate-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-slate-600"></p>
+        </div>
+        <label class="block min-w-0 text-xs font-semibold text-slate-600 sm:col-span-2 lg:col-span-2">
+          개념 태그
+          <select data-filter="concept" aria-label="개념 태그" disabled class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+            <option value="">전체 개념 태그</option>
           </select>
         </label>
       </div>
@@ -181,7 +185,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
           type="button"
           data-add-filtered
           disabled
-          class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+          class="inline-flex items-center justify-center rounded-lg bg-indigo-900 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span data-add-filtered-label>현재 결과 {problems.length}문항 모두 담기</span>
         </button>
@@ -227,7 +231,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
           입력하신 검색어나 선택하신 필터 조건을 변경해 보시거나 필터를 초기화해 주세요.
         </p>
       </div>
-      <button type="button" data-filter-reset class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-700">
+      <button type="button" data-filter-reset class="rounded-lg bg-indigo-900 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-800">
         모든 필터 초기화하기
       </button>
     </div>
@@ -256,6 +260,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
     setActiveWorkbook,
   } from '../utils/cartClient';
   import { PROGRESS_EVENT, readProgressMap } from '../utils/progressClient';
+  import { splitSubChapter } from '../utils/mathHelpers';
 
   const root = document.querySelector<HTMLElement>('[data-problem-list]');
 
@@ -272,6 +277,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
     const resetButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-reset]'));
     const resetBar = root.querySelector<HTMLElement>('[data-reset-bar]');
     const activeChips = root.querySelector<HTMLElement>('[data-active-chips]');
+    const selectedSubChapterHint = root.querySelector<HTMLElement>('[data-selected-subchapter]');
     const filterError = root.querySelector<HTMLElement>('[data-filter-error]');
     const countEl = root.querySelector<HTMLElement>('[data-result-count]');
     const grid = root.querySelector<HTMLElement>('[data-problem-grid]');
@@ -486,7 +492,11 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
 
       const selectedValue = state[key];
       const options = [new Option(placeholder, '')];
-      choices.forEach((choice) => options.push(new Option(choice.label, choice.value)));
+      choices.forEach((choice) => {
+        const option = new Option(choice.label, choice.value);
+        option.title = choice.label;
+        options.push(option);
+      });
       select.replaceChildren(...options);
       select.disabled = disabled;
       if (choices.some((choice) => choice.value === selectedValue)) {
@@ -495,6 +505,29 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
         state[key] = '';
         select.value = '';
       }
+      select.title = select.selectedOptions[0]?.text ?? '';
+    };
+
+    const syncSubChapterHint = () => {
+      if (!selectedSubChapterHint) return;
+      const value = state.subChapter;
+      if (!value) {
+        selectedSubChapterHint.replaceChildren();
+        selectedSubChapterHint.hidden = true;
+        return;
+      }
+      const { code, label } = splitSubChapter(value);
+      if (code) {
+        const badge = document.createElement('span');
+        badge.className = 'mr-1.5 inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 align-baseline font-mono text-[10px] font-bold text-slate-600';
+        badge.textContent = code;
+        const desc = document.createElement('span');
+        desc.textContent = label;
+        selectedSubChapterHint.replaceChildren(badge, desc);
+      } else {
+        selectedSubChapterHint.textContent = label;
+      }
+      selectedSubChapterHint.hidden = false;
     };
 
     const refreshHierarchyControls = (items: IndexItem[]) => {
@@ -530,6 +563,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
         a.label.localeCompare(b.label, 'ko')
       );
       fillSelect('concept', '전체 개념 태그', concepts, state.subChapter === '');
+      syncSubChapterHint();
     };
 
     const loadPage = async (page: number): Promise<HTMLElement[]> => {
@@ -719,8 +753,16 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'filter-chip';
+          btn.title = chip.label;
           btn.setAttribute('aria-label', `${chip.label} 필터 해제`);
-          btn.textContent = `${chip.label} ✕`;
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'max-w-[16rem] truncate sm:max-w-md';
+          labelSpan.textContent = chip.label;
+          const closeSpan = document.createElement('span');
+          closeSpan.className = 'shrink-0';
+          closeSpan.setAttribute('aria-hidden', 'true');
+          closeSpan.textContent = '✕';
+          btn.append(labelSpan, closeSpan);
           btn.addEventListener('click', () => {
             chip.clear();
             currentPage = 1;
@@ -747,7 +789,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
         btn.type = 'button';
         btn.className = `inline-flex min-w-9 items-center justify-center rounded-lg border px-2.5 py-2 text-xs font-bold transition-colors ${
           active
-            ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+            ? 'border-indigo-900 bg-indigo-900 text-white shadow-xs'
             : disabled
               ? 'border-slate-200 bg-slate-50 text-slate-300 cursor-default'
               : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700'

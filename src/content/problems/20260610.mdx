@@ -163,3 +163,81 @@ $$
 
 
 따라서 정답은 **①**예요.
+
+## 풀이: 로그방정식과 두 점 사이의 거리 공식 이용
+
+교점 $A$의 $x$좌표는 방정식 $\log_a(x+3)=\log_a(-x+3)$ ($-3<x<3$)을 만족시켜요. 밑이 같으므로 진수를 비교하면
+
+$$
+x+3=-x+3 \quad\Longrightarrow\quad 2x=0 \quad\Longrightarrow\quad x=0
+$$
+
+이므로 $A(0,\log_a 3)$이에요. 두 곡선이 $x$축과 만나는 점은 각각 $\log_a(x+3)=0$에서 $B(-2,0)$, $\log_a(-x+3)=0$에서 $C(2,0)$이에요.
+
+삼각형 $ABC$가 정삼각형이므로 $\overline{AB}=\overline{BC}$, 즉 $\overline{AB}^2=\overline{BC}^2$이에요.
+
+$$
+(0-(-2))^2+(\log_a 3-0)^2=(2-(-2))^2
+$$
+
+$$
+4+(\log_a 3)^2=16 \quad\Longrightarrow\quad (\log_a 3)^2=12
+$$
+
+$a>1$이므로 $\log_a 3>0$이고, 따라서
+
+$$
+\log_a 3=2\sqrt{3} \quad\Longrightarrow\quad a=3^{\frac{1}{2\sqrt{3}}}=3^{\frac{\sqrt{3}}{6}}
+$$
+
+이에요.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 직선 $AB$의 기울기($\tan 60^\circ=\sqrt{3}$) 이용
+
+두 곡선의 교점과 $x$절편은 각각
+
+$$
+A(0,\log_a 3),\qquad B(-2,0),\qquad C(2,0)
+$$
+
+이에요. $a>1$이므로 $\log_a 3>0$, 즉 점 $A$는 $y$축의 양의 부분 위에 있어요. 삼각형 $ABC$가 정삼각형이므로 $\angle ABO=60^\circ$이고, 따라서 직선 $AB$의 기울기는 $\tan 60^\circ=\sqrt{3}$이에요. 두 점 $B(-2,0)$, $A(0,\log_a 3)$을 지나는 직선의 기울기를 구하면
+
+$$
+\frac{\log_a 3-0}{0-(-2)}=\sqrt{3} \quad\Longrightarrow\quad \frac{\log_a 3}{2}=\sqrt{3} \quad\Longrightarrow\quad \log_a 3=2\sqrt{3}
+$$
+
+이므로 양변을 지수 꼴로 바꾸면
+
+$$
+a^{2\sqrt{3}}=3 \quad\Longrightarrow\quad a=3^{\frac{1}{2\sqrt{3}}}=3^{\frac{\sqrt{3}}{6}}
+$$
+
+이에요.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 정삼각형의 넓이 공식과 로그의 밑 변환 공식 이용
+
+$A(0,\log_a 3)$, $B(-2,0)$, $C(2,0)$에서 $\overline{BC}=4$예요. 한 변의 길이가 $4$인 정삼각형 $ABC$의 넓이는 $\dfrac{\sqrt{3}}{4}\times 4^2=4\sqrt{3}$이에요. 한편 밑변을 $\overline{BC}=4$, 높이를 $\overline{OA}=|\log_a 3|$으로 두면 넓이는 $\dfrac{1}{2}\times 4\times|\log_a 3|=2|\log_a 3|$이므로
+
+$$
+2|\log_a 3|=4\sqrt{3} \quad\Longrightarrow\quad |\log_a 3|=2\sqrt{3}
+$$
+
+이에요. $a>1$에서 $\log_a 3>0$이므로 $\log_a 3=2\sqrt{3}$이에요. 밑 변환 공식을 이용하면
+
+$$
+\log_a 3=\frac{1}{\log_3 a}=2\sqrt{3} \quad\Longrightarrow\quad \log_3 a=\frac{1}{2\sqrt{3}}=\frac{\sqrt{3}}{6}
+$$
+
+이므로 로그의 정의에 의하여
+
+$$
+a=3^{\frac{\sqrt{3}}{6}}
+$$
+
+이에요.
+
+따라서 정답은 **①**예요.

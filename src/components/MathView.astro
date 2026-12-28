@@ -95,7 +95,7 @@ if (content && block) {
 {content && block && !blockError && (
   <div class:list={['katex-display-wrapper my-2 overflow-x-auto', className]} set:html={blockHtml} />
 )}
-{content && block && blockError && <pre class="text-red-500 font-mono text-xs">{content}</pre>}
+{content && block && blockError && <pre class="text-rose-600 font-mono text-xs">{content}</pre>}
 {content && !block && (
   <Tag class:list={['math-content', className]}>
     {parts.map((part) =>

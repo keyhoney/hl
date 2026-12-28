@@ -54,10 +54,10 @@ const difficulty = Math.max(0, Math.min(5, problem.difficulty));
       </div>
 
       <span
-        class="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-amber-200 bg-amber-50 px-2 py-1"
+        class="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-slate-200/90 bg-slate-50 px-2 py-1"
         title={`난이도 ${difficulty} / 5`}
       >
-        <span class="text-sm font-bold leading-none tracking-tighter text-amber-500" aria-hidden="true">
+        <span class="text-sm font-bold leading-none tracking-tighter text-indigo-800" aria-hidden="true">
           {difficultyStars(difficulty)}
         </span>
         <span class="sr-only">난이도 {difficulty} / 5</span>
@@ -69,7 +69,7 @@ const difficulty = Math.max(0, Math.min(5, problem.difficulty));
       <span class:list={['rounded-md border px-2.5 py-1 font-semibold', subjectStyle.bg, subjectStyle.text, subjectStyle.border]}>
         {problem.subject}
       </span>
-      <span class="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-bold text-amber-700">
+      <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-bold text-slate-700 tabular-nums">
         {problem.points}점
       </span>
     </div>

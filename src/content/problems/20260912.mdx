@@ -90,3 +90,63 @@ $$
 
 
 따라서 정답은 **①**예요.
+
+## 풀이: 이등변삼각형의 수선의 발 성질 이용
+
+점 $A$, $B$, $C$의 좌표는 $A(t,a^t)$, $B(2t,a^{2t})$, $C(2t,0)$이에요. 삼각형 $ACB$는 $\overline{AB}=\overline{AC}$인 이등변삼각형이므로 점 $A$에서 선분 $BC$에 내린 수선의 발 $H$는 선분 $BC$의 중점이에요. 선분 $BC$의 중점의 좌표는 $\left(2t,\dfrac{a^{2t}+0}{2}\right)=\left(2t,\dfrac{a^{2t}}{2}\right)$이고, 점 $H$는 점 $A$와 $y$좌표가 같으므로 $H(2t,a^t)$예요. 따라서
+
+$$
+a^t=\frac{a^{2t}}{2} \quad\Longrightarrow\quad a^{2t}=2a^t
+$$
+
+이고, $a^t>0$이므로 양변을 $a^t$으로 나누면
+
+$$
+a^t=2,\qquad a^{2t}=(a^t)^2=4
+$$
+
+예요. 이제 삼각형 $ACB$에서 밑변을 $\overline{BC}=a^{2t}=4$, 높이를 $\overline{AH}=2t-t=t$로 놓으면 넓이가 $8$이므로
+
+$$
+\frac{1}{2}\times 4\times t=8 \quad\Longrightarrow\quad 2t=8 \quad\Longrightarrow\quad t=4
+$$
+
+예요. $t=4$를 $a^t=2$에 대입하면 $a^4=2$이고, $a>1$이므로 $a=2^{\frac{1}{4}}$예요. 따라서
+
+$$
+a\times t=2^{\frac{1}{4}}\times 4=2^{\frac{1}{4}}\times 2^2=2^{\frac{9}{4}}
+$$
+
+예요.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 합동인 직각삼각형 분할과 로그 이용
+
+점 $A(t,a^t)$에서 선분 $BC$ 위에 내린 수선의 발을 $H(2t,a^t)$라 하면, 두 직각삼각형 $AHB$와 $AHC$는 빗변의 길이($\overline{AB}=\overline{AC}$)가 같고 변 $AH$를 공통으로 가지므로 RHS 합동이에요. 따라서
+
+$$
+\overline{BH}=\overline{CH} \quad\Longrightarrow\quad a^{2t}-a^t=a^t \quad\Longrightarrow\quad a^{2t}=2a^t \quad\Longrightarrow\quad a^t=2
+$$
+
+이고, 두 직각삼각형의 넓이는 각각 $\dfrac{8}{2}=4$로 같아요. 직각삼각형 $AHC$의 넓이에서 $\overline{AH}=t$, $\overline{CH}=a^t=2$이므로
+
+$$
+\frac{1}{2}\times t\times 2=4 \quad\Longrightarrow\quad t=4
+$$
+
+예요. $a^4=2$의 양변에 밑이 $2$인 로그를 취하면 $4\log_2 a=1$, 즉 $\log_2 a=\dfrac{1}{4}$이에요. 따라서
+
+$$
+\log_2(a\times t)=\log_2 a+\log_2 t=\frac{1}{4}+\log_2 4=\frac{1}{4}+2=\frac{9}{4}
+$$
+
+이므로
+
+$$
+a\times t=2^{\frac{9}{4}}
+$$
+
+예요.
+
+따라서 정답은 **①**예요.

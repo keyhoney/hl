@@ -1,13 +1,50 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
   body {
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
     color: #1e293b;
-    background-color: #f8fafc;
+    background-color: #f6f7f9;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/*
+ * 브랜드 히어로 서피스: 딥 잉크 인디고 그라데이션 + 미세한 수학 모눈 패턴.
+ * 화려한 블러 오브 대신 절제된 학술 출판물 톤의 깊이를 제공합니다.
+ */
+.brand-hero {
+  background-color: #171c3a;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    radial-gradient(120% 90% at 88% 8%, rgb(79 70 229 / 0.28) 0%, transparent 58%),
+    linear-gradient(135deg, #171c3a 0%, #1e2348 52%, #0f172a 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 10px 30px -18px rgb(15 23 42 / 0.45);
+}
+
+.section-kicker {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3730a3;
+}
+
+.editorial-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(226 232 240 / 0.9);
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
 }
 
 /* KaTeX custom sizing & scroll wrap for complex equations */
@@ -120,7 +157,7 @@
     @apply px-2.5 py-1 text-xs rounded-md font-medium transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200;
   }
   .filter-btn[data-active="true"] {
-    @apply bg-indigo-600 text-white font-bold;
+    @apply bg-indigo-900 text-white font-bold;
   }
 
   /* Solution tabs (problem detail) — 탭 전환 UI를 제거하고 모든 해법을 펼쳐 노출합니다. */
@@ -130,7 +167,7 @@
     @apply px-5 py-3 rounded-xl border text-sm font-bold transition-all inline-flex items-center gap-2 bg-white border-slate-200 text-slate-700 hover:bg-slate-50;
   }
   .year-tab[data-active="true"] {
-    @apply bg-indigo-600 border-indigo-600 text-white shadow-sm;
+    @apply bg-indigo-900 border-indigo-900 text-white shadow-sm;
   }
   .year-tab-badge {
     @apply text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600;
@@ -141,28 +178,28 @@
 
   /* Curriculum subject tabs */
   .subject-tab {
-    @apply p-3.5 rounded-xl border text-left transition-all bg-white border-slate-200 text-slate-800 hover:border-slate-300;
+    @apply p-3.5 rounded-xl border text-left transition-all bg-white border-slate-200/90 text-slate-800 hover:border-indigo-200;
   }
   .subject-tab[data-active="true"] {
-    @apply bg-indigo-600 border-indigo-600 text-white shadow-xs;
+    @apply bg-indigo-900 border-indigo-900 text-white shadow-xs;
   }
   .subject-tab-count {
     @apply text-xs mt-1 text-slate-500;
   }
   .subject-tab[data-active="true"] .subject-tab-count {
-    @apply text-indigo-100;
+    @apply text-indigo-200;
   }
 
   /* 문제 바구니 */
   .cart-add-btn {
-    @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500;
+    @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-indigo-200/90 bg-indigo-50/80 px-3 py-1.5 text-xs font-bold text-indigo-900 transition-colors hover:bg-indigo-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-700/40;
   }
   .cart-add-btn[data-in-cart] {
-    @apply border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100;
+    @apply border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100;
   }
 
   .cart-count-badge {
-    @apply inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white;
+    @apply inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-900 px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white;
   }
   .cart-count-badge[data-empty] {
     @apply bg-slate-200 text-slate-500;
@@ -203,7 +240,7 @@
 
   /* 활성 필터 칩 */
   .filter-chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 transition-colors hover:bg-indigo-100;
+    @apply inline-flex max-w-full items-center gap-1 rounded-full border border-indigo-200/90 bg-indigo-50/80 px-2.5 py-1 text-[11px] font-bold text-indigo-900 transition-colors hover:bg-indigo-100;
   }
 
   /* 문항 상세 이미지 확대 가능 커서 */
@@ -213,16 +250,16 @@
 
   /* 실전 모의고사: 선택지 */
   .mock-choice {
-    @apply flex w-full items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-left text-sm leading-relaxed text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 sm:text-[15px];
+    @apply flex w-full items-start gap-2.5 rounded-lg border border-slate-200/90 bg-slate-50/50 px-3 py-2.5 text-left text-sm leading-relaxed text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-700/40 sm:text-[15px];
   }
   .mock-choice[data-selected="true"] {
-    @apply border-indigo-500 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-500;
+    @apply border-indigo-800 bg-indigo-50/90 text-indigo-950 ring-1 ring-indigo-800;
   }
   .mock-choice-label {
     @apply shrink-0 font-bold text-slate-500;
   }
   .mock-choice[data-selected="true"] .mock-choice-label {
-    @apply text-indigo-700;
+    @apply text-indigo-900;
   }
 
   /* 실전 모의고사: OMR 답안 카드 */
@@ -230,25 +267,25 @@
     @apply grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 transition-colors;
   }
   .mock-omr-row[data-active="true"] {
-    @apply border-indigo-200 bg-indigo-50/70;
+    @apply border-indigo-200/90 bg-indigo-50/70;
   }
   .mock-omr-num {
-    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tabular-nums text-slate-500 transition-colors hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500;
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tabular-nums text-slate-500 transition-colors hover:bg-indigo-50 hover:text-indigo-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-700/40;
   }
   .mock-omr-row[data-active="true"] .mock-omr-num {
-    @apply bg-indigo-600 text-white hover:bg-indigo-600 hover:text-white;
+    @apply bg-indigo-900 text-white hover:bg-indigo-900 hover:text-white;
   }
   .mock-omr-row[data-answered="true"]:not([data-active="true"]) .mock-omr-num {
-    @apply bg-emerald-50 text-emerald-700;
+    @apply bg-emerald-50 text-emerald-800;
   }
   .mock-omr-bubble {
-    @apply inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-slate-300 bg-white text-[11px] font-bold text-slate-600 transition-colors hover:border-indigo-400 hover:text-indigo-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500;
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-slate-300 bg-white text-[11px] font-bold text-slate-600 transition-colors hover:border-indigo-400 hover:text-indigo-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-700/40;
   }
   .mock-omr-bubble[data-marked="true"] {
-    @apply border-indigo-600 bg-indigo-600 text-white hover:border-indigo-600 hover:text-white;
+    @apply border-indigo-900 bg-indigo-900 text-white hover:border-indigo-900 hover:text-white;
   }
   .mock-omr-input {
-    @apply h-8 w-20 rounded-lg border border-slate-300 bg-white px-2 text-center text-xs font-bold tabular-nums text-slate-800 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500;
+    @apply h-8 w-20 rounded-lg border border-slate-300 bg-white px-2 text-center text-xs font-bold tabular-nums text-slate-800 focus:border-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-indigo-700/30;
   }
 
   /* 모의고사 회차 목록 상태 배지 */
@@ -259,9 +296,9 @@
     @apply border-slate-200 bg-slate-50 text-slate-500;
   }
   .mock-exam-status[data-status="progress"] {
-    @apply border-amber-200 bg-amber-50 text-amber-700;
+    @apply border-indigo-200/90 bg-indigo-50 text-indigo-800;
   }
   .mock-exam-status[data-status="done"] {
-    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+    @apply border-emerald-200 bg-emerald-50 text-emerald-800;
   }
 }

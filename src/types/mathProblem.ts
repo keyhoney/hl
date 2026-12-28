@@ -32,6 +32,10 @@ export interface ProblemMetadata {
   difficulty: number;
   answerType: string;
   answer: string | number;
+  /** 현행 교육과정에서 제외된 문항 여부 */
+  excludedFromCurriculum?: boolean;
+  /** 교육과정 제외 사유 (예: "원순열") */
+  exclusionReason?: string;
 }
 
 /** MDX에서 분리한 해법 하나 */
@@ -113,4 +117,8 @@ export interface Problem {
   searchText: string;
   /** 같은 개념의 다른 문항 */
   related: RelatedProblem[];
+  /** 현행 교육과정에서 제외된 문항 여부 */
+  excludedFromCurriculum?: boolean;
+  /** 교육과정 제외 사유 (예: "원순열") */
+  exclusionReason?: string;
 }
