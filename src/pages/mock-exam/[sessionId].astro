@@ -1,0 +1,1095 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildConversionForSession,
+  getMockExamSessions,
+  type MockExamSession,
+} from '../../data/mockExams';
+import { getMathGradeExam } from '../../data/mathGradeCuts';
+import { renderInlineMarkdown, renderMarkdown } from '../../lib/mdx/render';
+import {
+  COMMON_RAW_MAX,
+  ELECTIVE_RAW_MAX,
+  MOCK_EXAM_DURATION_MS,
+  SAT_MATH_POINTS,
+} from '../../lib/mockExamScore';
+import { formatTimer, type MockExamProblemPayload } from '../../utils/mockExamClient';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+  const sessions = await getMockExamSessions();
+  return sessions.map((session) => ({
+    params: { sessionId: session.sessionId },
+    props: { session },
+  }));
+}
+
+interface Props {
+  session: MockExamSession;
+}
+
+const { session } = Astro.props;
+
+const problems: MockExamProblemPayload[] = await Promise.all(
+  session.problems.map(async (problem) => {
+    const number = problem.problemNumber;
+    const answerType = problem.answerType;
+    const answer =
+      answerType === 'mcq'
+        ? (problem.answerIndex ?? Number(problem.answerValue))
+        : Number(problem.answerValue);
+    const statementHtml = await renderMarkdown(problem.problemBody);
+    const choicesHtml =
+      answerType === 'mcq' && problem.choices.length > 0
+        ? await Promise.all(problem.choices.map((choice) => renderInlineMarkdown(choice)))
+        : [];
+
+    return {
+      id: problem.id,
+      number,
+      answerType,
+      answer,
+      points: SAT_MATH_POINTS[number] ?? problem.points,
+      statementHtml,
+      choicesHtml,
+    };
+  })
+);
+
+const conversion = buildConversionForSession(session.year, session.month);
+const gradeCutExamKey = `${session.year}${session.month}sat`;
+const hasGradeCut = Boolean(getMathGradeExam(gradeCutExamKey));
+
+const config = {
+  sessionId: session.sessionId,
+  label: session.label,
+  problems: problems.map(({ id, number, answerType, answer, points }) => ({
+    id,
+    number,
+    answerType,
+    answer,
+    points,
+  })),
+  conversion,
+};
+const configJson = JSON.stringify(config).replace(/</g, '\\u003c');
+
+const choiceLabels = ['①', '②', '③', '④', '⑤'];
+const totalQuestions = problems.length;
+const examDescription = `${session.label} 수학(확률과 통계) 30문항 100분 실전 모의고사. OMR 답안 카드로 답안을 작성하고 원점수·표준점수·등급 컷을 확인하세요.`;
+---
+
+<BaseLayout title={`${session.label} 모의고사 | HowLearn`} description={examDescription}>
+  <div data-mock-exam data-session-id={session.sessionId} data-label={session.label}>
+    {/* 시험 응시 화면 */}
+    <div data-exam-shell class="mx-auto max-w-5xl space-y-4">
+      <header class="sticky top-16 z-30 -mx-4 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:-mx-2 sm:rounded-2xl sm:border sm:px-5 sm:shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div class="min-w-0">
+            <a
+              href="/mock-exam"
+              class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 transition-colors hover:text-indigo-600"
+            >
+              ← 회차 목록
+            </a>
+            <h1 class="truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
+              {session.label} 모의고사
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-2.5 sm:gap-4">
+            <div
+              data-timer
+              role="timer"
+              aria-label="남은 시험 시간"
+              class="rounded-lg border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-base font-extrabold tabular-nums tracking-tight text-indigo-700 data-[urgent=true]:border-rose-200 data-[urgent=true]:bg-rose-50 data-[urgent=true]:text-rose-600 sm:text-lg"
+            >
+              {formatTimer(MOCK_EXAM_DURATION_MS)}
+            </div>
+
+            <div class="text-right">
+              <p class="text-[11px] font-bold text-slate-500">
+                답안 <span class="tabular-nums text-indigo-600"><span data-answered-count>0</span>/{totalQuestions}</span>
+              </p>
+              <div class="mt-1 h-1.5 w-20 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
+                <div data-progress-bar class="h-full w-0 rounded-full bg-indigo-600 transition-[width] duration-200"></div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-omr-open
+              class="hidden items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100 sm:inline-flex"
+              aria-label="OMR 답안 카드 열기"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              OMR 답안 카드
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* 문항 패널 (30문항을 서버에서 렌더링하고 현재 문항만 표시) */}
+      {problems.map((problem, index) => (
+        <article
+          data-problem-panel
+          data-problem-id={problem.id}
+          data-index={index}
+          hidden={index !== 0}
+          class="scroll-mt-40 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7"
+        >
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="flex items-baseline gap-2 text-lg font-extrabold tracking-tight text-slate-900">
+              <span class="text-indigo-600">{problem.number}번</span>
+              <span class="text-xs font-bold text-slate-400">/ {totalQuestions}</span>
+            </h2>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-600">
+                {problem.answerType === 'mcq' ? '객관식' : '단답형'}
+              </span>
+              <span class="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-amber-700">
+                {problem.points}점
+              </span>
+            </div>
+          </div>
+
+          <div
+            class="mock-statement mdx-body text-sm leading-relaxed text-slate-900 sm:text-base"
+            set:html={problem.statementHtml}
+          />
+
+          <div class="mt-5">
+            {problem.answerType === 'mcq' ? (
+              <fieldset>
+                <legend class="sr-only">{problem.number}번 객관식 선택지</legend>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {(problem.choicesHtml.length > 0 ? problem.choicesHtml : ['1', '2', '3', '4', '5']).map(
+                    (choiceHtml, choiceIndex) => (
+                      <button
+                        type="button"
+                        data-choice={String(choiceIndex + 1)}
+                        data-selected="false"
+                        aria-pressed="false"
+                        class="mock-choice"
+                      >
+                        <span class="mock-choice-label" aria-hidden="true">{choiceLabels[choiceIndex]}</span>
+                        <span class="flex-1" set:html={choiceHtml} />
+                      </button>
+                    )
+                  )}
+                </div>
+              </fieldset>
+            ) : (
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <label for={`short-${problem.id}`} class="shrink-0 text-xs font-bold text-slate-500">
+                  답안 입력
+                </label>
+                <input
+                  id={`short-${problem.id}`}
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="3"
+                  autocomplete="off"
+                  data-short-input
+                  placeholder="0 ~ 999"
+                  aria-label={`${problem.number}번 단답형 정답`}
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-base font-bold tabular-nums text-slate-900 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 sm:w-36"
+                />
+                <span class="text-[11px] leading-relaxed text-slate-400">
+                  0에서 999 사이의 정수를 입력하세요. 답안은 이 브라우저에 자동 저장됩니다.
+                </span>
+              </div>
+            )}
+          </div>
+
+          <nav class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5" aria-label="문항 이동">
+            <button
+              type="button"
+              data-nav-prev
+              disabled={index === 0}
+              class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ← 이전
+            </button>
+            {index === totalQuestions - 1 ? (
+              <button
+                type="button"
+                data-submit-exam
+                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"
+              >
+                시험 종료 · 답안 제출
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-nav-next
+                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"
+              >
+                다음 →
+              </button>
+            )}
+          </nav>
+        </article>
+      ))}
+
+      <p class="px-1 pb-2 text-center text-[11px] text-slate-400">
+        답안과 남은 시간은 이 브라우저에 자동 저장됩니다. 정답과 해설은 시험 종료 후 확인할 수 있습니다.
+      </p>
+
+      {/* 플로팅 OMR 버튼 */}
+      <button
+        type="button"
+        data-omr-open
+        class="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition-all hover:-translate-y-0.5 hover:bg-indigo-700 sm:bottom-6 sm:right-6"
+        aria-label="OMR 답안 카드 열기"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="hidden sm:inline">OMR 답안 카드</span>
+        <span class="sm:hidden">OMR</span>
+        <span
+          data-answered-badge
+          data-empty="true"
+          class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-indigo-700"
+        >
+          0
+        </span>
+      </button>
+    </div>
+
+    {/* 채점 결과 화면 */}
+    <section data-result-panel hidden class="mx-auto max-w-5xl space-y-6">
+      <header class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">채점 결과</p>
+        <h1
+          tabindex="-1"
+          data-result-heading
+          class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 outline-hidden sm:text-3xl"
+        >
+          {session.label} 모의고사
+        </h1>
+        <p data-result-subtitle class="mt-2 text-sm font-medium text-slate-500"></p>
+        <div data-result-stats class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <p
+          data-result-conversion-note
+          hidden
+          class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-amber-800"
+        ></p>
+      </header>
+
+      <section data-result-conversion hidden class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <span class="h-2 w-2 rounded-full bg-indigo-600" aria-hidden="true"></span>
+            원점수 · 예상 등급 컷 비교
+          </h2>
+          {hasGradeCut && (
+            <a
+              href={`/grade-cut/${gradeCutExamKey}`}
+              class="text-xs font-bold text-indigo-600 transition-colors hover:text-indigo-800"
+            >
+              선택과목별 등급컷 보기 →
+            </a>
+          )}
+        </div>
+        <p data-conversion-label class="mt-0.5 text-xs text-slate-500"></p>
+        <div data-result-cuts class="mt-4 overflow-x-auto"></div>
+        <p data-result-raw-caption class="mt-3 text-xs text-slate-500"></p>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          풀이 분석 리포트
+        </h2>
+        <div data-result-analysis class="mt-4 grid gap-3 sm:grid-cols-3"></div>
+        <div class="mt-4 border-t border-slate-100 pt-4">
+          <p class="text-xs font-bold text-slate-500">다시 볼 문항</p>
+          <div data-result-wrong class="mt-2 flex flex-wrap gap-1.5"></div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <span class="h-2 w-2 rounded-full bg-indigo-600" aria-hidden="true"></span>
+            문항별 채점
+          </h2>
+          <span class="text-xs text-slate-400">번호나 해설을 누르면 문항 상세로 이동합니다.</span>
+        </div>
+        <div data-result-table class="mt-4 overflow-x-auto"></div>
+      </section>
+
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-retry
+          class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50"
+        >
+          다시 풀기
+        </button>
+        <a
+          href="/mock-exam"
+          class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-700"
+        >
+          다른 회차 선택
+        </a>
+      </div>
+    </section>
+
+    {/* OMR 답안 카드 (모달) */}
+    <dialog data-omr-dialog class="omr-dialog" aria-labelledby="mock-omr-title">
+      <div class="flex max-h-[86dvh] flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:max-h-[82dvh] sm:rounded-2xl">
+        <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">
+          <div>
+            <h2 id="mock-omr-title" class="text-base font-extrabold tracking-tight text-slate-900">OMR 답안 카드</h2>
+            <p class="mt-0.5 text-[11px] font-semibold text-slate-500">
+              답안 <strong class="tabular-nums text-indigo-600"><span data-answered-count>0</span>/{totalQuestions}</strong>
+              · 번호를 누르면 해당 문항으로 이동합니다.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-omr-close
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-500 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-800"
+            aria-label="OMR 답안 카드 닫기"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-3 py-3 sm:px-4">
+          <div class="grid grid-cols-1 gap-0.5 md:grid-cols-2 md:gap-x-4">
+            {problems.map((problem, index) => (
+              <div
+                data-omr-row
+                data-problem-id={problem.id}
+                data-index={index}
+                data-active={String(index === 0)}
+                data-answered="false"
+                class="mock-omr-row"
+              >
+                <button
+                  type="button"
+                  data-omr-jump
+                  class="mock-omr-num"
+                  aria-label={`${problem.number}번 문항으로 이동`}
+                >
+                  {problem.number}
+                </button>
+                {problem.answerType === 'mcq' ? (
+                  <div class="flex flex-wrap items-center gap-1" role="group" aria-label={`${problem.number}번 선택`}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button
+                        type="button"
+                        data-omr-choice={String(n)}
+                        data-marked="false"
+                        aria-pressed="false"
+                        aria-label={`${problem.number}번 ${n}번 선택`}
+                        class="mock-omr-bubble"
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="3"
+                    autocomplete="off"
+                    data-omr-input
+                    placeholder="—"
+                    aria-label={`${problem.number}번 단답형 답안`}
+                    class="mock-omr-input"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-slate-200 bg-slate-50/70 px-4 py-3">
+          <button
+            type="button"
+            data-omr-close
+            class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600 transition-colors hover:bg-slate-50"
+          >
+            닫기
+          </button>
+          <button
+            type="button"
+            data-submit-exam
+            class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"
+          >
+            시험 종료 · 답안 제출
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</BaseLayout>
+
+<script is:inline type="application/json" id="mock-exam-config" set:html={configJson}></script>
+
+<script>
+  import {
+    COMMON_RAW_MAX,
+    ELECTIVE_RAW_MAX,
+    gradeMockExam,
+    lookupConversion,
+    scaleRawForConversion,
+    type GradeCutRow,
+    type SessionConversionBundle,
+  } from '../../lib/mockExamScore';
+  import {
+    clearMockExamState,
+    createFreshMockExamState,
+    createMockExamSummary,
+    formatTimer,
+    readMockExamState,
+    sanitizeAnswerInput,
+    writeMockExamState,
+    type PersistedMockExamState,
+  } from '../../utils/mockExamClient';
+
+  type GradingProblem = {
+    id: string;
+    number: number;
+    answerType: 'mcq' | 'short';
+    answer: number;
+    points: number;
+  };
+
+  type MockExamConfig = {
+    sessionId: string;
+    label: string;
+    problems: GradingProblem[];
+    conversion: SessionConversionBundle | null;
+  };
+
+  const CIRCLED = ['①', '②', '③', '④', '⑤'];
+  const TIMER_URGENT_MS = 5 * 60 * 1000;
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function statCard(label: string, valueHtml: string, subHtml: string): string {
+    return `<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+      <p class="text-[11px] font-bold text-slate-500">${escapeHtml(label)}</p>
+      <p class="mt-1 text-2xl font-extrabold tabular-nums tracking-tight text-slate-900">${valueHtml}</p>
+      ${subHtml ? `<p class="mt-1 text-[11px] font-medium text-slate-500">${subHtml}</p>` : ''}
+    </div>`;
+  }
+
+  function gradeCutTableHtml(gradeCuts: GradeCutRow[], userGrade: string): string {
+    const rows = gradeCuts
+      .map((cut) => {
+        const mine = cut.grade === userGrade;
+        return `<tr class="${mine ? 'bg-indigo-50 font-bold text-indigo-900' : 'text-slate-700'}">
+          <td class="border border-slate-200 px-3 py-2 text-center">${escapeHtml(cut.grade)}등급${
+            mine
+              ? ' <span class="ml-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white">내 등급</span>'
+              : ''
+          }</td>
+          <td class="border border-slate-200 px-3 py-2 text-center tabular-nums">${cut.minStandard}</td>
+          <td class="border border-slate-200 px-3 py-2 text-center tabular-nums">${escapeHtml(cut.percentile)}</td>
+          <td class="border border-slate-200 px-3 py-2 text-center">${
+            mine ? '<span class="text-indigo-600">●</span>' : '<span class="text-slate-300">—</span>'
+          }</td>
+        </tr>`;
+      })
+      .join('');
+
+    return `<table class="w-full min-w-[420px] border-collapse text-sm">
+      <thead>
+        <tr class="bg-slate-50 text-xs font-bold text-slate-600">
+          <th class="border border-slate-200 px-3 py-2 text-center">등급</th>
+          <th class="border border-slate-200 px-3 py-2 text-center">최소 표준점수</th>
+          <th class="border border-slate-200 px-3 py-2 text-center">백분위</th>
+          <th class="border border-slate-200 px-3 py-2 text-center">내 점수</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  }
+
+  function displayAnswer(answerType: 'mcq' | 'short', value: string | number): string {
+    const text = String(value).trim();
+    if (!text) return '—';
+    if (answerType === 'mcq') {
+      const n = Number.parseInt(text, 10);
+      return Number.isFinite(n) && n >= 1 && n <= 5 ? CIRCLED[n - 1]! : escapeHtml(text);
+    }
+    return escapeHtml(text);
+  }
+
+  function init(root: HTMLElement, config: MockExamConfig): void {
+    const problemMap = new Map(config.problems.map((problem) => [problem.id, problem]));
+    const totalQuestions = config.problems.length;
+
+    const examShell = root.querySelector<HTMLElement>('[data-exam-shell]');
+    const resultPanel = root.querySelector<HTMLElement>('[data-result-panel]');
+    const resultHeading = root.querySelector<HTMLElement>('[data-result-heading]');
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-problem-panel]'));
+    const omrRows = Array.from(root.querySelectorAll<HTMLElement>('[data-omr-row]'));
+    const omrDialog = root.querySelector<HTMLDialogElement>('[data-omr-dialog]');
+    const timerEl = root.querySelector<HTMLElement>('[data-timer]');
+    const progressBar = root.querySelector<HTMLElement>('[data-progress-bar]');
+    const answeredCountEls = Array.from(root.querySelectorAll<HTMLElement>('[data-answered-count]'));
+    const answeredBadge = root.querySelector<HTMLElement>('[data-answered-badge]');
+
+    const resultSubtitle = root.querySelector<HTMLElement>('[data-result-subtitle]');
+    const resultStats = root.querySelector<HTMLElement>('[data-result-stats]');
+    const conversionNote = root.querySelector<HTMLElement>('[data-result-conversion-note]');
+    const conversionSection = root.querySelector<HTMLElement>('[data-result-conversion]');
+    const conversionLabel = root.querySelector<HTMLElement>('[data-conversion-label]');
+    const resultCuts = root.querySelector<HTMLElement>('[data-result-cuts]');
+    const rawCaption = root.querySelector<HTMLElement>('[data-result-raw-caption]');
+    const resultAnalysis = root.querySelector<HTMLElement>('[data-result-analysis]');
+    const resultWrong = root.querySelector<HTMLElement>('[data-result-wrong]');
+    const resultTable = root.querySelector<HTMLElement>('[data-result-table]');
+
+    function normalizeAnswers(input: Record<string, string>): Record<string, string> {
+      const out: Record<string, string> = {};
+      for (const [id, value] of Object.entries(input)) {
+        const problem = problemMap.get(id);
+        if (!problem) continue;
+        const clean = sanitizeAnswerInput(value);
+        if (!clean) continue;
+        if (problem.answerType === 'mcq' && !/^[1-5]$/.test(clean)) continue;
+        out[id] = clean;
+      }
+      return out;
+    }
+
+    const saved = readMockExamState(config.sessionId);
+    let state: PersistedMockExamState = saved ?? createFreshMockExamState(config.sessionId);
+    state.answers = normalizeAnswers(state.answers);
+    let result: ReturnType<typeof gradeMockExam> | null =
+      state.phase === 'result' ? gradeMockExam(config.problems, state.answers) : null;
+    let timerId: number | undefined;
+
+    function persist(): void {
+      writeMockExamState(state);
+    }
+
+    function applyAnswerToPanel(panel: HTMLElement, problemId: string): void {
+      const answer = state.answers[problemId] ?? '';
+      panel.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((btn) => {
+        const selected = answer !== '' && btn.dataset.choice === answer;
+        btn.dataset.selected = String(selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+      const input = panel.querySelector<HTMLInputElement>('[data-short-input]');
+      if (input && input.value !== answer) input.value = answer;
+    }
+
+    function applyAnswerToOmrRow(row: HTMLElement, problemId: string): void {
+      const answer = state.answers[problemId] ?? '';
+      row.dataset.answered = String(answer !== '');
+      row.querySelectorAll<HTMLButtonElement>('[data-omr-choice]').forEach((btn) => {
+        const marked = answer !== '' && btn.dataset.omrChoice === answer;
+        btn.dataset.marked = String(marked);
+        btn.setAttribute('aria-pressed', String(marked));
+      });
+      const input = row.querySelector<HTMLInputElement>('[data-omr-input]');
+      if (input && input.value !== answer) input.value = answer;
+    }
+
+    function syncProblem(problemId: string): void {
+      const panel = panels.find((item) => item.dataset.problemId === problemId);
+      if (panel) applyAnswerToPanel(panel, problemId);
+      const row = omrRows.find((item) => item.dataset.problemId === problemId);
+      if (row) applyAnswerToOmrRow(row, problemId);
+    }
+
+    function renderAllInputs(): void {
+      panels.forEach((panel) => applyAnswerToPanel(panel, panel.dataset.problemId ?? ''));
+      omrRows.forEach((row) => applyAnswerToOmrRow(row, row.dataset.problemId ?? ''));
+    }
+
+    function renderProgress(): void {
+      const answered = config.problems.filter((problem) => (state.answers[problem.id] ?? '').length > 0).length;
+      answeredCountEls.forEach((el) => {
+        el.textContent = String(answered);
+      });
+      if (progressBar) {
+        progressBar.style.width = `${totalQuestions > 0 ? Math.round((answered / totalQuestions) * 100) : 0}%`;
+      }
+      if (answeredBadge) {
+        answeredBadge.textContent = String(answered);
+        answeredBadge.dataset.empty = String(answered === 0);
+      }
+    }
+
+    function renderCurrent(): void {
+      const current = state.currentIndex;
+      panels.forEach((panel) => {
+        panel.hidden = Number(panel.dataset.index) !== current;
+      });
+      omrRows.forEach((row) => {
+        const active = Number(row.dataset.index) === current;
+        row.dataset.active = String(active);
+        const jump = row.querySelector<HTMLButtonElement>('[data-omr-jump]');
+        if (active) jump?.setAttribute('aria-current', 'true');
+        else jump?.removeAttribute('aria-current');
+      });
+    }
+
+    function renderOmrState(): void {
+      omrRows.forEach((row) => applyAnswerToOmrRow(row, row.dataset.problemId ?? ''));
+    }
+
+    function renderTimer(): void {
+      if (!timerEl) return;
+      timerEl.textContent = formatTimer(state.remainingMs);
+      timerEl.dataset.urgent = String(state.remainingMs <= TIMER_URGENT_MS);
+    }
+
+    function setAnswer(problemId: string, rawValue: string): void {
+      if (!problemMap.has(problemId)) return;
+      const value = sanitizeAnswerInput(rawValue);
+      if ((state.answers[problemId] ?? '') === value) return;
+      if (value) state.answers[problemId] = value;
+      else delete state.answers[problemId];
+      persist();
+      syncProblem(problemId);
+      renderProgress();
+      renderOmrState();
+    }
+
+    function toggleChoice(problemId: string, value: string): void {
+      if (!problemMap.has(problemId)) return;
+      setAnswer(problemId, (state.answers[problemId] ?? '') === value ? '' : value);
+    }
+
+    function onTextInput(input: HTMLInputElement, problemId: string): void {
+      const clean = sanitizeAnswerInput(input.value);
+      if (input.value !== clean) input.value = clean;
+      setAnswer(problemId, clean);
+    }
+
+    function goto(index: number): void {
+      if (state.phase !== 'exam') return;
+      const clamped = Math.max(0, Math.min(totalQuestions - 1, index));
+      if (clamped !== state.currentIndex) {
+        state.currentIndex = clamped;
+        persist();
+        renderCurrent();
+      }
+      panels[clamped]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function stopTimer(): void {
+      if (timerId !== undefined) {
+        window.clearInterval(timerId);
+        timerId = undefined;
+      }
+    }
+
+    function closeOmr(): void {
+      if (!omrDialog) return;
+      if (omrDialog.open) omrDialog.close();
+      document.body.classList.remove('mock-exam-omr-open');
+    }
+
+    function openOmr(): void {
+      if (!omrDialog || state.phase !== 'exam') return;
+      renderOmrState();
+      renderCurrent();
+      if (!omrDialog.open) {
+        if (typeof omrDialog.showModal === 'function') omrDialog.showModal();
+        else omrDialog.setAttribute('open', '');
+      }
+      document.body.classList.add('mock-exam-omr-open');
+    }
+
+    function submitExam(auto: boolean): void {
+      if (state.phase !== 'exam') return;
+      if (!auto) {
+        const unanswered = config.problems.filter((problem) => !(state.answers[problem.id] ?? '')).length;
+        if (unanswered > 0) {
+          const ok = window.confirm(
+            `아직 풀지 않은 문항이 ${unanswered}개 있습니다. 시험을 종료하고 채점할까요?`
+          );
+          if (!ok) return;
+        }
+      }
+      stopTimer();
+      closeOmr();
+      state.phase = 'result';
+      result = gradeMockExam(config.problems, state.answers);
+      state.summary = createMockExamSummary(result, config.conversion, Date.now());
+      persist();
+      renderPhase();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      resultHeading?.focus({ preventScroll: true });
+    }
+
+    function startTimer(): void {
+      stopTimer();
+      if (state.phase !== 'exam') return;
+      timerId = window.setInterval(() => {
+        if (state.phase !== 'exam') {
+          stopTimer();
+          return;
+        }
+        state.remainingMs = Math.max(0, state.remainingMs - 1000);
+        persist();
+        renderTimer();
+        if (state.remainingMs <= 0) {
+          stopTimer();
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderResult(): void {
+      if (!result) return;
+      const questions = result.questions;
+      const raw = result.raw;
+      const scaled = scaleRawForConversion(raw);
+      const conv = config.conversion
+        ? lookupConversion(config.conversion.lookup, scaled.common, scaled.elective)
+        : null;
+      const commonCorrect = questions.filter((q) => q.number <= 22 && q.correct).length;
+      const electiveCorrect = questions.filter((q) => q.number > 22 && q.correct).length;
+      const correctCount = questions.filter((q) => q.correct).length;
+
+      if (resultSubtitle) {
+        resultSubtitle.textContent = `${config.label} · 원점수 합계 ${raw.total}/100 · ${correctCount}/${totalQuestions}문항 정답`;
+      }
+
+      if (resultStats) {
+        resultStats.innerHTML = [
+          statCard(
+            '공통 원점수 (1~22)',
+            `${raw.common}<span class="text-base font-semibold text-slate-400"> / ${COMMON_RAW_MAX}</span>`,
+            `${commonCorrect}문항 정답`
+          ),
+          statCard(
+            '확률과 통계 원점수 (23~30)',
+            `${raw.elective}<span class="text-base font-semibold text-slate-400"> / ${ELECTIVE_RAW_MAX}</span>`,
+            `${electiveCorrect}문항 정답`
+          ),
+          statCard(
+            '표준점수',
+            conv ? String(conv.standard) : '—',
+            conv ? '확률과 통계 환산 기준' : '환산 데이터 없음'
+          ),
+          statCard(
+            '백분위 · 등급',
+            conv
+              ? `${escapeHtml(conv.percentile)}<span class="text-base font-semibold text-slate-400"> · ${escapeHtml(conv.grade)}등급</span>`
+              : '—',
+            conv ? '표준점수 환산 기준' : '환산 데이터 없음'
+          ),
+        ].join('');
+      }
+
+      if (conversionNote) {
+        if (!config.conversion) {
+          conversionNote.hidden = false;
+          conversionNote.textContent =
+            '이 회차는 표준점수·등급 환산 데이터가 없어 원점수와 문항별 채점만 제공합니다.';
+        } else if (!conv) {
+          conversionNote.hidden = false;
+          conversionNote.textContent = '원점수에 해당하는 표준점수 환산 정보를 찾지 못했습니다.';
+        } else {
+          conversionNote.hidden = true;
+          conversionNote.textContent = '';
+        }
+      }
+
+      if (conversionSection) {
+        const showCuts = Boolean(config.conversion && conv);
+        conversionSection.hidden = !showCuts;
+        if (showCuts && config.conversion && conv) {
+          if (conversionLabel) {
+            conversionLabel.textContent = `${config.conversion.label} · 확률과 통계 기준`;
+          }
+          if (resultCuts) resultCuts.innerHTML = gradeCutTableHtml(config.conversion.gradeCuts, conv.grade);
+          if (rawCaption) {
+            rawCaption.textContent = `공통 원점수 ${raw.common}점 · 확률과 통계 원점수 ${raw.elective}점 · 합산 ${raw.total}점`;
+          }
+        }
+      }
+
+      if (resultAnalysis) {
+        const byPoints = [2, 3, 4].map((points) => {
+          const rows = questions.filter((q) => q.points === points);
+          const correct = rows.filter((q) => q.correct).length;
+          const rate = rows.length > 0 ? Math.round((correct / rows.length) * 100) : 0;
+          return { points, total: rows.length, correct, rate };
+        });
+
+        resultAnalysis.innerHTML = byPoints
+          .map(
+            (row) => `<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <p class="text-[11px] font-bold text-slate-500">${row.points}점 문항</p>
+              <p class="mt-1 text-xl font-extrabold tabular-nums text-slate-900">${row.correct}<span class="text-sm font-semibold text-slate-400"> / ${row.total}</span></p>
+              <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200"><div class="h-full rounded-full bg-emerald-500" style="width: ${row.rate}%"></div></div>
+              <p class="mt-1 text-[11px] text-slate-500">정답률 ${row.rate}%</p>
+            </div>`
+          )
+          .join('');
+      }
+
+      if (resultWrong) {
+        const wrong = questions.filter((q) => !q.correct);
+        if (wrong.length === 0) {
+          resultWrong.innerHTML =
+            '<p class="text-sm text-slate-500">모든 문항을 맞혔습니다. 같은 회차를 시간 단축 목표로 다시 풀어보세요.</p>';
+        } else {
+          resultWrong.innerHTML = wrong
+            .map(
+              (q) =>
+                `<a href="/problem/${encodeURIComponent(q.problemId)}" class="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 transition-colors hover:bg-rose-100">${q.number}번${q.userAnswer ? '' : ' · 미응답'}</a>`
+            )
+            .join('');
+        }
+      }
+
+      if (resultTable) {
+        const rows = questions
+          .map((q) => {
+            const answered = q.userAnswer.trim().length > 0;
+            const resultBadge = q.correct
+              ? '<span class="inline-flex rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">정답</span>'
+              : answered
+                ? '<span class="inline-flex rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700">오답</span>'
+                : '<span class="inline-flex rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500">미응답</span>';
+            return `<tr class="${q.correct ? '' : 'bg-rose-50/40'}">
+              <td class="border border-slate-200 px-3 py-2 text-center"><a href="/problem/${encodeURIComponent(q.problemId)}" class="font-bold text-indigo-600 hover:underline">${q.number}</a></td>
+              <td class="border border-slate-200 px-3 py-2 text-center text-xs text-slate-600">${q.answerType === 'mcq' ? '객관식' : '단답형'}</td>
+              <td class="border border-slate-200 px-3 py-2 text-center tabular-nums text-slate-600">${q.points}</td>
+              <td class="border border-slate-200 px-3 py-2 text-center font-bold tabular-nums text-slate-800">${displayAnswer(q.answerType, q.userAnswer)}</td>
+              <td class="border border-slate-200 px-3 py-2 text-center font-bold tabular-nums text-slate-800">${displayAnswer(q.answerType, q.correctAnswer)}</td>
+              <td class="border border-slate-200 px-3 py-2 text-center">${resultBadge}</td>
+              <td class="border border-slate-200 px-3 py-2 text-center font-bold tabular-nums text-slate-800">${q.earned}점</td>
+              <td class="border border-slate-200 px-3 py-2 text-center"><a href="/problem/${encodeURIComponent(q.problemId)}" class="text-xs font-bold text-indigo-600 hover:underline">해설 →</a></td>
+            </tr>`;
+          })
+          .join('');
+
+        resultTable.innerHTML = `<table class="w-full min-w-[640px] border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 text-xs font-bold text-slate-600">
+              <th class="border border-slate-200 px-3 py-2 text-center">번호</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">유형</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">배점</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">내 답</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">정답</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">결과</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">득점</th>
+              <th class="border border-slate-200 px-3 py-2 text-center">해설</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+      }
+    }
+
+    function renderPhase(): void {
+      const isResult = state.phase === 'result' && result !== null;
+      document.body.dataset.mockExamPhase = state.phase;
+      if (examShell) examShell.hidden = isResult;
+      if (resultPanel) resultPanel.hidden = !isResult;
+
+      if (isResult) {
+        stopTimer();
+        closeOmr();
+        renderResult();
+        return;
+      }
+
+      renderAllInputs();
+      renderCurrent();
+      renderProgress();
+      renderOmrState();
+      renderTimer();
+      if (state.remainingMs <= 0) {
+        submitExam(true);
+        return;
+      }
+      startTimer();
+    }
+
+    // 문항 패널 이벤트
+    panels.forEach((panel) => {
+      const problemId = panel.dataset.problemId ?? '';
+      panel.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleChoice(problemId, btn.dataset.choice ?? ''));
+      });
+      panel.querySelector('[data-nav-prev]')?.addEventListener('click', () => goto(state.currentIndex - 1));
+      panel.querySelector('[data-nav-next]')?.addEventListener('click', () => goto(state.currentIndex + 1));
+      const shortInput = panel.querySelector<HTMLInputElement>('[data-short-input]');
+      shortInput?.addEventListener('input', () => onTextInput(shortInput, problemId));
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-submit-exam]').forEach((btn) => {
+      btn.addEventListener('click', () => submitExam(false));
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-omr-open]').forEach((btn) => {
+      btn.addEventListener('click', () => openOmr());
+    });
+
+    if (omrDialog) {
+      omrDialog.querySelectorAll('[data-omr-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeOmr());
+      });
+      omrDialog.addEventListener('click', (event) => {
+        if (event.target === omrDialog) closeOmr();
+      });
+      omrDialog.addEventListener('close', () => {
+        document.body.classList.remove('mock-exam-omr-open');
+      });
+      omrDialog.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const jump = target.closest<HTMLButtonElement>('[data-omr-jump]');
+        if (jump) {
+          const row = jump.closest<HTMLElement>('[data-omr-row]');
+          const index = Number(row?.dataset.index);
+          closeOmr();
+          if (Number.isInteger(index)) goto(index);
+          return;
+        }
+        const bubble = target.closest<HTMLButtonElement>('[data-omr-choice]');
+        if (bubble) {
+          const row = bubble.closest<HTMLElement>('[data-omr-row]');
+          toggleChoice(row?.dataset.problemId ?? '', bubble.dataset.omrChoice ?? '');
+        }
+      });
+      omrRows.forEach((row) => {
+        const problemId = row.dataset.problemId ?? '';
+        const input = row.querySelector<HTMLInputElement>('[data-omr-input]');
+        input?.addEventListener('input', () => onTextInput(input, problemId));
+      });
+    }
+
+    root.querySelector<HTMLButtonElement>('[data-retry]')?.addEventListener('click', () => {
+      if (!window.confirm('이 회차의 답안과 채점 결과를 지우고 처음부터 다시 풀까요?')) return;
+      clearMockExamState(config.sessionId);
+      state = createFreshMockExamState(config.sessionId);
+      result = null;
+      persist();
+      renderPhase();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+
+    renderAllInputs();
+    renderPhase();
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-mock-exam]');
+  const configEl = document.getElementById('mock-exam-config');
+
+  if (root && configEl?.textContent) {
+    try {
+      const config = JSON.parse(configEl.textContent) as MockExamConfig;
+      if (config && typeof config.sessionId === 'string' && Array.isArray(config.problems)) {
+        init(root, config);
+      }
+    } catch (error) {
+      console.error('[mock-exam] 설정을 읽지 못했습니다.', error);
+    }
+  }
+</script>
+
+<style>
+  .omr-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(100%, 44rem);
+    max-width: none;
+    max-height: 100dvh;
+    overflow: visible;
+  }
+
+  :global(.omr-dialog::backdrop) {
+    background: rgb(15 23 42 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (max-width: 639px) {
+    .omr-dialog {
+      margin: auto auto 0;
+      width: 100%;
+    }
+  }
+
+  .omr-dialog[open] > div {
+    animation: mock-omr-in 180ms ease-out;
+  }
+
+  @keyframes mock-omr-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .omr-dialog[open] > div {
+      animation: none;
+    }
+  }
+
+  [data-answered-badge][data-empty='true'] {
+    display: none;
+  }
+
+  .mock-statement :global(p) {
+    margin: 0;
+  }
+
+  .mock-statement :global(p + p),
+  .mock-statement :global(ul + p),
+  .mock-statement :global(p + ul),
+  .mock-statement :global(p + .katex-display),
+  .mock-statement :global(.katex-display + p) {
+    margin-top: 0.75rem;
+  }
+
+  .mock-statement :global(ul),
+  .mock-statement :global(ol) {
+    margin: 0.5rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .mock-statement :global(ul) {
+    list-style: disc;
+  }
+
+  .mock-statement :global(ol) {
+    list-style: decimal;
+  }
+
+  :global(body[data-mock-exam-phase='exam'] footer[data-site-chrome]) {
+    display: none;
+  }
+
+  :global(body.mock-exam-omr-open) {
+    overflow: hidden;
+  }
+</style>

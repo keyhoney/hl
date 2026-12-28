@@ -78,3 +78,231 @@ $$
 $$
 
 이므로 정답은 **④**
+
+## 풀이: 외접원의 지름을 계산하지 않고 사인법칙의 비례식을 바로 적용하는 풀이
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}}^2=4^2+5^2-2\cdot 4\cdot 5\cdot\frac{1}{8}=36 \implies \overline{\mathrm{BC}}=6
+$$
+
+이고, $0<\angle\mathrm{BAC}<\pi$이므로
+
+$$
+\sin(\angle\mathrm{BAC})=\sqrt{1-\left(\frac{1}{8}\right)^2}=\frac{3\sqrt{7}}{8}
+$$
+
+이에요.
+
+두 삼각형 $\mathrm{ABC}$와 $\mathrm{BCD}$는 같은 외접원을 공유하므로, 사인법칙에 의하여
+
+$$
+\frac{\overline{\mathrm{BC}}}{\sin(\angle\mathrm{BAC})}=\frac{\overline{\mathrm{BD}}}{\sin(\angle\mathrm{BCD})}
+$$
+
+가 성립해요. 따라서
+
+$$
+\overline{\mathrm{BD}}=\overline{\mathrm{BC}}\cdot\frac{\sin(\angle\mathrm{BCD})}{\sin(\angle\mathrm{BAC})}=6\cdot\frac{\frac{\sqrt{14}}{4}}{\frac{3\sqrt{7}}{8}}=6\cdot\frac{\sqrt{14}}{4}\cdot\frac{8}{3\sqrt{7}}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **④**이에요.
+
+## 풀이: 원에 내접하는 사각형의 대각 성질을 이용하는 풀이 (대성마이맥 Ai 분석센터 해설 흐름)
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}}^2=4^2+5^2-2\cdot 4\cdot 5\cdot\frac{1}{8}=36 \implies \overline{\mathrm{BC}}=6
+$$
+
+이에요.
+
+점 $\mathrm{D}$가 점 $\mathrm{A}$를 포함하지 않는 호 $\mathrm{BC}$ 위에 있으므로 사각형 $\mathrm{ABDC}$는 원에 내접해요. 따라서 마주 보는 두 내각의 합이 $\pi$이므로
+
+$$
+\angle\mathrm{BDC}=\pi-\angle\mathrm{BAC}
+$$
+
+이고, 이로부터
+
+$$
+\sin(\angle\mathrm{BDC})=\sin(\pi-\angle\mathrm{BAC})=\sin(\angle\mathrm{BAC})=\sqrt{1-\left(\frac{1}{8}\right)^2}=\frac{3\sqrt{7}}{8}
+$$
+
+이에요.
+
+이제 삼각형 $\mathrm{BCD}$에서 사인법칙을 적용하면
+
+$$
+\frac{\overline{\mathrm{BD}}}{\sin(\angle\mathrm{BCD})}=\frac{\overline{\mathrm{BC}}}{\sin(\angle\mathrm{BDC})}
+$$
+
+$$
+\overline{\mathrm{BD}}=6\cdot\frac{\frac{\sqrt{14}}{4}}{\frac{3\sqrt{7}}{8}}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **④**이에요.
+
+## 풀이: 삼각형의 넓이 공식과 외접원의 반지름 관계를 이용하는 풀이
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}}^2=4^2+5^2-2\cdot 4\cdot 5\cdot\frac{1}{8}=36 \implies \overline{\mathrm{BC}}=6
+$$
+
+이고, $0<\angle\mathrm{BAC}<\pi$이므로 $\sin(\angle\mathrm{BAC})=\frac{3\sqrt{7}}{8}$이에요.
+
+외접원의 반지름의 길이를 $R$라 하고 삼각형 $\mathrm{ABC}$의 넓이 $S$를 두 가지 방법으로 나타내면
+
+$$
+S=\frac{1}{2}\cdot\overline{\mathrm{AB}}\cdot\overline{\mathrm{AC}}\cdot\sin(\angle\mathrm{BAC})=\frac{1}{2}\cdot 4\cdot 5\cdot\frac{3\sqrt{7}}{8}=\frac{15\sqrt{7}}{4}
+$$
+
+$$
+S=\frac{\overline{\mathrm{AB}}\cdot\overline{\mathrm{BC}}\cdot\overline{\mathrm{CA}}}{4R}=\frac{4\cdot 6\cdot 5}{4R}=\frac{30}{R}
+$$
+
+이에요. 따라서
+
+$$
+\frac{30}{R}=\frac{15\sqrt{7}}{4} \implies R=\frac{8}{\sqrt{7}} \implies 2R=\frac{16}{\sqrt{7}}
+$$
+
+이에요. 삼각형 $\mathrm{BCD}$의 외접원도 반지름이 $R$인 같은 원이므로 사인법칙에 의하여
+
+$$
+\overline{\mathrm{BD}}=2R\sin(\angle\mathrm{BCD})=\frac{16}{\sqrt{7}}\cdot\frac{\sqrt{14}}{4}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **④**이에요.
+
+## 풀이: 수선의 발과 지름을 이용한 직각삼각형 풀이
+
+점 $\mathrm{B}$에서 직선 $\mathrm{AC}$에 내린 수선의 발을 $\mathrm{H}$라 하자. $\cos(\angle\mathrm{BAC})=\frac{1}{8}>0$이므로 $\angle\mathrm{BAC}$는 예각이고, 직각삼각형 $\mathrm{ABH}$에서
+
+$$
+\overline{\mathrm{AH}}=\overline{\mathrm{AB}}\cos(\angle\mathrm{BAC})=4\cdot\frac{1}{8}=\frac{1}{2}
+$$
+
+$$
+\overline{\mathrm{BH}}=\sqrt{\overline{\mathrm{AB}}^2-\overline{\mathrm{AH}}^2}=\sqrt{16-\frac{1}{4}}=\frac{3\sqrt{7}}{2}
+$$
+
+이에요. $\overline{\mathrm{AH}}=\frac{1}{2}<5=\overline{\mathrm{AC}}$이므로 점 $\mathrm{H}$는 선분 $\mathrm{AC}$ 위에 있고, $\overline{\mathrm{CH}}=5-\frac{1}{2}=\frac{9}{2}$이에요.
+
+직각삼각형 $\mathrm{BHC}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{BC}}=\sqrt{\overline{\mathrm{BH}}^2+\overline{\mathrm{CH}}^2}=\sqrt{\frac{63}{4}+\frac{81}{4}}=\sqrt{36}=6
+$$
+
+이에요.
+
+또한 $4^2+5^2=41>36=6^2$이므로 가장 큰 각인 $\angle\mathrm{BAC}$가 예각이고, 따라서 삼각형 $\mathrm{ABC}$는 예각삼각형이에요. 외심 $\mathrm{O}$는 삼각형 $\mathrm{ABC}$의 내부에 있으므로, 지름 $\mathrm{BE}$를 그으면 점 $\mathrm{E}$는 점 $\mathrm{B}$를 포함하지 않는 호 $\mathrm{AC}$ 위에 위치해요. 따라서 원 위의 점의 순서는 $\mathrm{B}$, $\mathrm{A}$, $\mathrm{E}$, $\mathrm{C}$, $\mathrm{D}$이고, $\angle\mathrm{BCE}=\angle\mathrm{BDE}=\frac{\pi}{2}$이에요.
+
+호 $\mathrm{BC}$에 대한 원주각의 성질에 의하여 $\angle\mathrm{BEC}=\angle\mathrm{BAC}$이므로 직각삼각형 $\mathrm{BCE}$에서
+
+$$
+\frac{\overline{\mathrm{BC}}}{\overline{\mathrm{BE}}}=\sin(\angle\mathrm{BEC})=\sin(\angle\mathrm{BAC})=\frac{\overline{\mathrm{BH}}}{\overline{\mathrm{AB}}}=\frac{3\sqrt{7}}{8}
+$$
+
+$$
+\overline{\mathrm{BE}}=\frac{6}{\frac{3\sqrt{7}}{8}}=\frac{16}{\sqrt{7}}
+$$
+
+이에요.
+
+호 $\mathrm{BD}$에 대한 원주각의 성질에 의하여 $\angle\mathrm{BED}=\angle\mathrm{BCD}$이므로 직각삼각형 $\mathrm{BDE}$에서
+
+$$
+\overline{\mathrm{BD}}=\overline{\mathrm{BE}}\sin(\angle\mathrm{BED})=\overline{\mathrm{BE}}\sin(\angle\mathrm{BCD})=\frac{16}{\sqrt{7}}\cdot\frac{\sqrt{14}}{4}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **④**이에요.
+
+## 풀이: 외심과 이등변삼각형(중심각과 원주각)을 이용하는 풀이
+
+외접원의 중심을 $\mathrm{O}$, 반지름의 길이를 $R$라 하자. 삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여 $\overline{\mathrm{BC}}=6$이고, $0<\angle\mathrm{BAC}<\pi$이므로 $\sin(\angle\mathrm{BAC})=\frac{3\sqrt{7}}{8}$이에요.
+
+$4^2+5^2=41>36=6^2$이므로 $\triangle\mathrm{ABC}$는 예각삼각형이에요. 점 $\mathrm{O}$에서 현 $\mathrm{BC}$에 내린 수선의 발을 $\mathrm{M}$이라 하면 $\overline{\mathrm{BM}}=3$이고, 원주각과 중심각의 관계 및 이등변삼각형 $\mathrm{OBC}$의 대칭성에 의하여
+
+$$
+\angle\mathrm{BOM}=\frac{1}{2}\angle\mathrm{BOC}=\angle\mathrm{BAC}
+$$
+
+이에요. 직각삼각형 $\mathrm{OBM}$에서
+
+$$
+\frac{3}{R}=\sin(\angle\mathrm{BOM})=\sin(\angle\mathrm{BAC})=\frac{3\sqrt{7}}{8} \implies R=\frac{8}{\sqrt{7}}
+$$
+
+이에요.
+
+한편 사각형 $\mathrm{ABDC}$가 원에 내접하므로 $\angle\mathrm{BDC}=\pi-\angle\mathrm{BAC}>\frac{\pi}{2}$이에요. 따라서 삼각형 $\mathrm{BCD}$에서 $\angle\mathrm{BCD}<\frac{\pi}{2}$(예각)이에요.
+
+점 $\mathrm{O}$에서 현 $\mathrm{BD}$에 내린 수선의 발을 $\mathrm{N}$이라 하면 $\overline{\mathrm{BD}}=2\overline{\mathrm{BN}}$이고,
+
+$$
+\angle\mathrm{BON}=\frac{1}{2}\angle\mathrm{BOD}=\angle\mathrm{BCD}
+$$
+
+이에요. 직각삼각형 $\mathrm{OBN}$에서
+
+$$
+\overline{\mathrm{BN}}=R\sin(\angle\mathrm{BON})=R\sin(\angle\mathrm{BCD})=\frac{8}{\sqrt{7}}\cdot\frac{\sqrt{14}}{4}=2\sqrt{2}
+$$
+
+이므로
+
+$$
+\overline{\mathrm{BD}}=2\overline{\mathrm{BN}}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **④**이에요.
+
+## 풀이: 좌표평면으로 외접원의 반지름을 구한 뒤 사인법칙을 적용하는 풀이
+
+좌표평면 위에 $\mathrm{A}(0,0)$, $\mathrm{C}(5,0)$을 놓고, 점 $\mathrm{B}$를 제1사분면에 놓으면
+
+$$
+\cos(\angle\mathrm{BAC})=\frac{1}{8},\qquad \sin(\angle\mathrm{BAC})=\frac{3\sqrt{7}}{8}
+$$
+
+이므로
+
+$$
+\mathrm{B}\!\left(4\cdot\frac{1}{8},\ 4\cdot\frac{3\sqrt{7}}{8}\right)=\left(\frac{1}{2},\ \frac{3\sqrt{7}}{2}\right)
+$$
+
+이에요.
+
+외심 $\mathrm{O}$의 좌표를 $(x_0,y_0)$이라 하자. $\overline{\mathrm{OA}}=\overline{\mathrm{OC}}$에서 $x_0=\frac{5}{2}$이에요. $\overline{\mathrm{OA}}^2=\overline{\mathrm{OB}}^2$에서
+
+$$
+\left(\frac{5}{2}\right)^2+y_0^2=\left(\frac{1}{2}-\frac{5}{2}\right)^2+\left(\frac{3\sqrt{7}}{2}-y_0\right)^2
+$$
+
+$$
+\frac{25}{4}=4+\frac{63}{4}-3\sqrt{7}\,y_0
+$$
+
+$$
+3\sqrt{7}\,y_0=\frac{54}{4}=\frac{27}{2} \implies y_0=\frac{9}{2\sqrt{7}}
+$$
+
+이에요. 따라서 외접원의 반지름 $R$에 대하여
+
+$$
+R^2=\overline{\mathrm{OA}}^2=\left(\frac{5}{2}\right)^2+\left(\frac{9}{2\sqrt{7}}\right)^2=\frac{25}{4}+\frac{81}{28}=\frac{256}{28}=\frac{64}{7} \implies R=\frac{8}{\sqrt{7}}
+$$
+
+이에요. 점 $\mathrm{D}$가 같은 외접원 위에 있으므로 사인법칙에 의하여
+
+$$
+\overline{\mathrm{BD}}=2R\sin(\angle\mathrm{BCD})=\frac{16}{\sqrt{7}}\cdot\frac{\sqrt{14}}{4}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **④**이에요.

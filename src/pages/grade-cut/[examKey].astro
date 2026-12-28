@@ -1,0 +1,648 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  MATH_CATEGORY_LABELS,
+  MATH_ELECTIVES,
+  MATH_GRADE_EXAMS,
+  type MathElective,
+  type MathGradeExam,
+} from '../../data/mathGradeCuts';
+import { getMockExamSessions } from '../../data/mockExams';
+import {
+  buildMathGradeCuts,
+  getRawScaleTableRows,
+  getStandardScaleTableRows,
+  MATH_COMMON_MAX,
+  MATH_ELECTIVE_MAX,
+  MATH_RAW_MAX,
+} from '../../lib/mathGradeScore';
+
+export async function getStaticPaths() {
+  const sessions = await getMockExamSessions();
+  const sessionIds = new Set(sessions.map((session) => session.sessionId));
+
+  return MATH_GRADE_EXAMS.map((exam) => {
+    const mockSessionId =
+      exam.kind === 'sat' ? `${exam.year}${String(exam.month).padStart(2, '0')}` : '';
+    return {
+      params: { examKey: exam.key },
+      props: {
+        exam,
+        mockSessionId: sessionIds.has(mockSessionId) ? mockSessionId : null,
+      },
+    };
+  });
+}
+
+interface Props {
+  exam: MathGradeExam;
+  mockSessionId: string | null;
+}
+
+const { exam, mockSessionId } = Astro.props;
+
+const categoryLabel = MATH_CATEGORY_LABELS[exam.category];
+const tracks: MathElective[] = exam.scale === 'standard' ? [...MATH_ELECTIVES] : [];
+const gradeCutsByTrack = new Map<MathElective, ReturnType<typeof buildMathGradeCuts>>();
+if (exam.scale === 'standard') {
+  for (const track of tracks) {
+    gradeCutsByTrack.set(track, buildMathGradeCuts(exam, track));
+  }
+}
+const rawGradeCuts = exam.scale === 'raw' ? buildMathGradeCuts(exam) : [];
+const rawTableRows = exam.scale === 'raw' ? getRawScaleTableRows(exam) : [];
+const standardTableRows = exam.scale === 'standard' ? getStandardScaleTableRows(exam) : [];
+
+const firstTrack: MathElective = tracks[0] ?? '확률과 통계';
+const initialCoef =
+  exam.scale === 'standard' ? exam.coefficients[firstTrack] : null;
+const coefFormula = (coef: [number, number, number]) =>
+  `표준점수 = floor(0.5 + ${coef[0]} × 공통 원점수 + ${coef[1]} × 선택 원점수 + ${coef[2]})`;
+
+const examDateText =
+  exam.kind === 'sat'
+    ? `${exam.examYear}년 ${exam.month}월 시행 · ${exam.year}학년도`
+    : `${exam.examYear}년 ${exam.month}월 시행`;
+
+const clientExam =
+  exam.scale === 'raw'
+    ? { key: exam.key, scale: 'raw' as const, rows: exam.rows }
+    : {
+        key: exam.key,
+        scale: 'standard' as const,
+        coefficients: exam.coefficients,
+        rows: exam.rows,
+        ...(exam.fallback ? { fallback: exam.fallback } : {}),
+      };
+const configJson = JSON.stringify(clientExam).replace(/</g, '\\u003c');
+
+const pageTitle = `${exam.label} 수학 등급컷 · 표준점수 | HowLearn`;
+const pageDescription = `${exam.label} 수학 원점수별 표준점수·백분위·등급과 등급별 컷을 확인하세요. ${
+  exam.scale === 'standard' ? '확률과 통계, 미적분, 기하 선택과목별로 조회할 수 있습니다.' : '원점수 0~100점 기준으로 조회할 수 있습니다.'
+}`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <div data-grade-cut class="mx-auto max-w-5xl space-y-5 sm:space-y-6">
+    <nav aria-label="breadcrumb" class="px-1 text-xs font-semibold text-slate-500">
+      <a href="/grade-cut" class="transition-colors hover:text-indigo-600">수학 등급컷</a>
+      <span class="mx-1.5 text-slate-300" aria-hidden="true">/</span>
+      <span class="text-slate-700">{exam.label}</span>
+    </nav>
+
+    <header class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
+              {categoryLabel}
+            </span>
+            <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-bold text-slate-600">
+              {exam.shortLabel}
+            </span>
+            <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-bold text-slate-600">
+              수학
+            </span>
+            {exam.scale === 'standard' && (
+              <span class="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700">
+                선택과목 3개
+              </span>
+            )}
+          </div>
+          <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            {exam.label}
+          </h1>
+          <p class="mt-1.5 text-sm font-medium text-slate-500">
+            {examDateText} · 수학 등급컷 · 표준점수 · 백분위
+          </p>
+        </div>
+
+        {mockSessionId ? (
+          <a
+            href={`/mock-exam/${mockSessionId}`}
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"
+          >
+            모의고사 풀기 →
+          </a>
+        ) : (
+          <a
+            href="/mock-exam"
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            실전 모의고사 →
+          </a>
+        )}
+      </div>
+    </header>
+
+    {exam.scale === 'standard' && (
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5" aria-label="선택과목 선택">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span class="text-xs font-bold text-slate-500">선택과목</span>
+          <div role="group" aria-label="수학 선택과목" class="flex flex-wrap gap-1.5">
+            {tracks.map((track, index) => (
+              <button
+                type="button"
+                data-track-button={track}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-50 aria-pressed:border-indigo-600 aria-pressed:bg-indigo-600 aria-pressed:text-white"
+              >
+                {track}
+              </button>
+            ))}
+          </div>
+          <span class="text-[11px] leading-relaxed text-slate-400">
+            선택한 과목 기준으로 등급컷과 원점수 환산 결과가 바뀝니다.
+          </span>
+        </div>
+      </section>
+    )}
+
+    <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      {/* 원점수 조회 */}
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+        <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <span class="h-2 w-2 rounded-full bg-indigo-600" aria-hidden="true"></span>
+          원점수 → 표준점수 조회
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-500">
+          {exam.scale === 'raw'
+            ? '원점수를 입력하면 표준점수·백분위·등급을 바로 확인할 수 있습니다.'
+            : '공통 원점수(1~22번, 74점 만점)와 선택 원점수(23~30번, 26점 만점)를 입력하세요.'}
+        </p>
+
+        <form data-score-calc class="mt-4 space-y-4" novalidate>
+          {exam.scale === 'raw' ? (
+            <div>
+              <label for="raw-score" class="text-xs font-bold text-slate-600">
+                원점수 (0 ~ {MATH_RAW_MAX})
+              </label>
+              <div class="mt-1.5 flex items-center gap-2">
+                <input
+                  id="raw-score"
+                  data-raw-input
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="3"
+                  autocomplete="off"
+                  placeholder="예: 85"
+                  class="w-32 rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-lg font-extrabold tabular-nums text-slate-900 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                />
+                <span class="text-sm font-bold text-slate-400">/ {MATH_RAW_MAX}점</span>
+              </div>
+            </div>
+          ) : (
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label for="common-score" class="text-xs font-bold text-slate-600">
+                  공통 원점수 (0 ~ {MATH_COMMON_MAX})
+                </label>
+                <div class="mt-1.5 flex items-center gap-1.5">
+                  <input
+                    id="common-score"
+                    data-common-input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="2"
+                    autocomplete="off"
+                    placeholder="예: 62"
+                    class="w-24 rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-lg font-extrabold tabular-nums text-slate-900 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <span class="text-xs font-bold text-slate-400">/ {MATH_COMMON_MAX}점</span>
+                </div>
+              </div>
+              <div>
+                <label for="elective-score" class="text-xs font-bold text-slate-600">
+                  선택 원점수 (0 ~ {MATH_ELECTIVE_MAX})
+                </label>
+                <div class="mt-1.5 flex items-center gap-1.5">
+                  <input
+                    id="elective-score"
+                    data-elective-input
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="2"
+                    autocomplete="off"
+                    placeholder="예: 20"
+                    class="w-24 rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-lg font-extrabold tabular-nums text-slate-900 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <span class="text-xs font-bold text-slate-400">/ {MATH_ELECTIVE_MAX}점</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-700 sm:w-auto"
+          >
+            표준점수 · 등급 조회
+          </button>
+        </form>
+
+        <p
+          data-score-error
+          hidden
+          role="alert"
+          class="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"
+        ></p>
+
+        <div data-score-result hidden class="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+          <p data-result-raw class="text-xs font-bold text-slate-600"></p>
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-lg bg-white p-3 shadow-xs">
+              <p class="text-[11px] font-bold text-slate-500">표준점수</p>
+              <p data-result-standard class="mt-0.5 text-2xl font-extrabold tabular-nums tracking-tight text-indigo-700"></p>
+            </div>
+            <div class="rounded-lg bg-white p-3 shadow-xs">
+              <p class="text-[11px] font-bold text-slate-500">백분위</p>
+              <p data-result-percentile class="mt-0.5 text-2xl font-extrabold tabular-nums tracking-tight text-slate-900"></p>
+            </div>
+            <div class="rounded-lg bg-white p-3 shadow-xs">
+              <p class="text-[11px] font-bold text-slate-500">등급</p>
+              <p data-result-grade class="mt-0.5 text-2xl font-extrabold tabular-nums tracking-tight text-emerald-700"></p>
+            </div>
+          </div>
+          <p data-result-note hidden class="mt-2.5 text-[11px] font-medium leading-relaxed text-slate-500"></p>
+        </div>
+
+        {exam.scale === 'standard' && initialCoef ? (
+          <p data-coef-note class="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-[11px] font-semibold leading-relaxed text-slate-500">
+            {coefFormula(initialCoef)}
+          </p>
+        ) : (
+          <p class="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-[11px] font-semibold leading-relaxed text-slate-500">
+            원점수 100점 만점 기준 표준점수·백분위·등급표에서 조회합니다.
+          </p>
+        )}
+      </section>
+
+      {/* 등급컷 */}
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            등급컷
+          </h2>
+          <span class="text-[11px] font-semibold text-slate-400">등급별 최소 표준점수 · 백분위</span>
+        </div>
+
+        {exam.scale === 'raw' ? (
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[380px] border-collapse text-sm">
+              <caption class="sr-only">{exam.label} 수학 등급컷</caption>
+              <thead>
+                <tr class="bg-slate-50 text-xs font-bold text-slate-600">
+                  <th class="border border-slate-200 px-3 py-2 text-center">등급</th>
+                  <th class="border border-slate-200 px-3 py-2 text-center">최소 표준점수</th>
+                  <th class="border border-slate-200 px-3 py-2 text-center">백분위</th>
+                  <th class="border border-slate-200 px-3 py-2 text-center">최소 원점수</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rawGradeCuts.map((cut) => (
+                  <tr class="text-slate-700">
+                    <td class="border border-slate-200 px-3 py-2 text-center">
+                      <span class:list={[
+                        'inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-extrabold',
+                        cut.grade === '1'
+                          ? 'bg-indigo-600 text-white'
+                          : cut.grade === '2'
+                            ? 'bg-indigo-50 text-indigo-700'
+                            : 'bg-slate-100 text-slate-600',
+                      ]}>
+                        {cut.grade}
+                      </span>
+                    </td>
+                    <td class="border border-slate-200 px-3 py-2 text-center font-bold tabular-nums">{cut.minStandard}</td>
+                    <td class="border border-slate-200 px-3 py-2 text-center tabular-nums text-slate-600">{cut.percentile}</td>
+                    <td class="border border-slate-200 px-3 py-2 text-center font-bold tabular-nums text-indigo-700">
+                      {cut.minRaw !== undefined ? `${cut.minRaw}점` : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          tracks.map((track, index) => (
+            <div data-track-panel={track} hidden={index !== 0} class="mt-4 overflow-x-auto">
+              <table class="w-full min-w-[340px] border-collapse text-sm" aria-label={`${track} 등급컷`}>
+                <caption class="sr-only">{exam.label} {track} 등급컷</caption>
+                <thead>
+                  <tr class="bg-slate-50 text-xs font-bold text-slate-600">
+                    <th class="border border-slate-200 px-3 py-2 text-center">등급</th>
+                    <th class="border border-slate-200 px-3 py-2 text-center">최소 표준점수</th>
+                    <th class="border border-slate-200 px-3 py-2 text-center">백분위</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(gradeCutsByTrack.get(track) ?? []).map((cut) => (
+                    <tr class="text-slate-700">
+                      <td class="border border-slate-200 px-3 py-2 text-center">
+                        <span class:list={[
+                          'inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-extrabold',
+                          cut.grade === '1'
+                            ? 'bg-indigo-600 text-white'
+                            : cut.grade === '2'
+                              ? 'bg-indigo-50 text-indigo-700'
+                              : 'bg-slate-100 text-slate-600',
+                        ]}>
+                          {cut.grade}
+                        </span>
+                      </td>
+                      <td class="border border-slate-200 px-3 py-2 text-center font-bold tabular-nums">{cut.minStandard}</td>
+                      <td class="border border-slate-200 px-3 py-2 text-center tabular-nums text-slate-600">{cut.percentile}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))
+        )}
+
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-400">
+          {exam.scale === 'raw'
+            ? '원점수 표 기준으로 각 등급에 해당하는 최소 원점수와 표준점수를 표시합니다.'
+            : '표준점수 환산식과 표준점수별 백분위·등급표를 기준으로 산출한 등급별 최소 표준점수입니다.'}
+        </p>
+      </section>
+    </div>
+
+    {/* 전체 환산표 */}
+    <details class="group rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 rounded-2xl px-6 py-4 transition-colors hover:bg-slate-50 sm:px-7">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">
+            {exam.scale === 'raw' ? '원점수별 표준점수 · 백분위 · 등급 전체 보기' : '표준점수별 백분위 · 등급 전체 보기'}
+          </h2>
+          <p class="mt-0.5 text-[11px] font-semibold text-slate-400">
+            {exam.scale === 'raw' ? `${rawTableRows.length}개 원점수 구간` : `${standardTableRows.length}개 표준점수 구간`}
+          </p>
+        </div>
+        <span class="text-xs font-bold text-indigo-600 group-open:hidden">펼치기 ↓</span>
+        <span class="hidden text-xs font-bold text-slate-500 group-open:inline">접기 ↑</span>
+      </summary>
+      <div class="max-h-[28rem] overflow-auto border-t border-slate-100 px-6 py-4 sm:px-7">
+        {exam.scale === 'raw' ? (
+          <table class="w-full min-w-[420px] border-collapse text-sm">
+            <caption class="sr-only">{exam.label} 수학 원점수별 환산표</caption>
+            <thead class="sticky top-0 bg-white">
+              <tr class="bg-slate-50 text-xs font-bold text-slate-600">
+                <th class="border border-slate-200 px-3 py-2 text-center">원점수</th>
+                <th class="border border-slate-200 px-3 py-2 text-center">표준점수</th>
+                <th class="border border-slate-200 px-3 py-2 text-center">백분위</th>
+                <th class="border border-slate-200 px-3 py-2 text-center">등급</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rawTableRows.map((row) => (
+                <tr class="text-slate-700">
+                  <td class="border border-slate-200 px-3 py-1.5 text-center font-bold tabular-nums text-slate-900">{row.rawScore}점</td>
+                  <td class="border border-slate-200 px-3 py-1.5 text-center font-bold tabular-nums text-indigo-700">{row.standard}</td>
+                  <td class="border border-slate-200 px-3 py-1.5 text-center tabular-nums text-slate-600">{row.percentile}</td>
+                  <td class="border border-slate-200 px-3 py-1.5 text-center font-semibold">{row.grade}등급</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <table class="w-full min-w-[360px] border-collapse text-sm">
+            <caption class="sr-only">{exam.label} 수학 표준점수별 환산표</caption>
+            <thead class="sticky top-0 bg-white">
+              <tr class="bg-slate-50 text-xs font-bold text-slate-600">
+                <th class="border border-slate-200 px-3 py-2 text-center">표준점수</th>
+                <th class="border border-slate-200 px-3 py-2 text-center">백분위</th>
+                <th class="border border-slate-200 px-3 py-2 text-center">등급</th>
+              </tr>
+            </thead>
+            <tbody>
+              {standardTableRows.map((row) => (
+                <tr class="text-slate-700">
+                  <td class="border border-slate-200 px-3 py-1.5 text-center font-bold tabular-nums text-indigo-700">{row.standard}</td>
+                  <td class="border border-slate-200 px-3 py-1.5 text-center tabular-nums text-slate-600">{row.percentile}</td>
+                  <td class="border border-slate-200 px-3 py-1.5 text-center font-semibold">{row.grade}등급</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </details>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4">
+      <a
+        href="/grade-cut"
+        class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50"
+      >
+        ← 전체 등급컷
+      </a>
+      <a
+        href="/mock-exam"
+        class="inline-flex items-center rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-bold text-indigo-700 transition-colors hover:bg-indigo-100"
+      >
+        실전 모의고사 풀기 →
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline type="application/json" id="grade-cut-config" set:html={configJson}></script>
+
+<script>
+  import type { MathElective, MathGradeExam } from '../../data/mathGradeCuts';
+  import {
+    lookupMathScore,
+    MATH_COMMON_MAX,
+    MATH_ELECTIVE_MAX,
+    MATH_RAW_MAX,
+  } from '../../lib/mathGradeScore';
+
+  const TRACKS: MathElective[] = ['확률과 통계', '미적분', '기하'];
+
+  function init(root: HTMLElement, exam: MathGradeExam): void {
+    const trackButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-track-button]'));
+    const trackPanels = Array.from(root.querySelectorAll<HTMLElement>('[data-track-panel]'));
+    const coefNote = root.querySelector<HTMLElement>('[data-coef-note]');
+    const form = root.querySelector<HTMLFormElement>('[data-score-calc]');
+    const rawInput = root.querySelector<HTMLInputElement>('[data-raw-input]');
+    const commonInput = root.querySelector<HTMLInputElement>('[data-common-input]');
+    const electiveInput = root.querySelector<HTMLInputElement>('[data-elective-input]');
+    const errorEl = root.querySelector<HTMLElement>('[data-score-error]');
+    const resultEl = root.querySelector<HTMLElement>('[data-score-result]');
+    const resultRaw = root.querySelector<HTMLElement>('[data-result-raw]');
+    const resultStandard = root.querySelector<HTMLElement>('[data-result-standard]');
+    const resultPercentile = root.querySelector<HTMLElement>('[data-result-percentile]');
+    const resultGrade = root.querySelector<HTMLElement>('[data-result-grade]');
+    const resultNote = root.querySelector<HTMLElement>('[data-result-note]');
+
+    let currentTrack: MathElective = TRACKS[0]!;
+
+    function hideError(): void {
+      if (!errorEl) return;
+      errorEl.hidden = true;
+      errorEl.textContent = '';
+    }
+
+    function showError(message: string): void {
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      }
+      if (resultEl) resultEl.hidden = true;
+    }
+
+    function hideResult(): void {
+      if (resultEl) resultEl.hidden = true;
+    }
+
+    function updateTrack(track: MathElective): void {
+      currentTrack = track;
+      trackButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.trackButton === track));
+      });
+      trackPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.trackPanel !== track;
+      });
+      if (exam.scale === 'standard' && coefNote) {
+        const coef = exam.coefficients[track];
+        if (coef) {
+          coefNote.textContent = `표준점수 = floor(0.5 + ${coef[0]} × 공통 원점수 + ${coef[1]} × 선택 원점수 + ${coef[2]})`;
+        }
+      }
+      if (resultEl && !resultEl.hidden) calculate(false);
+      else hideError();
+    }
+
+    function renderResult(
+      rawText: string,
+      standard: string,
+      percentile: string,
+      grade: string,
+      noteText?: string
+    ): void {
+      if (!resultEl) return;
+      resultEl.hidden = false;
+      if (resultRaw) resultRaw.textContent = rawText;
+      if (resultStandard) resultStandard.textContent = standard;
+      if (resultPercentile) resultPercentile.textContent = percentile;
+      if (resultGrade) {
+        resultGrade.textContent = /^[1-9]$/.test(grade) ? `${grade}등급` : grade;
+      }
+      if (resultNote) {
+        if (noteText) {
+          resultNote.hidden = false;
+          resultNote.textContent = noteText;
+        } else {
+          resultNote.hidden = true;
+          resultNote.textContent = '';
+        }
+      }
+    }
+
+    function calculate(showValidationError: boolean): void {
+      hideError();
+
+      if (exam.scale === 'raw') {
+        const rawText = rawInput?.value.trim() ?? '';
+        if (!rawText) {
+          hideResult();
+          if (showValidationError) showError('원점수를 입력하세요.');
+          return;
+        }
+        const rawScore = Number(rawText);
+        if (!Number.isInteger(rawScore) || rawScore < 0 || rawScore > MATH_RAW_MAX) {
+          hideResult();
+          if (showValidationError) showError(`원점수는 0에서 ${MATH_RAW_MAX} 사이의 정수로 입력하세요.`);
+          return;
+        }
+        const result = lookupMathScore(exam, { type: 'raw', rawScore });
+        if (!result) {
+          hideResult();
+          if (showValidationError) showError('해당 원점수의 환산 정보를 찾을 수 없습니다.');
+          return;
+        }
+        const note =
+          result.matchedRawScore !== undefined && result.matchedRawScore !== rawScore
+            ? `${rawScore}점은 실제 시험에서 나오지 않는 점수라 ${result.matchedRawScore}점 기준으로 표시합니다.`
+            : undefined;
+        renderResult(`원점수 ${rawScore}점`, result.standard, result.percentile, result.grade, note);
+        return;
+      }
+
+      const commonText = commonInput?.value.trim() ?? '';
+      const electiveText = electiveInput?.value.trim() ?? '';
+      if (!commonText || !electiveText) {
+        hideResult();
+        if (showValidationError) showError('공통 원점수와 선택 원점수를 모두 입력하세요.');
+        return;
+      }
+      const common = Number(commonText);
+      const elective = Number(electiveText);
+      if (!Number.isInteger(common) || common < 0 || common > MATH_COMMON_MAX) {
+        hideResult();
+        if (showValidationError) showError(`공통 원점수는 0에서 ${MATH_COMMON_MAX} 사이의 정수로 입력하세요.`);
+        return;
+      }
+      if (!Number.isInteger(elective) || elective < 0 || elective > MATH_ELECTIVE_MAX) {
+        hideResult();
+        if (showValidationError) showError(`선택 원점수는 0에서 ${MATH_ELECTIVE_MAX} 사이의 정수로 입력하세요.`);
+        return;
+      }
+      const track = currentTrack;
+      const result = lookupMathScore(exam, { type: 'standard', track, common, elective });
+      if (!result) {
+        hideResult();
+        if (showValidationError) showError('해당 점수의 환산 정보를 찾을 수 없습니다.');
+        return;
+      }
+      renderResult(
+        `공통 ${common}점 + 선택 ${elective}점 = ${common + elective}점 · ${track}`,
+        result.standard,
+        result.percentile,
+        result.grade
+      );
+    }
+
+    function attachNumericInput(input: HTMLInputElement | null, maxLength: number): void {
+      if (!input) return;
+      input.addEventListener('input', () => {
+        const clean = input.value.replace(/\D+/g, '').slice(0, maxLength);
+        if (input.value !== clean) input.value = clean;
+        calculate(false);
+      });
+    }
+
+    trackButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const track = button.dataset.trackButton as MathElective | undefined;
+        if (track && TRACKS.includes(track)) updateTrack(track);
+      });
+    });
+
+    attachNumericInput(rawInput, 3);
+    attachNumericInput(commonInput, 2);
+    attachNumericInput(electiveInput, 2);
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      calculate(true);
+    });
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-grade-cut]');
+  const configEl = document.getElementById('grade-cut-config');
+  if (root && configEl?.textContent) {
+    try {
+      const exam = JSON.parse(configEl.textContent) as MathGradeExam;
+      if (exam && (exam.scale === 'raw' || exam.scale === 'standard')) {
+        init(root, exam);
+      }
+    } catch (error) {
+      console.error('[grade-cut] 설정을 읽지 못했습니다.', error);
+    }
+  }
+</script>

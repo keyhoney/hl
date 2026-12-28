@@ -66,19 +66,19 @@
 제1사분면에 있는 점 $\mathrm{P}(\alpha,\beta)$는 두 곡선 $y=f(x)$, $y=g(x)$ 위의 점이므로, 두 양수 $\alpha$, $\beta$가
 
 $$
-\beta=b^{\alpha},\quad \beta=-\log_{b}\alpha
+\beta=b^\alpha,\quad \beta=-\log_b\alpha
 $$
 
 를 만족시켜요.
 
-$\alpha\beta^{3}=1$이고 $\alpha=\log_{b}\beta$, $\beta=-\log_{b}\alpha$이므로
+$\alpha\beta^3=1$이고 $\alpha=\log_b\beta$, $\beta=-\log_b\alpha$이므로
 
 $$
 \begin{aligned}
 3\alpha-\beta
-&=3\log_{b}\beta+\log_{b}\alpha\\
-&=\log_{b}(\alpha\beta^{3})\\
-&=\log_{b}1\\
+&=3\log_b\beta+\log_b\alpha\\
+&=\log_b(\alpha\beta^3)\\
+&=\log_b1\\
 &=0
 \end{aligned}
 $$
@@ -115,10 +115,10 @@ $$
 
 **2. (나)의 값 구하기**
 
-$\alpha\beta^{3}=1$이고 $m=\frac{\beta}{\alpha}$이므로
+$\alpha\beta^3=1$이고 $m=\frac{\beta}{\alpha}$이므로
 
 $$
-\beta^{4}=m\alpha\beta^{3}=m
+\beta^4=m\alpha\beta^3=m
 $$
 
 이에요.
@@ -126,13 +126,13 @@ $$
 $m=3$을 대입하면
 
 $$
-\beta^{4}=3
+\beta^4=3
 $$
 
 이고, $\beta>0$이므로
 
 $$
-\beta=3^{\frac{1}{4}}
+\beta=3^{\frac14}
 $$
 
 이에요.
@@ -140,17 +140,17 @@ $$
 따라서
 
 $$
-\boxed{q=3^{\frac{1}{4}}}
+\boxed{q=3^{\frac14}}
 $$
 
 이에요.
 
 **3. (다)의 값 구하기**
 
-$\beta=-\log_{b}\alpha$이므로
+$\beta=-\log_b\alpha$이므로
 
 $$
-b=\alpha^{-\frac{1}{\beta}}
+b=\alpha^{-\frac1\beta}
 $$
 
 예요.
@@ -160,24 +160,24 @@ $$
 $$
 \begin{aligned}
 g(m)
-&=-\log_{b}m\\
-&=\frac{\beta}{\log_{m}\alpha}\\
-&=\frac{\beta}{\log_{m}\frac{\beta}{m}}\\
-&=\frac{\beta}{-1+\log_{m}\beta}
+&=-\log_bm\\
+&=\frac{\beta}{\log_m\alpha}\\
+&=\frac{\beta}{\log_m\frac{\beta}{m}}\\
+&=\frac{\beta}{-1+\log_m\beta}
 \end{aligned}
 $$
 
 예요.
 
-여기에 $m=3$, $\beta=3^{\frac{1}{4}}$을 대입하면
+여기에 $m=3$, $\beta=3^{\frac14}$을 대입하면
 
 $$
 \begin{aligned}
 g(m)
-&=\frac{3^{\frac{1}{4}}}{-1+\log_{3}3^{\frac{1}{4}}}\\
-&=\frac{3^{\frac{1}{4}}}{-1+\frac{1}{4}}\\
-&=\frac{3^{\frac{1}{4}}}{-\frac{3}{4}}\\
-&=-4\times 3^{-\frac{3}{4}}
+&=\frac{3^{\frac14}}{-1+\log_3 3^{\frac14}}\\
+&=\frac{3^{\frac14}}{-1+\frac14}\\
+&=\frac{3^{\frac14}}{-\frac34}\\
+&=-4\times3^{-\frac34}
 \end{aligned}
 $$
 
@@ -186,28 +186,28 @@ $$
 따라서
 
 $$
-\boxed{r=-4\times 3^{-\frac{3}{4}}}
+\boxed{r=-4\times3^{-\frac34}}
 $$
 
 이에요.
 
-**4. $(p\times q\times r)^{2}$의 값 구하기**
+**4. $(p\times q\times r)^2$의 값 구하기**
 
-(가), (나), (다)에서
+**(가)**, **(나)**, **(다)**에서
 
 $$
-p=3,\quad q=3^{\frac{1}{4}},\quad r=-4\times 3^{-\frac{3}{4}}
+p=3,\quad q=3^{\frac14},\quad r=-4\times3^{-\frac34}
 $$
 
 이므로
 
 $$
 \begin{aligned}
-(p\times q\times r)^{2}
-&=\left\{3\times 3^{\frac{1}{4}}\times\left(-4\times 3^{-\frac{3}{4}}\right)\right\}^{2}\\
-&=\left(-4\times 3^{1+\frac{1}{4}-\frac{3}{4}}\right)^{2}\\
-&=\left(-4\times 3^{\frac{1}{2}}\right)^{2}\\
-&=16\times 3\\
+(p\times q\times r)^2
+&=\left\{3\times3^{\frac14}\times\left(-4\times3^{-\frac34}\right)\right\}^2\\
+&=\left(-4\times3^{1+\frac14-\frac34}\right)^2\\
+&=\left(-4\times3^{\frac12}\right)^2\\
+&=16\times3\\
 &=48
 \end{aligned}
 $$
@@ -215,3 +215,619 @@ $$
 이에요.
 
 따라서 구하는 값은 $\boxed{48}$이에요.
+
+## 풀이: 로그의 성질을 이용한 풀이
+
+교점 조건에서
+
+$$
+\beta=b^\alpha,\qquad
+\beta=-\log_b\alpha
+$$
+
+이므로
+
+$$
+\log_b\beta=\alpha,\qquad
+\log_b\alpha=-\beta
+$$
+
+예요.
+
+또한 $\alpha\beta^3=1$이므로
+
+$$
+\begin{aligned}
+0
+&=\log_b(\alpha\beta^3)\\
+&=\log_b\alpha+3\log_b\beta\\
+&=-\beta+3\alpha
+\end{aligned}
+$$
+
+예요.
+
+따라서
+
+$$
+\beta=3\alpha
+$$
+
+이고,
+
+$$
+\boxed{m=\frac{\beta}{\alpha}=3}
+$$
+
+이에요.
+
+다음으로
+
+$$
+\alpha\beta^3=1,\qquad
+\alpha=\frac{\beta}{3}
+$$
+
+이므로
+
+$$
+\frac{\beta^4}{3}=1
+$$
+
+이에요.
+
+$\beta>0$이므로
+
+$$
+\boxed{\beta=3^{\frac14}}
+$$
+
+이에요.
+
+이제 $g(3)=-\log_b3$을 구해 볼게요.
+
+$$
+\log_b\alpha=-\beta
+$$
+
+이고,
+
+$$
+\alpha=\frac{\beta}{3}
+=3^{-\frac34}
+$$
+
+이므로
+
+$$
+\begin{aligned}
+-\beta
+&=\log_b(3^{-\frac34})\\
+&=-\frac34\log_b3
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+\log_b3=\frac43\beta
+$$
+
+이고,
+
+$$
+\boxed{g(3)=-\frac43\,3^{\frac14}}
+$$
+
+이에요.
+
+그러므로
+
+$$
+p=3,\quad
+q=3^{\frac14},\quad
+r=-\frac43\,3^{\frac14}
+$$
+
+이며,
+
+$$
+\begin{aligned}
+(pqr)^2
+&=\left(
+3\cdot3^{\frac14}\cdot
+\left(-\frac43\,3^{\frac14}\right)
+\right)^2\\
+&=(-4\sqrt3)^2\\
+&=\boxed{48}
+\end{aligned}
+$$
+
+이에요.
+
+따라서 구하는 값은 $\boxed{48}$이에요.
+
+## 풀이: 지수식으로 변형하는 풀이
+
+교점 조건을 지수식으로 나타내면
+
+$$
+\beta=b^\alpha,\qquad
+\alpha=b^{-\beta}
+$$
+
+예요.
+
+첫 번째 식을 $\beta$제곱하고, 두 번째 식을 $\alpha$제곱하면
+
+$$
+\beta^\beta=b^{\alpha\beta}
+$$
+
+$$
+\alpha^\alpha=b^{-\alpha\beta}
+$$
+
+예요.
+
+따라서
+
+$$
+\alpha^\alpha\beta^\beta=1
+$$
+
+이에요.
+
+한편
+
+$$
+\alpha\beta^3=1
+$$
+
+이므로
+
+$$
+\alpha=\beta^{-3}
+$$
+
+이에요.
+
+이를 대입하면
+
+$$
+(\beta^{-3})^{\beta^{-3}}\beta^\beta=1
+$$
+
+이고, 양변에 자연로그를 취하면
+
+$$
+-3\beta^{-3}\ln\beta+\beta\ln\beta=0
+$$
+
+이에요.
+
+즉,
+
+$$
+(\beta-3\beta^{-3})\ln\beta=0
+$$
+
+이에요.
+
+여기서 $\beta=b^\alpha>1$이므로 $\ln\beta\ne0$이에요.
+
+따라서
+
+$$
+\beta=3\beta^{-3}
+$$
+
+이고,
+
+$$
+\beta^4=3
+$$
+
+이므로
+
+$$
+\boxed{\beta=3^{\frac14}}
+$$
+
+이에요.
+
+또한
+
+$$
+\alpha=\beta^{-3}=3^{-\frac34}
+$$
+
+이므로
+
+$$
+\boxed{m=\frac{\beta}{\alpha}=3}
+$$
+
+이에요.
+
+이제
+
+$$
+\alpha=b^{-\beta}
+$$
+
+에 자연로그를 취하면
+
+$$
+\ln\alpha=-\beta\ln b
+$$
+
+이므로
+
+$$
+\ln b=-\frac{\ln\alpha}{\beta}
+$$
+
+예요.
+
+따라서
+
+$$
+\begin{aligned}
+g(3)
+&=-\frac{\ln3}{\ln b}\\
+&=\frac{\beta\ln3}{\ln\alpha}\\
+&=\frac{3^{\frac14}\ln3}{-\frac34\ln3}\\
+&=-\frac43\,3^{\frac14}
+\end{aligned}
+$$
+
+이에요.
+
+결국
+
+$$
+\begin{aligned}
+(pqr)^2
+&=\left(
+3\cdot3^{\frac14}\cdot
+\left(-\frac43\,3^{\frac14}\right)
+\right)^2\\
+&=\boxed{48}
+\end{aligned}
+$$
+
+이에요.
+
+따라서 구하는 값은 $\boxed{48}$이에요.
+
+## 풀이: 기울기 m을 중심으로 치환하는 풀이
+
+직선 $\mathrm{OP}$의 기울기가 $m$이므로
+
+$$
+\beta=m\alpha
+$$
+
+예요.
+
+이를
+
+$$
+\alpha\beta^3=1
+$$
+
+에 대입하면
+
+$$
+\alpha(m\alpha)^3=1
+$$
+
+이고,
+
+$$
+m^3\alpha^4=1
+$$
+
+이에요.
+
+따라서
+
+$$
+\alpha=m^{-\frac34}
+$$
+
+이고,
+
+$$
+\beta=m\alpha=m^{\frac14}
+$$
+
+이에요.
+
+이제 교점 조건
+
+$$
+\beta=b^\alpha,\qquad
+\alpha=b^{-\beta}
+$$
+
+에 대입하면
+
+$$
+m^{\frac14}=b^{m^{-\frac34}}
+$$
+
+$$
+m^{-\frac34}=b^{-m^{\frac14}}
+$$
+
+이에요.
+
+양변에 각각 자연로그를 취하면
+
+$$
+\frac14\ln m=m^{-\frac34}\ln b
+$$
+
+$$
+-\frac34\ln m=-m^{\frac14}\ln b
+$$
+
+예요.
+
+따라서
+
+$$
+\ln b=\frac14m^{\frac34}\ln m
+$$
+
+이고, 동시에
+
+$$
+\ln b=\frac34m^{-\frac14}\ln m
+$$
+
+이에요.
+
+두 식을 같게 놓으면
+
+$$
+\frac14m^{\frac34}\ln m
+=\frac34m^{-\frac14}\ln m
+$$
+
+이에요.
+
+$\beta=b^\alpha>1$이므로 $m=\beta^4>1$이고, 따라서 $\ln m\ne0$이에요.
+
+그러므로
+
+$$
+m^{\frac34}=3m^{-\frac14}
+$$
+
+이고,
+
+$$
+\boxed{m=3}
+$$
+
+이에요.
+
+따라서
+
+$$
+\boxed{\beta=3^{\frac14}}
+$$
+
+이고,
+
+$$
+\begin{aligned}
+g(m)
+&=-\frac{\ln m}{\ln b}\\
+&=-\frac{\ln m}{\frac14m^{\frac34}\ln m}\\
+&=-4m^{-\frac34}
+\end{aligned}
+$$
+
+이에요.
+
+$m=3$을 대입하면
+
+$$
+\boxed{g(3)=-4\cdot3^{-\frac34}}
+$$
+
+이에요.
+
+따라서
+
+$$
+\begin{aligned}
+(pqr)^2
+&=\left(
+3\cdot3^{\frac14}\cdot
+(-4\cdot3^{-\frac34})
+\right)^2\\
+&=\left(-4\cdot3^{\frac12}\right)^2\\
+&=\boxed{48}
+\end{aligned}
+$$
+
+이에요.
+
+따라서 구하는 값은 $\boxed{48}$이에요.
+
+## 풀이: 밑변환 공식과 로그의 비를 이용한 풀이
+
+교점 조건에서
+
+$$
+\alpha=\log_b\beta
+$$
+
+$$
+\beta=-\log_b\alpha
+$$
+
+예요.
+
+밑변환 공식을 적용하면
+
+$$
+\alpha=\frac{\ln\beta}{\ln b}
+$$
+
+$$
+\beta=-\frac{\ln\alpha}{\ln b}
+$$
+
+예요.
+
+따라서
+
+$$
+\frac{\alpha}{\beta}
+=-\frac{\ln\beta}{\ln\alpha}
+$$
+
+이고,
+
+$$
+\frac{\beta}{\alpha}
+=-\frac{\ln\alpha}{\ln\beta}
+$$
+
+예요.
+
+즉,
+
+$$
+m=-\log_\beta\alpha
+$$
+
+예요.
+
+그런데
+
+$$
+\alpha\beta^3=1
+$$
+
+이므로
+
+$$
+\alpha=\beta^{-3}
+$$
+
+이에요.
+
+따라서
+
+$$
+\begin{aligned}
+m
+&=-\log_\beta(\beta^{-3})\\
+&=-(-3)\\
+&=\boxed{3}
+\end{aligned}
+$$
+
+이에요.
+
+또한
+
+$$
+\alpha=\frac{\beta}{m}
+$$
+
+이므로
+
+$$
+\frac{\beta}{m}\beta^3=1
+$$
+
+이고,
+
+$$
+\beta^4=m=3
+$$
+
+이에요.
+
+따라서
+
+$$
+\boxed{\beta=3^{\frac14}}
+$$
+
+이에요.
+
+이제
+
+$$
+g(m)=-\log_bm
+$$
+
+에 밑변환 공식을 적용해 볼게요.
+
+$$
+\begin{aligned}
+g(m)
+&=-\frac{\log_\alpha m}{\log_\alpha b}\\
+&=-\frac{\log_\alpha m}{1/\log_b\alpha}\\
+&=\beta\log_\alpha m\\
+&=\frac{\beta}{\log_m\alpha}
+\end{aligned}
+$$
+
+예요.
+
+여기서
+
+$$
+\alpha=\frac{\beta}{m}
+$$
+
+이므로
+
+$$
+\begin{aligned}
+\log_m\alpha
+&=\log_m\left(\frac{\beta}{m}\right)\\
+&=\log_m\beta-1\\
+&=\frac14-1\\
+&=-\frac34
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+\begin{aligned}
+g(m)
+&=\frac{\beta}{-\frac34}\\
+&=-\frac43\beta\\
+&=\boxed{-\frac43\,3^{\frac14}}
+\end{aligned}
+$$
+
+이에요.
+
+그러므로
+
+$$
+\begin{aligned}
+(pqr)^2
+&=\left(
+3\cdot3^{\frac14}\cdot
+\left(-\frac43\,3^{\frac14}\right)
+\right)^2\\
+&=\boxed{48}
+\end{alignedxed{48}$이에요.

@@ -204,3 +204,200 @@ $$
 $$
 
 따라서 구하는 값은 $\boxed{17}$이에요.
+
+## 풀이: 곡선의 점대칭·반주기 성질과 사선 공식(신발끈 공식)을 이용하는 풀이
+
+$f(x)=\sin x$, $g(x)=-k\cos x$ ($k>1$)에 대하여 다음 두 성질이 성립해요.
+
+1) $f(x+\pi)=-f(x)$, $g(x+\pi)=-g(x)$
+
+점 $\mathrm{A}(a,\sin a)$가 두 곡선의 교점이므로 $x=a+\pi$에서도 $f(a+\pi)=g(a+\pi)=-\sin a$이에요. 따라서 $\mathrm{B}(a+\pi,-\sin a)$이고 $p(a)=a+\pi$이에요. (여기서 $\frac{\pi}{2}<a<\frac{3\pi}{4}$)
+
+2) $g(\pi-x)=-k\cos(\pi-x)=k\cos x=-g(x)$
+
+즉 곡선 $y=g(x)$는 점 $\left(\frac{\pi}{2},0\right)$에 대하여 대칭이에요. 점 $\mathrm{A}(a,\sin a)$가 곡선 $y=g(x)$ 위의 점이므로 이 점에 대한 대칭점 $(\pi-a,-\sin a)$도 곡선 $y=g(x)$ 위에 있고, $y$좌표가 점 $\mathrm{B}$와 같아요. 또한 $\pi-a\in\left(\frac{\pi}{4},\frac{\pi}{2}\right)$이므로 $\pi-a\neq a+\pi$이에요. 따라서 $\mathrm{D}(\pi-a,-\sin a)$이고 $q(a)=\pi-a$이에요.
+
+$\overline{\mathrm{DB}}=(a+\pi)-(\pi-a)=2a$이므로
+
+$$
+(\triangle\mathrm{CDB})=\frac{1}{2}\times2a\times2\sin a=2a\sin a
+$$
+
+이에요.
+
+세 점 $\mathrm{O}(0,0)$, $\mathrm{A}(a,\sin a)$, $\mathrm{D}(\pi-a,-\sin a)$에 대하여 사선 공식을 적용하면
+
+$$
+(\triangle\mathrm{AOD})=\frac{1}{2}\bigl|a(-\sin a)-(\pi-a)\sin a\bigr|=\frac{1}{2}\bigl|-\pi\sin a\bigr|=\frac{\pi}{2}\sin a
+$$
+
+이에요.
+
+$(\triangle\mathrm{AOD})=\frac{5}{14}(\triangle\mathrm{CDB})$에서
+
+$$
+\frac{\pi}{2}\sin a=\frac{5}{7}a\sin a \implies a=\frac{7\pi}{10} \quad (\sin a>0)
+$$
+
+이에요. 따라서 $\alpha=\frac{7\pi}{10}$이고
+
+$$
+3\times\frac{p(\alpha)}{q(\alpha)}=3\times\frac{\frac{7\pi}{10}+\pi}{\pi-\frac{7\pi}{10}}=3\times\frac{\frac{17\pi}{10}}{\frac{3\pi}{10}}=17
+$$
+
+이에요. 따라서 정답은 **$17$**이에요.
+
+## 풀이: 평행사변형을 이용한 등적변형 풀이
+
+교점 방정식 $\sin x=-k\cos x$에서 $a\in\left(\frac{\pi}{2},\frac{3\pi}{4}\right)$에 대하여 $\mathrm{A}(a,\sin a)$, $\mathrm{B}(a+\pi,-\sin a)$, $\mathrm{D}(\pi-a,-\sin a)$이므로
+
+$$
+p(a)=a+\pi,\qquad q(a)=\pi-a
+$$
+
+이에요. 따라서 $\overline{\mathrm{DB}}=(a+\pi)-(\pi-a)=2a$이고
+
+$$
+(\triangle\mathrm{CDB})=\frac{1}{2}\times2a\times2\sin a=2a\sin a
+$$
+
+이에요.
+
+한편 두 위치벡터의 합을 구하면
+
+$$
+\overrightarrow{\mathrm{OA}}+\overrightarrow{\mathrm{OD}}=(a,\sin a)+(\pi-a,-\sin a)=(\pi,0)
+$$
+
+이에요. 점 $\mathrm{P}(\pi,0)$을 잡으면 사각형 $\mathrm{OAPD}$는 평행사변형이에요. 두 대각선 $\mathrm{OP}$와 $\mathrm{AD}$가 평행사변형을 각각 이등분하므로
+
+$$
+(\triangle\mathrm{AOD})=\frac{1}{2}(\square\mathrm{OAPD})=(\triangle\mathrm{OAP})
+$$
+
+이에요. 삼각형 $\mathrm{OAP}$의 밑변은 $\overline{\mathrm{OP}}=\pi$, 높이는 점 $\mathrm{A}$의 $y$좌표 $\sin a$이므로
+
+$$
+(\triangle\mathrm{AOD})=\frac{1}{2}\cdot\pi\cdot\sin a=\frac{\pi}{2}\sin a
+$$
+
+이에요.
+
+조건 $(\triangle\mathrm{AOD})=\frac{5}{14}(\triangle\mathrm{CDB})$에 대입하면
+
+$$
+\frac{\pi}{2}\sin a=\frac{5}{14}\cdot2a\sin a \implies a=\frac{7\pi}{10} \quad (\sin a>0)
+$$
+
+이에요. 따라서 $\alpha=\frac{7\pi}{10}$이고
+
+$$
+3\times\frac{p(\alpha)}{q(\alpha)}=3\times\frac{\frac{17\pi}{10}}{\frac{3\pi}{10}}=17
+$$
+
+이에요. 따라서 정답은 **$17$**이에요.
+
+## 풀이: 평행선 사이의 등적변형과 밑변의 길이 비를 이용하는 풀이
+
+주기와 대칭성으로 각 점의 좌표를 구하면 $\mathrm{A}(a,\sin a)$, $\mathrm{B}(a+\pi,-\sin a)$, $\mathrm{C}(2\pi-a,\sin a)$, $\mathrm{D}(\pi-a,-\sin a)$ ($\frac{\pi}{2}<a<\frac{3\pi}{4}$)이고,
+
+$$
+p(a)=a+\pi,\qquad q(a)=\pi-a
+$$
+
+이에요.
+
+두 평행선 $y=\sin a$와 $y=-\sin a$ 사이의 거리는 $2\sin a$이고, $x$축($y=0$)은 두 평행선의 정중앙에 있어요.
+
+- 직선 $\mathrm{AC}$와 직선 $\mathrm{DB}$가 평행하므로 꼭짓점 $\mathrm{C}$를 $\mathrm{A}$로 옮기면
+
+$$
+(\triangle\mathrm{CDB})=(\triangle\mathrm{ADB})=\frac{1}{2}\cdot\overline{\mathrm{DB}}\cdot2\sin a=\overline{\mathrm{DB}}\cdot\sin a
+$$
+
+이에요.
+
+- 선분 $\mathrm{AD}$와 $x$축의 교점 $\mathrm{M}\!\left(\frac{\pi}{2},0\right)$은 두 평행선 사이의 정중앙에 있으므로 선분 $\mathrm{AD}$의 중점이에요. 따라서
+
+$$
+(\triangle\mathrm{AOD})=2(\triangle\mathrm{MOD})=2\cdot\left(\frac{1}{2}\cdot\overline{\mathrm{OM}}\cdot\sin a\right)=\overline{\mathrm{OM}}\cdot\sin a
+$$
+
+이에요.
+
+두 넓이가 공통인수 $\sin a>0$을 가지므로 넓이 비는 두 선분의 길이 비와 같아요.
+
+$$
+(\triangle\mathrm{CDB}):(\triangle\mathrm{AOD})=\overline{\mathrm{DB}}:\overline{\mathrm{OM}}=2a:\frac{\pi}{2}=4a:\pi
+$$
+
+이에요. 따라서 $4a:\pi=14:5$에서
+
+$$
+20a=14\pi \implies a=\frac{7\pi}{10}
+$$
+
+이에요. 즉 $\alpha=\frac{7\pi}{10}$이므로
+
+$$
+3\times\frac{p(\alpha)}{q(\alpha)}=3\times\frac{\frac{7\pi}{10}+\pi}{\pi-\frac{7\pi}{10}}=3\times\frac{17}{3}=17
+$$
+
+이에요. 따라서 정답은 **$17$**이에요.
+
+## 풀이: 삼각함수의 합성을 이용하는 풀이 (미적분 관점)
+
+교점 방정식 $\sin x=-k\cos x$를 이항하여
+
+$$
+\sin x+k\cos x=0
+$$
+
+으로 정리하자. $k>1$이므로 $\cos\theta=\frac{1}{\sqrt{1+k^2}}$, $\sin\theta=\frac{k}{\sqrt{1+k^2}}$ ($\tan\theta=k>1$)을 만족시키는 예각 $\theta\in\left(\frac{\pi}{4},\frac{\pi}{2}\right)$가 유일하게 존재해요.
+
+삼각함수의 합성에 의하여
+
+$$
+\sqrt{1+k^2}\sin(x+\theta)=0 \iff \sin(x+\theta)=0
+$$
+
+이에요. $0\leq x\leq 2\pi$에서 $\theta\leq x+\theta\leq 2\pi+\theta$이고 $\frac{\pi}{4}<\theta<\frac{\pi}{2}$이므로 가능한 해는
+
+$$
+x+\theta=\pi,\ 2\pi \implies x=\pi-\theta,\ 2\pi-\theta
+$$
+
+이에요. 따라서 두 교점 $\mathrm{A}$, $\mathrm{B}$의 $x$좌표는 각각
+
+$$
+a=\pi-\theta\in\left(\frac{\pi}{2},\frac{3\pi}{4}\right),\qquad b=2\pi-\theta=a+\pi
+$$
+
+이므로 $\mathrm{B}(a+\pi,-\sin a)$, 즉 $p(a)=a+\pi$이에요.
+
+점 $\mathrm{D}$는 곡선 $y=-k\cos x$ 위에서 $x=2\pi-\theta$와 같은 함숫값을 갖는 다른 점이므로, $x=\pi$에 대한 대칭성에 의하여 $x$좌표는
+
+$$
+2\pi-(2\pi-\theta)=\theta=\pi-a
+$$
+
+이에요. 따라서 $\mathrm{D}(\pi-a,-\sin a)$, 즉 $q(a)=\pi-a$이에요.
+
+이제 두 삼각형의 넓이를 $\theta$로 나타내면
+
+- $\overline{\mathrm{DB}}=(2\pi-\theta)-\theta=2(\pi-\theta)=2a$이므로 $(\triangle\mathrm{CDB})=\frac{1}{2}\cdot2(\pi-\theta)\cdot2\sin\theta=2(\pi-\theta)\sin\theta$
+- $\mathrm{A}(\pi-\theta,\sin\theta)$, $\mathrm{D}(\theta,-\sin\theta)$의 중점이 $\left(\frac{\pi}{2},0\right)$이므로 $(\triangle\mathrm{AOD})=\frac{\pi}{2}\sin\theta$
+
+이에요. $(\triangle\mathrm{AOD})=\frac{5}{14}(\triangle\mathrm{CDB})$에서 ($\sin\theta>0$)
+
+$$
+\frac{\pi}{2}=\frac{5}{7}(\pi-\theta) \implies \pi-\theta=\frac{7\pi}{10} \implies \theta=\frac{3\pi}{10}
+$$
+
+이에요. 따라서 $\alpha=a=\pi-\theta=\frac{7\pi}{10}$이고
+
+$$
+3\times\frac{p(\alpha)}{q(\alpha)}=3\times\frac{2\pi-\theta}{\theta}=3\times\frac{\frac{17\pi}{10}}{\frac{3\pi}{10}}=17
+$$
+
+이에요. 따라서 정답은 **$17$**이에요.

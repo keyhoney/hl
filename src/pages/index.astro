@@ -196,7 +196,7 @@ const yearSpan =
     </section>
 
     {/* Quick Entry Cards */}
-    <section aria-label="빠른 바로가기" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <section aria-label="빠른 바로가기" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       <a
         href={`/problems?year=${maxYear}`}
         class="group flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
@@ -239,6 +239,36 @@ const yearSpan =
         <div class="min-w-0">
           <h2 class="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700">맞춤형 A4 2단 문제집 PDF</h2>
           <p class="mt-0.5 text-xs leading-relaxed text-slate-500">내 문제집·과목별·전체 문항을 PDF로 즉시 인쇄</p>
+        </div>
+      </a>
+
+      <a
+        href="/mock-exam"
+        class="group flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-slate-400 hover:shadow-md"
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-slate-900 group-hover:text-white" aria-hidden="true">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold text-slate-900 group-hover:text-slate-900">실전 모의고사 · OMR</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">30문항 100분 타이머로 풀고 OMR 답안 카드로 제출</p>
+        </div>
+      </a>
+
+      <a
+        href="/grade-cut"
+        class="group flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white" aria-hidden="true">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-700">수학 등급컷 · 표준점수</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">고1·고2·고3 학평부터 모평·수능까지 원점수별 등급컷 조회</p>
         </div>
       </a>
     </section>

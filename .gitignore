@@ -36,6 +36,7 @@
 
 # 7) 배포 후 IndexNow 제출에 쓰는 스크립트
 !/scripts/
+!/scripts/extract-math-grade-cuts.mjs
 !/scripts/indexnow.mjs
 !/scripts/indexnow-changed.mjs
 !/scripts/wait-for-deploy.mjs

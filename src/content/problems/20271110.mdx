@@ -45,3 +45,235 @@ $$
 예요.
 
 그래서 정답은 **②**예요.
+
+## 풀이: 외접원으로 $c^2$을 먼저 구한 뒤 코사인법칙으로 $k^2$을 구하는 풀이
+
+$\overline{\mathrm{BC}}=a$, $\overline{\mathrm{CA}}=b$, $\overline{\mathrm{AB}}=c$, 외접원의 반지름의 길이를 $R$이라 하자. 사인법칙에 의하여
+
+$$
+a:b=\sin A:\sin B=3:4
+$$
+
+이므로 양수 $k$에 대하여 $a=3k$, $b=4k$로 놓아요.
+
+$\pi R^2=17\pi$에서 $R^2=17$이고, $\cos C=\frac{1}{3}$에서
+
+$$
+\sin^2 C=1-\cos^2 C=1-\frac{1}{9}=\frac{8}{9}
+$$
+
+이에요. 사인법칙 $c=2R\sin C$의 양변을 제곱하면
+
+$$
+c^2=4R^2\sin^2 C=4\times17\times\frac{8}{9}=\frac{544}{9}
+$$
+
+이에요.
+
+한편 코사인법칙에 의하여
+
+$$
+c^2=(3k)^2+(4k)^2-2(3k)(4k)\cdot\frac{1}{3}=17k^2
+$$
+
+이에요. 두 식을 연립하면
+
+$$
+17k^2=\frac{4\times17\times8}{9} \implies k^2=\frac{32}{9} \implies k=\frac{4\sqrt{2}}{3}\quad(k>0)
+$$
+
+이에요. 따라서
+
+$$
+\overline{\mathrm{BC}}=3k=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 세 변의 비에서 $\sin A$를 직접 구한 뒤 사인법칙을 적용하는 풀이
+
+$a:b=\sin A:\sin B=3:4$이므로 양수 $k$에 대하여 $a=3k$, $b=4k$로 놓으면 코사인법칙에 의하여
+
+$$
+c^2=(3k)^2+(4k)^2-2(3k)(4k)\cdot\frac{1}{3}=17k^2 \implies c=\sqrt{17}\,k
+$$
+
+이에요. 즉 세 변의 길이의 비는
+
+$$
+a:b:c=3:4:\sqrt{17}
+$$
+
+이에요.
+
+사인법칙에 의하여 $\sin A:\sin C=a:c=3:\sqrt{17}$이고, $0<C<\pi$에서
+
+$$
+\sin C=\sqrt{1-\frac{1}{9}}=\frac{2\sqrt{2}}{3}
+$$
+
+이므로
+
+$$
+\sin A=\frac{3}{\sqrt{17}}\sin C=\frac{3}{\sqrt{17}}\cdot\frac{2\sqrt{2}}{3}=\frac{2\sqrt{2}}{\sqrt{17}}
+$$
+
+이에요. 외접원의 넓이가 $17\pi$이므로 반지름의 길이는 $R=\sqrt{17}$이에요. 사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}}=a=2R\sin A=2\sqrt{17}\cdot\frac{2\sqrt{2}}{\sqrt{17}}=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 삼각형의 넓이 공식 $S=\frac{1}{2}ab\sin C=\frac{abc}{4R}$를 이용하는 풀이
+
+사인법칙에 의하여 $a:b=\sin A:\sin B=3:4$이므로 $a=3k$, $b=4k$ ($k>0$)로 놓아요. 코사인법칙에 의하여
+
+$$
+c^2=(3k)^2+(4k)^2-2(3k)(4k)\cdot\frac{1}{3}=17k^2 \implies c=\sqrt{17}\,k
+$$
+
+이에요.
+
+또한 $\pi R^2=17\pi$에서 $R=\sqrt{17}$이고, $0<C<\pi$에서
+
+$$
+\sin C=\sqrt{1-\frac{1}{9}}=\frac{2\sqrt{2}}{3}
+$$
+
+이에요. 삼각형 $\mathrm{ABC}$의 넓이 $S$를 두 가지 공식으로 나타내어 같다고 놓으면
+
+$$
+\frac{1}{2}ab\sin C=\frac{abc}{4R}
+$$
+
+$$
+\frac{1}{2}(3k)(4k)\cdot\frac{2\sqrt{2}}{3}=\frac{(3k)(4k)(\sqrt{17}\,k)}{4\sqrt{17}}
+$$
+
+이에요. 양변에서 $(3k)(4k)$와 $\sqrt{17}$을 약분하면
+
+$$
+\frac{\sqrt{2}}{3}=\frac{k}{4} \implies k=\frac{4\sqrt{2}}{3}
+$$
+
+이에요. 따라서
+
+$$
+\overline{\mathrm{BC}}=a=3k=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 수선의 발·원주각·닮음을 이용한 초등기하 풀이
+
+점 $\mathrm{C}$에서 직선 $\mathrm{AB}$에 내린 수선의 발을 $\mathrm{H}$라 하면, 각 $A$, $B$의 크기와 관계없이
+
+$$
+\sin A=\frac{\overline{\mathrm{CH}}}{\overline{\mathrm{AC}}},\qquad \sin B=\frac{\overline{\mathrm{CH}}}{\overline{\mathrm{BC}}}
+$$
+
+이므로
+
+$$
+\frac{\overline{\mathrm{BC}}}{\overline{\mathrm{AC}}}=\frac{\sin A}{\sin B}=\frac{3}{4}
+$$
+
+이에요. 양수 $k$에 대하여 $\overline{\mathrm{BC}}=3k$, $\overline{\mathrm{AC}}=4k$로 놓아요.
+
+점 $\mathrm{B}$에서 직선 $\mathrm{AC}$에 내린 수선의 발을 $\mathrm{K}$라 하자. $\cos C=\frac{1}{3}>0$이므로 $\angle C$는 예각이고, 직각삼각형 $\mathrm{BCK}$에서
+
+$$
+\overline{\mathrm{CK}}=\overline{\mathrm{BC}}\cos C=3k\cdot\frac{1}{3}=k
+$$
+
+$$
+\overline{\mathrm{BK}}=\sqrt{(3k)^2-k^2}=2\sqrt{2}\,k
+$$
+
+이에요. $\overline{\mathrm{CK}}=k<4k=\overline{\mathrm{AC}}$이므로 점 $\mathrm{K}$는 선분 $\mathrm{AC}$ 위에 있고 $\overline{\mathrm{AK}}=4k-k=3k$이에요.
+
+직각삼각형 $\mathrm{ABK}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{AB}}=\sqrt{(3k)^2+(2\sqrt{2}\,k)^2}=\sqrt{17}\,k
+$$
+
+이에요. 세 변의 길이 $3k<4k<\sqrt{17}\,k$에서 가장 긴 변은 $\overline{\mathrm{AB}}$이므로 가장 큰 각은 $\angle C$이에요. $\angle C$가 예각이므로 삼각형 $\mathrm{ABC}$는 예각삼각형이에요.
+
+외접원의 반지름 $R=\sqrt{17}$ ($\pi R^2=17\pi$)에 대하여 지름 $\mathrm{AD}$를 그으면 $\overline{\mathrm{AD}}=2R=2\sqrt{17}$, $\angle\mathrm{ABD}=90^\circ$이고, 예각삼각형의 외심은 삼각형 내부에 있으므로 두 점 $\mathrm{C}$, $\mathrm{D}$는 직선 $\mathrm{AB}$에 대하여 같은 쪽에 있어요. 따라서 호 $\mathrm{AB}$에 대한 원주각의 성질에 의하여
+
+$$
+\angle\mathrm{ADB}=\angle C=\angle\mathrm{BCK}
+$$
+
+이에요. $\triangle\mathrm{ABD}\sim\triangle\mathrm{BKC}$ ($\mathrm{AA}$ 닮음)이므로
+
+$$
+\frac{\overline{\mathrm{AB}}}{\overline{\mathrm{AD}}}=\frac{\overline{\mathrm{BK}}}{\overline{\mathrm{BC}}} \implies \frac{\sqrt{17}\,k}{2\sqrt{17}}=\frac{2\sqrt{2}\,k}{3k}
+$$
+
+$$
+\frac{k}{2}=\frac{2\sqrt{2}}{3} \implies k=\frac{4\sqrt{2}}{3}
+$$
+
+이에요. 따라서
+
+$$
+\overline{\mathrm{BC}}=3k=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 좌표평면과 외심의 좌표를 이용하는 풀이
+
+점 $\mathrm{C}$에서 직선 $\mathrm{AB}$에 내린 수선의 길이를 이용한 변의 비로부터 $\overline{\mathrm{BC}}=3k$, $\overline{\mathrm{AC}}=4k$ ($k>0$)로 놓아요. $\cos C=\frac{1}{3}$이고 $0<C<\pi$이므로
+
+$$
+\sin C=\frac{2\sqrt{2}}{3}
+$$
+
+이에요. 좌표평면 위에 $\mathrm{C}(0,0)$, $\mathrm{A}(4k,0)$을 놓고 점 $\mathrm{B}$를 제1사분면에 놓으면
+
+$$
+\mathrm{B}\!\left(3k\cdot\frac{1}{3},\;3k\cdot\frac{2\sqrt{2}}{3}\right)=(k,\,2\sqrt{2}\,k)
+$$
+
+이에요. 삼각형 $\mathrm{ABC}$의 외심을 $\mathrm{O}(x_0,y_0)$이라 하자. $\overline{\mathrm{OC}}=\overline{\mathrm{OA}}$에서 $x_0=2k$이에요. $\overline{\mathrm{OC}}^2=\overline{\mathrm{OB}}^2$에서
+
+$$
+(2k)^2+y_0^2=(k-2k)^2+(2\sqrt{2}\,k-y_0)^2
+$$
+
+$$
+4k^2=k^2+8k^2-4\sqrt{2}\,k\,y_0
+$$
+
+$$
+4\sqrt{2}\,k\,y_0=5k^2 \implies y_0=\frac{5k}{4\sqrt{2}}
+$$
+
+이에요. 외접원의 넓이가 $17\pi$이므로 $R^2=\overline{\mathrm{OC}}^2=17$이에요.
+
+$$
+(2k)^2+\left(\frac{5k}{4\sqrt{2}}\right)^2=17
+$$
+
+$$
+4k^2+\frac{25k^2}{32}=17 \implies \frac{153}{32}k^2=17
+$$
+
+이에요. $153=9\times17$이므로 양변을 $17$로 나누면
+
+$$
+\frac{9}{32}k^2=1 \implies k^2=\frac{32}{9} \implies k=\frac{4\sqrt{2}}{3}\quad(k>0)
+$$
+
+이에요. 따라서
+
+$$
+\overline{\mathrm{BC}}=3k=4\sqrt{2}
+$$
+
+이에요. 따라서 정답은 **②**예요.

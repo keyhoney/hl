@@ -231,77 +231,112 @@ const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
         <MdxContent content={problem.problemBody} class="mdx-body" />
       </div>
 
-      {/* Choices (객관식) */}
+      {/* Choices + Answer Check (객관식) */}
       {problem.choices.length > 0 && (
-        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-          <div class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">보기</div>
+        <div
+          class="space-y-2 rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+          data-answer-check
+          data-answer-type="mcq"
+          data-answer-index={problem.answerIndex ?? ''}
+        >
+          <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">보기</span>
+            <span class="text-xs font-medium text-slate-400">보기를 선택하면 정답 여부를 확인할 수 있습니다.</span>
+          </div>
           <ol class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {problem.choices.map((choice, index) => {
               const labels = ['①', '②', '③', '④', '⑤'];
               return (
-                <li class="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm leading-relaxed text-slate-800 sm:text-[15px]">
-                  <span class="shrink-0 font-bold text-slate-500">
-                    {labels[index]}
-                  </span>
-                  <span class="flex-1">
-                    <MdxContent content={choice} inline />
-                  </span>
+                <li>
+                  <button
+                    type="button"
+                    data-answer-choice={index + 1}
+                    class="answer-choice flex w-full items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-left text-sm leading-relaxed text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 sm:text-[15px]"
+                  >
+                    <span class="shrink-0 font-bold text-slate-500" data-choice-label>
+                      {labels[index]}
+                    </span>
+                    <span class="flex-1">
+                      <MdxContent content={choice} inline />
+                    </span>
+                  </button>
                 </li>
               );
             })}
           </ol>
+          <p
+            data-answer-feedback
+            data-result=""
+            role="status"
+            aria-live="polite"
+            class="answer-feedback mt-3 hidden rounded-lg border px-3 py-2 text-sm font-bold"
+          ></p>
         </div>
       )}
 
-      {/* Spoiler-free Answer Reveal */}
-      {problem.answer && (
-        <details class="group rounded-xl border border-emerald-200 bg-emerald-50/60">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold text-emerald-900 select-none">
-            <span class="inline-flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-              정답 확인하기
-            </span>
-            <span class="text-xs font-semibold text-emerald-700 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-          </summary>
-          <div class="border-t border-emerald-200/70 bg-white px-4 py-3 rounded-b-xl flex items-baseline gap-2">
-            <span class="text-xs font-bold text-slate-500">정답</span>
-            <strong class="text-lg font-extrabold text-emerald-700">{problem.answer}</strong>
-          </div>
-        </details>
+      {/* Answer Input (주관식) */}
+      {problem.answerType === 'short' && (
+        <div
+          class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+          data-answer-check
+          data-answer-type="short"
+          data-answer-value={problem.answerValue}
+        >
+          <div class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">답안 제출</div>
+          <form data-answer-form class="flex flex-col gap-2 sm:flex-row sm:items-center" novalidate>
+            <label for="short-answer-input" class="sr-only">답안</label>
+            <input
+              id="short-answer-input"
+              name="answer"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autocomplete="off"
+              placeholder="0 ~ 999 사이의 정수"
+              data-answer-input
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 sm:w-60"
+            />
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              답안 제출
+            </button>
+          </form>
+          <p class="mt-2 text-xs text-slate-500">
+            0에서 999 사이의 정수를 입력한 뒤 답안 제출 버튼을 눌러 주세요.
+          </p>
+          <p
+            data-answer-feedback
+            data-result=""
+            role="status"
+            aria-live="polite"
+            class="answer-feedback mt-3 hidden rounded-lg border px-3 py-2 text-sm font-bold"
+          ></p>
+        </div>
       )}
     </header>
 
-    {/* Solutions Section — 접이식 해법 + 유형별 색상 + TOC */}
+    {/* Solutions Section — 항상 펼쳐진 해설 + 유형별 색상 + TOC */}
     {orderedSolutions.length > 0 && (
       <section class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-start">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900 sm:text-2xl">
-              풀이 {problem.solutions.length}개
-            </h2>
-            <p class="mt-0.5 text-xs text-slate-500">
-              접근 방식별 장단점을 비교하고 최적의 시험장 전략을 수립하세요.
-            </p>
-            <div class="mt-2 flex flex-wrap items-center gap-1.5">
-              {typeSummary.map((item) => {
-                const style = getSolutionBadgeStyle(item.type);
-                return (
-                  <span class:list={['inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold', style.bg, style.text, style.border]}>
-                    <span class:list={['h-1.5 w-1.5 rounded-full', item.dotColor]} aria-hidden="true"></span>
-                    {item.shortLabel} {item.count}가지
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-
-          <div class="flex shrink-0 items-center gap-1.5">
-            <button type="button" data-toggle-group="solutions" data-action="open" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">
-              풀이 모두 펼치기
-            </button>
-            <button type="button" data-toggle-group="solutions" data-action="close" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50">
-              모두 접기
-            </button>
+        <div class="border-b border-slate-200 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 sm:text-2xl">
+            해설 {problem.solutions.length}개
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            접근 방식별 장단점을 비교하고 최적의 시험장 전략을 수립하세요.
+          </p>
+          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+            {typeSummary.map((item) => {
+              const style = getSolutionBadgeStyle(item.type);
+              return (
+                <span class:list={['inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold', style.bg, style.text, style.border]}>
+                  <span class:list={['h-1.5 w-1.5 rounded-full', item.dotColor]} aria-hidden="true"></span>
+                  {item.shortLabel} {item.count}가지
+                </span>
+              );
+            })}
           </div>
         </div>
 
@@ -315,7 +350,6 @@ const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
               return (
                 <a
                   href={`#sol-${index + 1}`}
-                  data-sol-jump={`sol-${index + 1}`}
                   class:list={[
                     'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors hover:shadow-xs',
                     badgeStyle.bg,
@@ -337,12 +371,11 @@ const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
             const badgeStyle = getSolutionBadgeStyle(type);
             const customTitle = formatCustomTitle(sol.title, displayLabel);
             return (
-              <details
+              <section
                 id={`sol-${index + 1}`}
-                data-group="solutions"
-                class="group scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white"
+                class="scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white"
               >
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 bg-slate-50 p-4 select-none hover:bg-slate-100/80">
+                <div class="flex items-center justify-between gap-3 bg-slate-50 p-4">
                   <div class="flex min-w-0 flex-wrap items-center gap-2">
                     <span class:list={['inline-flex shrink-0 items-center gap-1.5 rounded border px-2.5 py-0.5 text-xs font-extrabold', badgeStyle.bg, badgeStyle.text, badgeStyle.border]}>
                       <span class:list={['h-1.5 w-1.5 rounded-full', dotColor]} aria-hidden="true"></span>
@@ -354,17 +387,12 @@ const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
                       </span>
                     )}
                   </div>
-                  <span class="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-slate-500">
-                    <span class="group-open:hidden">풀이 보기</span>
-                    <span class="hidden group-open:inline">접기</span>
-                    <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-                  </span>
-                </summary>
+                </div>
 
                 <article class="mdx-body border-t border-slate-200/80 p-5 sm:p-6">
                   <MdxContent content={sol.content} />
                 </article>
-              </details>
+              </section>
             );
           })}
         </div>
@@ -555,27 +583,71 @@ const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
   if (root) {
     const problemId = root.dataset.problemId ?? '';
 
-    // 전체 펼치기 / 접기 버튼
-    root.querySelectorAll<HTMLButtonElement>('[data-toggle-group]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const group = btn.dataset.toggleGroup;
-        const open = btn.dataset.action === 'open';
-        if (!group) return;
-        root.querySelectorAll<HTMLDetailsElement>(`details[data-group="${group}"]`).forEach((el) => {
-          el.open = open;
-        });
-      });
-    });
+    // 답안 확인 (객관식: 보기 선택, 주관식: 0~999 정수 입력 후 제출)
+    const answerCheck = root.querySelector<HTMLElement>('[data-answer-check]');
+    if (answerCheck) {
+      const feedback = answerCheck.querySelector<HTMLElement>('[data-answer-feedback]');
+      const showFeedback = (result: 'correct' | 'wrong' | 'invalid', message: string) => {
+        if (!feedback) return;
+        feedback.hidden = false;
+        feedback.dataset.result = result;
+        feedback.textContent = message;
+      };
+      const clearFeedback = () => {
+        if (!feedback) return;
+        feedback.hidden = true;
+        feedback.dataset.result = '';
+        feedback.textContent = '';
+      };
 
-    // 풀이 빠른 이동 클릭 시 해당 <details> 자동 펼치기
-    root.querySelectorAll<HTMLAnchorElement>('[data-sol-jump]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const targetId = link.dataset.solJump;
-        if (!targetId) return;
-        const target = document.getElementById(targetId);
-        if (target instanceof HTMLDetailsElement) target.open = true;
-      });
-    });
+      if (answerCheck.dataset.answerType === 'mcq') {
+        const correctIndex = Number(answerCheck.dataset.answerIndex);
+        const choiceButtons = Array.from(
+          answerCheck.querySelectorAll<HTMLButtonElement>('[data-answer-choice]')
+        );
+        choiceButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const selected = Number(btn.dataset.answerChoice);
+            const isCorrect = selected === correctIndex;
+            choiceButtons.forEach((choiceBtn) => {
+              if (choiceBtn === btn) {
+                choiceBtn.dataset.state = isCorrect ? 'correct' : 'wrong';
+              } else {
+                delete choiceBtn.dataset.state;
+              }
+            });
+            if (isCorrect) {
+              showFeedback('correct', '정답입니다!');
+            } else {
+              showFeedback('wrong', '오답입니다. 다시 선택해 보세요.');
+            }
+          });
+        });
+      } else if (answerCheck.dataset.answerType === 'short') {
+        const form = answerCheck.querySelector<HTMLFormElement>('[data-answer-form]');
+        const input = answerCheck.querySelector<HTMLInputElement>('[data-answer-input]');
+        const correctValue = Number(answerCheck.dataset.answerValue);
+        form?.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const raw = input?.value.trim() ?? '';
+          if (!/^\d+$/.test(raw)) {
+            showFeedback('invalid', '0에서 999 사이의 정수를 입력해 주세요.');
+            return;
+          }
+          const value = Number(raw);
+          if (!Number.isInteger(value) || value < 0 || value > 999) {
+            showFeedback('invalid', '0에서 999 사이의 정수를 입력해 주세요.');
+            return;
+          }
+          if (value === correctValue) {
+            showFeedback('correct', '정답입니다!');
+          } else {
+            showFeedback('wrong', '오답입니다. 다시 풀어보세요.');
+          }
+        });
+        input?.addEventListener('input', clearFeedback);
+      }
+    }
 
     // 링크 복사
     const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-link]');
@@ -654,5 +726,37 @@ const formatCustomTitle = (rawTitle: string, displayLabel: string) => {
   .lightbox-dialog::backdrop {
     background: rgb(15 23 42 / 0.8);
     backdrop-filter: blur(2px);
+  }
+
+  .answer-choice[data-state="correct"],
+  .answer-choice[data-state="correct"]:hover {
+    border-color: #10b981;
+    background-color: #ecfdf5;
+    color: #065f46;
+  }
+
+  .answer-choice[data-state="wrong"],
+  .answer-choice[data-state="wrong"]:hover {
+    border-color: #f43f5e;
+    background-color: #fff1f2;
+    color: #9f1239;
+  }
+
+  .answer-choice[data-state="correct"] [data-choice-label],
+  .answer-choice[data-state="wrong"] [data-choice-label] {
+    color: inherit;
+  }
+
+  .answer-feedback[data-result="correct"] {
+    border-color: #a7f3d0;
+    background-color: #ecfdf5;
+    color: #065f46;
+  }
+
+  .answer-feedback[data-result="wrong"],
+  .answer-feedback[data-result="invalid"] {
+    border-color: #fecdd3;
+    background-color: #fff1f2;
+    color: #be123c;
   }
 </style>
