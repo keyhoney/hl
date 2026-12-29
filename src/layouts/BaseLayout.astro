@@ -51,7 +51,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#1e1b4b" />
+    <meta name="theme-color" content="#172949" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link
@@ -133,7 +133,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
         <Footer />
       </div>
     ) : (
-      <div class="min-h-screen flex flex-col bg-[#f6f7f9] text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-950">
+      <div class="min-h-screen flex flex-col bg-app text-primary antialiased selection:bg-primary-100 selection:text-primary-900">
         <a
           href="#main-content"
           class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-900 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-hidden"
@@ -141,7 +141,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
           본문으로 건너뛰기
         </a>
         <Header currentPath={currentPath} />
-        <main id="main-content" class="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <main id="main-content" class="site-main grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
           <slot />
         </main>
         <Footer />

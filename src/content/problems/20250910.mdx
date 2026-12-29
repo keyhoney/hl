@@ -1,89 +1,210 @@
-## 문제
-$\angle A>\frac{\pi}{2}$인 삼각형 $ABC$의 꼭짓점 $A$에서 선분 $BC$에 내린 수선의 발을 $H$라 하자.
-
-$\overline{AB} : \overline{AC} = \sqrt{2} : 1$, $\overline{AH} = 2$
-
-이고, 삼각형 $ABC$의 외접원의 넓이가 $50\pi$일 때, 선분 $BH$의 길이는? \[4점\]
-
-① $6$ ② $\frac{25}{4}$ ③ $\frac{13}{2}$
-
-④ $\frac{27}{4}$ ⑤ $7$
-
-![](/images/docx2mdx/250910-20260604-140024/media/image1.webp)
-
-
-## 풀이
-외접원의 넓이가 $50\pi$이므로 반지름 $R$에 대해
-
-
-
+## 문제
+
+$\angle A>\frac{\pi}{2}$인 삼각형 $ABC$의 꼭짓점 $A$에서 선분 $BC$에 내린 수선의 발을 $H$라 하자.
+
+$\overline{AB} : \overline{AC} = \sqrt{2} : 1$, $\overline{AH} = 2$
+
+이고, 삼각형 $ABC$의 외접원의 넓이가 $50\pi$일 때, 선분 $BH$의 길이는? \[4점\]
+
+① $6$ ② $\frac{25}{4}$ ③ $\frac{13}{2}$
+
+④ $\frac{27}{4}$ ⑤ $7$
+
+![](/images/docx2mdx/250910-20260604-140024/media/image1.webp)
+
+
+## 풀이
+
+외접원의 넓이가 $50\pi$이므로 반지름 $R$에 대해
+
 $$
-\pi R^{2}=50\pi
-\quad\Rightarrow\quad
+\pi R^{2}=50\pi
+\quad\Rightarrow\quad
 R=5\sqrt{2}
-$$
-
-
-
-$\overline{AB}:\overline{AC}=\sqrt{2}:1$이므로 $\overline{AB}=\sqrt{2}k$, $\overline{AC}=k$($k>0$)로 둡니다.
-
-
-
-![](/images/docx2mdx/250910-20260604-140024/media/image1.webp)
-
-
-
-$\angle ABC=\alpha$라 하면 삼각형 $ABC$에서 사인법칙에 의해
-
-
-
 $$
-\frac{\overline{AC}}{\sin\alpha}=2R
-\quad\Rightarrow\quad
-\frac{k}{\sin\alpha}=10\sqrt{2}
-\quad\Rightarrow\quad
-\sin\alpha=\frac{k}{10\sqrt{2}}
-\quad\cdots\cdots\text{㉠}
-$$
-
-
-
-$H$는 $BC$ 위의 수선의 발이므로 $\angle AHB=90^{\circ}$인 직각삼각형 $ABH$에서
-
-
-
+
+이고 $2R=10\sqrt{2}$예요.
+
+$\overline{AB}:\overline{AC}=\sqrt{2}:1$이므로 $\overline{AB}=\sqrt{2}k$, $\overline{AC}=k$($k>0$)로 둡니다. $\angle A>\dfrac{\pi}{2}$이므로 $\angle B$와 $\angle C$는 예각이고, 수선의 발 $H$는 선분 $BC$ 위에 있어요.
+
+$\angle ABC=\alpha$라 하면 직각삼각형 $ABH$에서
+
 $$
-\sin\alpha=\sin(\angle ABC)=\frac{\overline{AH}}{\overline{AB}}=\frac{2}{\sqrt{2}k}
-\quad\cdots\cdots\text{㉡}
-$$
-
-
-
-㉠, ㉡을 연립하면
-
-
-
+\sin\alpha=\frac{\overline{AH}}{\overline{AB}}=\frac{2}{\sqrt{2}k}
+\qquad\cdots\cdots\text{㉠}
 $$
-\frac{k}{10\sqrt{2}}=\frac{2}{\sqrt{2}k}
-\quad\Rightarrow\quad
+
+이에요. 한편 삼각형 $ABC$에서 사인법칙에 의해
+
+$$
+\frac{\overline{AC}}{\sin\alpha}=2R
+\quad\Rightarrow\quad
+\frac{k}{\sin\alpha}=10\sqrt{2}
+\quad\Rightarrow\quad
+\sin\alpha=\frac{k}{10\sqrt{2}}
+\qquad\cdots\cdots\text{㉡}
+$$
+
+이에요. ㉠, ㉡을 연립하면
+
+$$
+\frac{k}{10\sqrt{2}}=\frac{2}{\sqrt{2}k}
+\quad\Rightarrow\quad
 k^{2}=20
-$$
-
-
-
-직각삼각형 $ABH$에서 피타고라스 정리에 의해
-
-
-
 $$
-\overline{BH}
-=\sqrt{\overline{AB}^{2}-\overline{AH}^{2}}
-=\sqrt{2k^{2}-4}
-=\sqrt{40-4}
-=\sqrt{36}
-=6
-$$
-
-
-
+
+이에요. 직각삼각형 $ABH$에서 피타고라스 정리에 의해
+
+$$
+\begin{aligned}
+\overline{BH}
+&=\sqrt{\overline{AB}^{2}-\overline{AH}^{2}} \\
+&=\sqrt{2k^{2}-4} \\
+&=\sqrt{40-4} \\
+&=\sqrt{36}=6
+\end{aligned}
+$$
+
+이에요.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 사인법칙과 직각삼각형의 삼각비 이용하기
+
+삼각형 $\mathrm{ABC}$의 외접원의 반지름의 길이를 $R$라 하면 외접원의 넓이가 $50\pi$이므로
+
+$$
+\pi R^2 = 50\pi \implies R = 5\sqrt{2}, \quad 2R = 10\sqrt{2}
+$$
+
+이다.
+
+$\overline{\mathrm{AB}} : \overline{\mathrm{AC}} = \sqrt{2} : 1$이므로 $\overline{\mathrm{AC}} = k$, $\overline{\mathrm{AB}} = \sqrt{2}k$ ($k > 0$)라 하자. $\angle \mathrm{A} > \frac{\pi}{2}$이므로 $\angle \mathrm{B}$는 예각이고, 점 $\mathrm{H}$는 선분 $\mathrm{BC}$ 위에 있다.
+
+직각삼각형 $\mathrm{ABH}$에서
+
+$$
+\sin B = \frac{\overline{\mathrm{AH}}}{\overline{\mathrm{AB}}} = \frac{2}{\sqrt{2}k} = \frac{\sqrt{2}}{k}
+$$
+
+이다. 삼각형 $\mathrm{ABC}$에서 사인법칙에 의하여
+
+$$
+\frac{\overline{\mathrm{AC}}}{\sin B} = 2R \implies \frac{k}{\frac{\sqrt{2}}{k}} = 10\sqrt{2}
+$$
+
+$$
+\frac{k^2}{\sqrt{2}} = 10\sqrt{2} \implies k^2 = 20 \implies k = 2\sqrt{5}
+$$
+
+이다. 따라서 $\overline{\mathrm{AB}} = \sqrt{2}k = 2\sqrt{10}$이고, 직각삼각형 $\mathrm{ABH}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{BH}} = \sqrt{\overline{\mathrm{AB}}^2 - \overline{\mathrm{AH}}^2} = \sqrt{(2\sqrt{10})^2 - 2^2} = \sqrt{40 - 4} = 6
+$$
+
+이다.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 외접원의 반지름을 포함한 삼각형의 넓이 공식 이용하기
+
+외접원의 반지름의 길이 $R$에 대하여 $\pi R^2 = 50\pi$이므로 $R = 5\sqrt{2}$이다. 삼각형 $\mathrm{ABC}$의 넓이 $S$를 두 가지 방법으로 나타내면
+
+$$
+S = \frac{1}{2} \cdot \overline{\mathrm{BC}} \cdot \overline{\mathrm{AH}} = \frac{1}{2} \cdot \overline{\mathrm{BC}} \cdot 2 = \overline{\mathrm{BC}}
+$$
+
+$$
+S = \frac{\overline{\mathrm{AB}} \cdot \overline{\mathrm{AC}} \cdot \overline{\mathrm{BC}}}{4R}
+$$
+
+이다. 두 식이 같으므로 양변을 $\overline{\mathrm{BC}}$ ($\overline{\mathrm{BC}} > 0$)로 나누면
+
+$$
+\overline{\mathrm{AB}} \cdot \overline{\mathrm{AC}} = 4R = 20\sqrt{2}
+$$
+
+이다. $\overline{\mathrm{AC}} = k$, $\overline{\mathrm{AB}} = \sqrt{2}k$ ($k > 0$)를 대입하면
+
+$$
+\sqrt{2}k^2 = 20\sqrt{2} \implies k^2 = 20
+$$
+
+이다. 따라서 $\overline{\mathrm{AB}}^2 = 2k^2 = 40$이고, 직각삼각형 $\mathrm{ABH}$에서
+
+$$
+\overline{\mathrm{BH}} = \sqrt{\overline{\mathrm{AB}}^2 - \overline{\mathrm{AH}}^2} = \sqrt{40 - 4} = 6
+$$
+
+이다.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 사인법칙과 끼인각을 이용한 넓이 비교
+
+외접원의 반지름의 길이를 $R$라 하면 $\pi R^2 = 50\pi$에서 $2R = 10\sqrt{2}$이다. $\angle \mathrm{A} = \theta$라 하면 삼각형 $\mathrm{ABC}$에서 사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}} = 2R\sin\theta = 10\sqrt{2}\sin\theta
+$$
+
+이다. 삼각형 $\mathrm{ABC}$의 넓이를 밑변과 높이로 나타내면
+
+$$
+\triangle \mathrm{ABC} = \frac{1}{2} \cdot \overline{\mathrm{AH}} \cdot \overline{\mathrm{BC}} = \frac{1}{2} \cdot 2 \cdot 10\sqrt{2}\sin\theta = 10\sqrt{2}\sin\theta
+$$
+
+이다. 한편 $\overline{\mathrm{AC}} = k$, $\overline{\mathrm{AB}} = \sqrt{2}k$ ($k > 0$)라 두고 두 변과 끼인각 $\theta$로 넓이를 나타내면
+
+$$
+\triangle \mathrm{ABC} = \frac{1}{2} \cdot \overline{\mathrm{AB}} \cdot \overline{\mathrm{AC}} \cdot \sin\theta = \frac{\sqrt{2}}{2}k^2\sin\theta
+$$
+
+이다. 두 식을 같다고 놓고 양변을 $\sin\theta$ ($\sin\theta > 0$)로 나누면
+
+$$
+\frac{\sqrt{2}}{2}k^2 = 10\sqrt{2} \implies k^2 = 20
+$$
+
+이다. 그러므로 $\overline{\mathrm{AB}}^2 = 2k^2 = 40$이며, 직각삼각형 $\mathrm{ABH}$에서
+
+$$
+\overline{\mathrm{BH}} = \sqrt{\overline{\mathrm{AB}}^2 - \overline{\mathrm{AH}}^2} = \sqrt{40 - 4} = 6
+$$
+
+이다.
+
+따라서 정답은 **①**예요.
+
+## 풀이: 외접원의 지름과 원주각·닮음을 이용한 기하적 풀이
+
+외접원의 반지름의 길이 $R$에 대하여 $\pi R^2 = 50\pi$이므로 외접원의 지름의 길이는 $2R = 10\sqrt{2}$이다. 꼭짓점 $\mathrm{A}$를 지나는 외접원의 지름을 $\overline{\mathrm{AD}}$라 하고 점 $\mathrm{B}$와 $\mathrm{D}$를 연결하자.
+
+$\overline{\mathrm{AD}}$가 지름이므로 $\angle \mathrm{ABD} = \frac{\pi}{2}$이고, $\angle \mathrm{A} > \frac{\pi}{2}$에서 $\angle \mathrm{C}$가 예각이므로 두 점 $\mathrm{C}$, $\mathrm{D}$는 직선 $\mathrm{AB}$에 대하여 같은 쪽에 있다. 따라서 호 $\mathrm{AB}$에 대한 원주각의 성질에 의하여 $\angle \mathrm{ACB} = \angle \mathrm{ADB}$이다.
+
+두 직각삼각형 $\triangle \mathrm{AHC}$와 $\triangle \mathrm{ABD}$에서 $\angle \mathrm{AHC} = \angle \mathrm{ABD} = \frac{\pi}{2}$, $\angle \mathrm{ACH} = \angle \mathrm{ADB}$이므로
+
+$$
+\triangle \mathrm{AHC} \sim \triangle \mathrm{ABD} \quad (\mathrm{AA}\text{ 닮음})
+$$
+
+이다. 대응변의 비가 같으므로
+
+$$
+\overline{\mathrm{AH}} : \overline{\mathrm{AC}} = \overline{\mathrm{AB}} : \overline{\mathrm{AD}}
+$$
+
+$$
+\overline{\mathrm{AB}} \cdot \overline{\mathrm{AC}} = \overline{\mathrm{AH}} \cdot \overline{\mathrm{AD}} = 2 \cdot 10\sqrt{2} = 20\sqrt{2}
+$$
+
+이다. $\overline{\mathrm{AC}} = k$, $\overline{\mathrm{AB}} = \sqrt{2}k$ ($k > 0$)를 대입하면 $\sqrt{2}k^2 = 20\sqrt{2}$이므로 $k^2 = 20$, $\overline{\mathrm{AB}}^2 = 40$이다. 직각삼각형 $\mathrm{ABH}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{BH}} = \sqrt{\overline{\mathrm{AB}}^2 - \overline{\mathrm{AH}}^2} = \sqrt{40 - 4} = 6
+$$
+
+이다.
+
 따라서 정답은 **①**예요.

@@ -17,25 +17,25 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
   description="수능·모의평가 수학 기출문항을 학년도, 시행, 과목, 단원, 개념 태그, 배점, 난이도, 다각도 해법 여부로 검색하고 비교해 보세요."
 >
   <div
-    class="space-y-6"
+    class="archive-page space-y-6"
     data-problem-list
     data-total={problems.length}
     data-page-size={PAGE}
     data-total-pages={totalPages}
   >
     {/* Page Header */}
-    <div class="border-b border-slate-200/90 pb-5">
+    <div class="page-intro border-b border-slate-200/90 pb-5">
       <p class="section-kicker mb-1.5">PROBLEM ARCHIVE</p>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
         문항 검색·목록
       </h1>
-      <p class="text-sm text-slate-500 mt-1.5">
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
         평가원 수능·모의평가 기출 {problems.length}문항을 학년도, 교육과정 분류, 배점, 해법 구성 조건으로 찾으실 수 있습니다.
       </p>
     </div>
 
     {/* Search & Filter Controls */}
-    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+    <div class="archive-filter-panel space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       {/* Search Input + Active Workbook */}
       <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div class="min-w-0 flex-1">
@@ -73,8 +73,19 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
       </div>
       <p data-workbook-target-error hidden role="alert" class="text-xs font-semibold text-rose-600"></p>
 
-      {/* Primary Curriculum Filters */}
-      <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+      <details data-filter-details open class="filter-details">
+        <summary class="filter-details-summary">
+          <span>
+            <span class="block text-sm font-bold text-slate-900">상세 필터</span>
+            <span class="mt-0.5 block text-xs font-medium text-slate-500">학년도 · 과목 · 단원 · 난이도 · 문항 유형</span>
+          </span>
+          <svg class="filter-details-chevron h-4 w-4 shrink-0 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+          </svg>
+        </summary>
+        <div class="filter-details-content space-y-4">
+          {/* Primary Curriculum Filters */}
+          <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-4">
         <label class="block text-xs font-semibold text-slate-600">
           학년도
           <select data-filter="year" aria-label="학년도" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
@@ -123,10 +134,10 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
             <option value="">전체 개념 태그</option>
           </select>
         </label>
-      </div>
+          </div>
 
-      {/* Extended Attribute Filters */}
-      <div class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-4">
+          {/* Extended Attribute Filters */}
+          <div class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-4">
         <label class="block text-xs font-semibold text-slate-600">
           시행 구분
           <select data-filter="exam" aria-label="시행 구분" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
@@ -162,9 +173,11 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
             <option value="geometric">그래프 풀이 포함</option>
           </select>
         </label>
-      </div>
+          </div>
 
-      <p data-filter-error hidden role="alert" class="text-xs font-semibold text-rose-600"></p>
+          <p data-filter-error hidden role="alert" class="text-xs font-semibold text-rose-600"></p>
+        </div>
+      </details>
 
       {/* Active Filter Chips & Reset Bar */}
       <div data-reset-bar hidden class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
@@ -176,7 +189,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
     </div>
 
     {/* Results Header + Filtered Bulk Add + Sort */}
-    <div class="flex flex-wrap items-center justify-between gap-3 px-1 text-xs font-medium text-slate-600">
+    <div class="archive-results-bar flex flex-wrap items-center justify-between gap-3 border-y border-border-default py-3 text-xs font-medium text-secondary">
       <div class="flex flex-wrap items-center gap-2">
         <span>
           검색 결과: <strong class="font-bold text-indigo-600" data-result-count>{problems.length}</strong>개 문항
@@ -209,7 +222,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
 
     {/* Problem Cards Grid — initial HTML contains only the first page. */}
     <div
-      class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+      class="archive-grid grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
       data-problem-grid
       aria-busy="false"
     >
@@ -219,7 +232,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
     </div>
 
     {/* Empty State */}
-    <div data-empty-state hidden class="space-y-4 rounded-2xl border border-slate-200 bg-white p-12 text-center">
+    <div data-empty-state hidden class="archive-empty-state space-y-4 rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm sm:p-12">
       <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -265,6 +278,11 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
   const root = document.querySelector<HTMLElement>('[data-problem-list]');
 
   if (root) {
+    const filterDetails = root.querySelector<HTMLDetailsElement>('[data-filter-details]');
+    if (filterDetails && window.matchMedia('(max-width: 639px)').matches) {
+      filterDetails.open = false;
+    }
+
     const PAGE = Number(root.dataset.pageSize ?? '12') || 12;
     const TOTAL = Number(root.dataset.total ?? '0') || 0;
     const TOTAL_PAGES_ALL = Math.max(1, Number(root.dataset.totalPages ?? '1') || 1);

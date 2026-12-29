@@ -21,22 +21,22 @@ interface Accent {
 
 const ACCENTS: Record<Problem['subject'], Accent> = {
   대수: {
-    main: '#818cf8',
-    light: '#c7d2fe',
-    glow: '#6366f1',
-    badgeBg: '#312e81',
+    main: '#4572ba',
+    light: '#bfd1ee',
+    glow: '#355da3',
+    badgeBg: '#172949',
   },
   '미적분 I': {
-    main: '#fb7185',
-    light: '#fecdd3',
-    glow: '#f43f5e',
-    badgeBg: '#4c0519',
+    main: '#4572ba',
+    light: '#bfd1ee',
+    glow: '#355da3',
+    badgeBg: '#172949',
   },
   '확률과 통계': {
-    main: '#fbbf24',
-    light: '#fde68a',
-    glow: '#f59e0b',
-    badgeBg: '#451a03',
+    main: '#4572ba',
+    light: '#bfd1ee',
+    glow: '#355da3',
+    badgeBg: '#172949',
   },
 };
 
@@ -143,7 +143,7 @@ export function renderProblemOgSvg(problem: Problem): string {
 
   const stars = Array.from({ length: 5 }, (_, index) => {
     const filled = index < difficulty;
-    return `<polygon points="${starPoints(108 + index * 58, 772, 22, 9.5)}" fill="#fbbf24" fill-opacity="${filled ? '1' : '0.14'}"/>`;
+    return `<polygon points="${starPoints(108 + index * 58, 772, 22, 9.5)}" fill="#92b0e0" fill-opacity="${filled ? '1' : '0.14'}"/>`;
   }).join('');
 
   const difficultyBarWidth = (392 * difficulty) / 5;
@@ -152,9 +152,9 @@ export function renderProblemOgSvg(problem: Problem): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="1200" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1e1b4b"/>
-      <stop offset="0.55" stop-color="#312e81"/>
-      <stop offset="1" stop-color="#0f172a"/>
+      <stop stop-color="#172949"/>
+      <stop offset="0.55" stop-color="#213b6a"/>
+      <stop offset="1" stop-color="#0e121a"/>
     </linearGradient>
     <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1050 120) rotate(135) scale(470)" gradientUnits="userSpaceOnUse">
       <stop stop-color="${accent.glow}" stop-opacity="0.38"/>
@@ -165,8 +165,8 @@ export function renderProblemOgSvg(problem: Problem): string {
       <stop offset="1" stop-color="${accent.glow}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="tile" x1="72" y1="64" x2="136" y2="128" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#818cf8"/>
-      <stop offset="1" stop-color="#4338ca"/>
+      <stop stop-color="#6a8fd0"/>
+      <stop offset="1" stop-color="#2a4b85"/>
     </linearGradient>
     <linearGradient id="card" x1="780" y1="190" x2="1128" y2="538" gradientUnits="userSpaceOnUse">
       <stop stop-color="#ffffff" stop-opacity="0.11"/>
@@ -192,35 +192,35 @@ export function renderProblemOgSvg(problem: Problem): string {
   <rect x="114" y="80" width="7" height="32" rx="2" fill="${accent.light}"/>
   <rect x="114" y="105" width="13" height="7" rx="2" fill="${accent.light}"/>
   <text x="152" y="110" font-family="${FONT}" font-size="34" font-weight="800" letter-spacing="-1">
-    <tspan fill="#a5b4fc">How</tspan><tspan fill="#ffffff">Learn</tspan>
+    <tspan fill="#bfd1ee">How</tspan><tspan fill="#ffffff">Learn</tspan>
   </text>
 
   <g font-family="${FONT}" font-size="17" font-weight="700">
     <rect x="928" y="76" width="200" height="40" rx="20" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="1028" y="102" text-anchor="middle" fill="#c7d2fe">KICE 기출</text>
+    <text x="1028" y="102" text-anchor="middle" fill="#bfd1ee">KICE 기출</text>
   </g>
 
   <!-- 문항 정보 -->
   <text x="72" y="212" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="3" fill="${accent.light}">문항 정보</text>
-  <text x="72" y="264" font-family="${FONT}" font-size="36" font-weight="700" letter-spacing="-0.5" fill="#c7d2fe">${exam}</text>
+  <text x="72" y="264" font-family="${FONT}" font-size="36" font-weight="700" letter-spacing="-0.5" fill="#bfd1ee">${exam}</text>
   <text x="72" y="396" font-family="${FONT}" font-size="112" font-weight="800" letter-spacing="-4" fill="#ffffff">${title}</text>
 
   <g font-family="${FONT}" font-size="17" font-weight="700">
     <rect x="72" y="424" width="${subjectWidth}" height="44" rx="22" fill="${accent.main}" fill-opacity="0.18" stroke="${accent.main}" stroke-opacity="0.55"/>
     <text x="${72 + subjectWidth / 2}" y="452" text-anchor="middle" fill="${accent.light}">${subject}</text>
     <rect x="${pointsX}" y="424" width="${pointsWidth}" height="44" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="${pointsX + pointsWidth / 2}" y="452" text-anchor="middle" fill="#e2e8f0">${points}</text>
+    <text x="${pointsX + pointsWidth / 2}" y="452" text-anchor="middle" fill="#c9d0db">${points}</text>
     <rect x="${answerX}" y="424" width="${answerWidth}" height="44" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="${answerX + answerWidth / 2}" y="452" text-anchor="middle" fill="#cbd5e1">${answerType}</text>
+    <text x="${answerX + answerWidth / 2}" y="452" text-anchor="middle" fill="#c9d0db">${answerType}</text>
   </g>
 
   <rect x="72" y="504" width="4" height="76" rx="2" fill="${accent.main}"/>
-  <text x="90" y="530" font-family="${FONT}" font-size="30" font-weight="600" letter-spacing="-0.5" fill="#e2e8f0">${unit}</text>
-  <text x="90" y="572" font-family="${FONT}" font-size="26" font-weight="500" letter-spacing="-0.3" fill="#94a3b8">${concept}</text>
+  <text x="90" y="530" font-family="${FONT}" font-size="30" font-weight="600" letter-spacing="-0.5" fill="#c9d0db">${unit}</text>
+  <text x="90" y="572" font-family="${FONT}" font-size="26" font-weight="500" letter-spacing="-0.3" fill="#a0a9b8">${concept}</text>
 
   <!-- 문항 그래프 카드 -->
   <rect x="780" y="190" width="348" height="348" rx="28" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.14"/>
-  <text x="816" y="232" font-family="${FONT}" font-size="18" font-weight="700" fill="#94a3b8">Q.${problem.problemNumber}</text>
+  <text x="816" y="232" font-family="${FONT}" font-size="18" font-weight="700" fill="#a0a9b8">Q.${problem.problemNumber}</text>
   <text x="1092" y="232" font-family="${FONT}" font-size="18" font-weight="700" text-anchor="end" fill="${accent.light}">f(x)</text>
 
   <g stroke="#ffffff" stroke-opacity="0.08">
@@ -242,27 +242,27 @@ export function renderProblemOgSvg(problem: Problem): string {
   <rect x="552" y="648" width="264" height="210" rx="26" fill="url(#statCard)" stroke="#ffffff" stroke-opacity="0.12"/>
   <rect x="840" y="648" width="288" height="210" rx="26" fill="url(#statCard)" stroke="#ffffff" stroke-opacity="0.12"/>
 
-  <text x="104" y="700" font-family="${FONT}" font-size="22" font-weight="700" fill="#cbd5e1">난이도</text>
-  <text x="496" y="700" font-family="${FONT}" font-size="22" font-weight="800" text-anchor="end" fill="#fbbf24">${difficulty} / 5</text>
+  <text x="104" y="700" font-family="${FONT}" font-size="22" font-weight="700" fill="#c9d0db">난이도</text>
+  <text x="496" y="700" font-family="${FONT}" font-size="22" font-weight="800" text-anchor="end" fill="#92b0e0">${difficulty} / 5</text>
   ${stars}
   <rect x="104" y="816" width="392" height="8" rx="4" fill="#ffffff" fill-opacity="0.1"/>
-  <rect x="104" y="816" width="${difficultyBarWidth}" height="8" rx="4" fill="#fbbf24"/>
+  <rect x="104" y="816" width="${difficultyBarWidth}" height="8" rx="4" fill="#92b0e0"/>
 
-  <text x="584" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#cbd5e1">배점</text>
-  <text x="784" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#94a3b8">문항</text>
-  <text x="584" y="810" font-family="${FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="#ffffff">${problem.points}<tspan font-size="28" font-weight="700" dx="8" fill="#cbd5e1">점</tspan></text>
-  <text x="584" y="840" font-family="${FONT}" font-size="17" font-weight="500" fill="#94a3b8">기본 배점</text>
+  <text x="584" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#c9d0db">배점</text>
+  <text x="784" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#a0a9b8">문항</text>
+  <text x="584" y="810" font-family="${FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="#ffffff">${problem.points}<tspan font-size="28" font-weight="700" dx="8" fill="#c9d0db">점</tspan></text>
+  <text x="584" y="840" font-family="${FONT}" font-size="17" font-weight="500" fill="#a0a9b8">기본 배점</text>
 
-  <text x="872" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#cbd5e1">해설</text>
-  <text x="1096" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#94a3b8">다각도</text>
-  <text x="872" y="810" font-family="${FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="#ffffff">${solutionCount}<tspan font-size="28" font-weight="700" dx="8" fill="#cbd5e1">개</tspan></text>
-  <text x="872" y="840" font-family="${FONT}" font-size="17" font-weight="500" fill="#94a3b8">관점별 비교</text>
+  <text x="872" y="700" font-family="${FONT}" font-size="21" font-weight="700" fill="#c9d0db">해설</text>
+  <text x="1096" y="700" font-family="${FONT}" font-size="16" font-weight="600" text-anchor="end" fill="#a0a9b8">다각도</text>
+  <text x="872" y="810" font-family="${FONT}" font-size="84" font-weight="800" letter-spacing="-3" fill="#ffffff">${solutionCount}<tspan font-size="28" font-weight="700" dx="8" fill="#c9d0db">개</tspan></text>
+  <text x="872" y="840" font-family="${FONT}" font-size="17" font-weight="500" fill="#a0a9b8">관점별 비교</text>
 
   <!-- 하단 -->
   <path d="M72 930H1128" stroke="#ffffff" stroke-opacity="0.1"/>
   <circle cx="78" cy="978" r="5" fill="${accent.main}"/>
-  <text x="96" y="988" font-family="${FONT}" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#e2e8f0">정석부터 스킬까지, 한 문항을 여러 관점으로.</text>
-  <text x="72" y="1102" font-family="${FONT}" font-size="22" font-weight="700" letter-spacing="0.5" fill="#94a3b8">howlearn.kr</text>
-  <text x="1128" y="1102" font-family="${FONT}" font-size="17" font-weight="600" text-anchor="end" fill="#64748b">다각도 풀이 · 상세 해설</text>
+  <text x="96" y="988" font-family="${FONT}" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#c9d0db">정석부터 스킬까지, 한 문항을 여러 관점으로.</text>
+  <text x="72" y="1102" font-family="${FONT}" font-size="22" font-weight="700" letter-spacing="0.5" fill="#a0a9b8">howlearn.kr</text>
+  <text x="1128" y="1102" font-family="${FONT}" font-size="17" font-weight="600" text-anchor="end" fill="#a0a9b8">다각도 풀이 · 상세 해설</text>
 </svg>`;
 }

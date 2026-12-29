@@ -19,38 +19,38 @@ const policyLinks = [
 ];
 ---
 
-<footer data-site-chrome class="mt-20 border-t border-slate-800/80 bg-[#0f1328] text-slate-300">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<footer data-site-chrome class="site-footer mt-20 border-t border-white/10 bg-primary-900 text-slate-300">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_0.8fr]">
       {/* Brand Col */}
       <div class="md:col-span-2">
-        <div class="flex items-center gap-2 mb-3.5">
+        <div class="mb-4 flex items-center gap-2">
           <Brand tone="dark" size="sm" />
         </div>
-        <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+        <p class="max-w-md text-sm leading-7 text-slate-400">
           평가원 수능·모의평가 수학 기출 문항을 정석·스킬·그래프 풀이로 비교하고, 실전 모의고사와 등급컷 조회, 맞춤형 A4 2단 문제집 PDF 제작까지 한곳에서 이용하는 무료 학습 아카이브입니다.
         </p>
       </div>
 
       {/* Quick Nav Col */}
-      <div>
-        <h4 class="text-[11px] font-semibold text-slate-200 tracking-[0.1em] uppercase mb-3.5">아카이브</h4>
-        <ul class="space-y-2 text-xs text-slate-400">
+      <div class="md:pl-8">
+        <h4 class="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-200">아카이브</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
           {contentLinks.map((link) => (
             <li>
-              <a href={link.href} class="hover:text-white transition-colors">{link.label}</a>
+              <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>
             </li>
           ))}
         </ul>
       </div>
 
       {/* Policy & Info Col */}
-      <div>
-        <h4 class="text-[11px] font-semibold text-slate-200 tracking-[0.1em] uppercase mb-3.5">안내 및 정책</h4>
-        <ul class="space-y-2 text-xs text-slate-400">
+      <div class="md:pl-4">
+        <h4 class="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-200">안내 및 정책</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
           {policyLinks.map((link) => (
             <li>
-              <a href={link.href} class="hover:text-white transition-colors">{link.label}</a>
+              <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>
             </li>
           ))}
         </ul>
@@ -58,7 +58,7 @@ const policyLinks = [
     </div>
 
     {/* Legal & Copyright */}
-    <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-slate-500 sm:flex-row">
       <p>
         © {new Date().getFullYear()} HowLearn. 해설과 분석 콘텐츠는 교육적 목적으로 제작되었습니다.
       </p>

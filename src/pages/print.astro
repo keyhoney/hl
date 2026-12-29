@@ -50,7 +50,7 @@ const subjectStats = ALL_SUBJECTS.map((subject) => {
       </div>
 
       <div class="print-landing-note">
-        <strong style="color:#0f172a;display:block;margin-bottom:8px;">과목별 분할 출력 (권장 · 빠른 로딩)</strong>
+        <strong class="text-primary mb-2 block">과목별 분할 출력 (권장 · 빠른 로딩)</strong>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           {subjectStats.map((item) => (
             <a href={`/print/subject/${item.slug}`} class="print-btn print-btn-ghost">
@@ -200,8 +200,7 @@ const subjectStats = ALL_SUBJECTS.map((subject) => {
       const text = document.createTextNode(`${message} `);
       const link = document.createElement('a');
       link.href = '/cart';
-      link.style.color = '#4f46e5';
-      link.style.fontWeight = '800';
+      link.className = 'text-link font-extrabold';
       link.textContent = '문제집 보관함으로 이동 →';
       status.replaceChildren(text, link);
     }

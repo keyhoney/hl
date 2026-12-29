@@ -1,6 +1,6 @@
 import type { SolutionType, SubjectType } from '../types/mathProblem';
 
-/** 과목 배지 색상 (브랜드 딥 인디고·슬레이트 톤온톤) */
+/** 과목 배지는 브랜드 블루와 뉴트럴을 사용하고 라벨로 구분합니다. */
 export function getSubjectBadgeStyle(subject: SubjectType | string): {
   bg: string;
   text: string;
@@ -8,13 +8,13 @@ export function getSubjectBadgeStyle(subject: SubjectType | string): {
 } {
   switch (subject) {
     case '대수':
-      return { bg: 'bg-indigo-50', text: 'text-indigo-900', border: 'border-indigo-200/80' };
+      return { bg: 'bg-primary-50', text: 'text-primary-900', border: 'border-primary-200/80' };
     case '미적분 I':
-      return { bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300/80' };
+      return { bg: 'bg-surface-muted', text: 'text-primary', border: 'border-border-strong' };
     case '확률과 통계':
-      return { bg: 'bg-white', text: 'text-slate-700', border: 'border-slate-300/90' };
+      return { bg: 'bg-surface', text: 'text-secondary', border: 'border-border-strong' };
     default:
-      return { bg: 'bg-slate-50', text: 'text-slate-700', border: 'border-slate-200' };
+      return { bg: 'bg-surface-muted', text: 'text-secondary', border: 'border-border-default' };
   }
 }
 
@@ -23,7 +23,7 @@ export function difficultyStars(level: number): string {
   return '★'.repeat(Math.max(0, Math.min(5, level))) + '☆'.repeat(Math.max(0, 5 - level));
 }
 
-/** 해법 유형 배지 색상 (딥 인디고·슬레이트 중심, 함정 포인트만 의미색 rose) */
+/** 해법 유형 배지는 브랜드 블루와 뉴트럴만 사용하고 텍스트 라벨로 구분합니다. */
 export function getSolutionBadgeStyle(type: SolutionType): {
   bg: string;
   text: string;
@@ -31,15 +31,15 @@ export function getSolutionBadgeStyle(type: SolutionType): {
 } {
   switch (type) {
     case 'standard':
-      return { bg: 'bg-indigo-50', text: 'text-indigo-900', border: 'border-indigo-200' };
+      return { bg: 'bg-primary-50', text: 'text-primary-800', border: 'border-primary-200' };
     case 'shortcut':
-      return { bg: 'bg-slate-900', text: 'text-white', border: 'border-slate-900' };
+      return { bg: 'bg-primary-900', text: 'text-white', border: 'border-primary-900' };
     case 'geometric':
-      return { bg: 'bg-indigo-100/70', text: 'text-indigo-950', border: 'border-indigo-200/90' };
+      return { bg: 'bg-primary-100', text: 'text-primary-900', border: 'border-primary-200' };
     case 'pitfall':
-      return { bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200' };
+      return { bg: 'bg-surface-muted', text: 'text-secondary', border: 'border-border-default' };
     default:
-      return { bg: 'bg-slate-50', text: 'text-slate-700', border: 'border-slate-200' };
+      return { bg: 'bg-surface-muted', text: 'text-secondary', border: 'border-border-default' };
   }
 }
 

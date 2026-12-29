@@ -1,154 +1,239 @@
-## 문제
-그림과 같이 삼각형 $ABC$에서 선분 $AB$ 위에\
-$\overline{AD} : \overline{DB} = 3 : 2$인 점 $D$를 잡고, 점 $A$를 중심으로 하고 점 $D$를 지나는 원을 $O$, 원 $O$와 선분 $AC$가 만나는 점을 $E$라 하자. $\sin A : \sin C = 8 : 5$이고, 삼각형 $ADE$와 삼각형 $ABC$의 넓이의 비가 $9 : 35$이다. 삼각형 $ABC$의 외접원의 반지름의 길이가 $7$일 때, 원 $O$ 위의 점 $P$에 대하여 삼각형 $PBC$의 넓이의 최댓값은? (단, $\overline{AB}<\overline{AC}$) \[4점\]
-
-![](/images/docx2mdx/251114-20260604-144148/media/image1.webp)
-
-① $18 + 15\sqrt{3}$ ② $24 + 20\sqrt{3}$ ③ $30 + 25\sqrt{3}$
-
-④ $36 + 30\sqrt{3}$ ⑤ $42 + 35\sqrt{3}$
-
-
-## 풀이
-### 변의 길이 ($\overline{AB}=5t$)
-
-
-
-$\overline{AD}:\overline{DB}=3:2$이므로 $\overline{AD}=3t$, $\overline{DB}=2t$, $\overline{AB}=5t$ ($t>0$)로 둡니다.
-
-
-
-외접원 반지름이 $7$이므로 사인법칙에서
-
-
-
+## 문제
+그림과 같이 삼각형 $ABC$에서 선분 $AB$ 위에\
+$\overline{AD} : \overline{DB} = 3 : 2$인 점 $D$를 잡고, 점 $A$를 중심으로 하고 점 $D$를 지나는 원을 $O$, 원 $O$와 선분 $AC$가 만나는 점을 $E$라 하자. $\sin A : \sin C = 8 : 5$이고, 삼각형 $ADE$와 삼각형 $ABC$의 넓이의 비가 $9 : 35$이다. 삼각형 $ABC$의 외접원의 반지름의 길이가 $7$일 때, 원 $O$ 위의 점 $P$에 대하여 삼각형 $PBC$의 넓이의 최댓값은? (단, $\overline{AB}<\overline{AC}$) \[4점\]
+
+![](/images/docx2mdx/251114-20260604-144148/media/image1.webp)
+
+① $18 + 15\sqrt{3}$ ② $24 + 20\sqrt{3}$ ③ $30 + 25\sqrt{3}$
+
+④ $36 + 30\sqrt{3}$ ⑤ $42 + 35\sqrt{3}$
+
+
+## 풀이
+
+### 변의 길이 ($\overline{AB}=5t$)
+
+$\overline{AD}:\overline{DB}=3:2$이므로 $\overline{AD}=3t$, $\overline{DB}=2t$, $\overline{AB}=5t$ ($t>0$)로 둡니다.
+
+외접원 반지름이 $7$이므로 사인법칙에서
+
 $$
 \frac{\overline{BC}}{\sin A}=\frac{\overline{AB}}{\sin C}=2\times 7=14
-$$
-
-
-
-$\sin A:\sin C=8:5$이므로 $\overline{BC}:\overline{AB}=8:5$, 즉 $\overline{BC}=8t$.
-
-
-
-### $\overline{AE}$, $\overline{AC}$
-
-
-
-두 삼각형은 $\angle A$를 공유하므로
-
-
-
 $$
-\frac{\triangle ADE}{\triangle ABC}
-=\frac{\overline{AD}\cdot\overline{AE}}{\overline{AB}\cdot\overline{AC}}
+
+이에요. $\sin A:\sin C=8:5$이므로 $\overline{BC}:\overline{AB}=8:5$, 즉 $\overline{BC}=8t$예요.
+
+### $\overline{AE}$, $\overline{AC}$
+
+두 삼각형은 $\angle A$를 공유하므로
+
+$$
+\frac{\triangle ADE}{\triangle ABC}
+=\frac{\overline{AD}\cdot\overline{AE}}{\overline{AB}\cdot\overline{AC}}
 =\frac{9}{35}
-$$
-
-
-
 $$
-\frac{3t\cdot\overline{AE}}{5t\cdot\overline{AC}}=\frac{9}{35}
-\quad\Rightarrow\quad
-3\overline{AE}:5\overline{AC}=9:35
-$$
-
-
-
+
 $$
-\overline{AE}=\frac{3}{7}\overline{AC}
-$$
-
-
-
-원 $O$는 중심 $A$, 반지름 $\overline{AD}$이고 $E$도 원 위에 있으므로 $\overline{AD}=\overline{AE}=3t$.
-
-
-
-따라서 $\overline{AC}=7t$.
-
-
-
-### $\angle B$와 $t$
-
-
-
-코사인법칙:
-
-
-
+\frac{3t\cdot\overline{AE}}{5t\cdot\overline{AC}}=\frac{9}{35}
+\quad\Rightarrow\quad
+\frac{\overline{AE}}{\overline{AC}}=\frac{3}{7}
 $$
-\cos(\angle ABC)
-=\frac{(5t)^{2}+(8t)^{2}-(7t)^{2}}{2\cdot 5t\cdot 8t}
+
+이에요. 원 $O$는 중심 $A$, 반지름 $\overline{AD}$이고 $E$도 원 위에 있으므로 $\overline{AD}=\overline{AE}=3t$예요. 따라서 $\overline{AC}=7t$예요.
+
+### $\angle B$와 $t$
+
+코사인법칙:
+
+$$
+\cos(\angle ABC)
+=\frac{(5t)^{2}+(8t)^{2}-(7t)^{2}}{2\cdot 5t\cdot 8t}
 =\frac{1}{2}
-$$
-
-
-
-$\angle ABC=60^{\circ}$.
-
-
-
 $$
-\frac{\overline{AC}}{\sin(\angle ABC)}=14
-\quad\Rightarrow\quad
+
+이므로 $\angle ABC=60^{\circ}$예요.
+
+$$
+\frac{\overline{AC}}{\sin(\angle ABC)}=14
+\quad\Rightarrow\quad
 7t=14\sin 60^{\circ}=7\sqrt{3}
-$$
-
-
-
 $$
-t=\sqrt{3},\quad
-\overline{BC}=8\sqrt{3},\quad
+
+$$
+t=\sqrt{3},\quad
+\overline{BC}=8\sqrt{3},\quad
 \overline{AD}=\overline{AE}=3\sqrt{3}
-$$
-
-
-
-### $\triangle PBC$ 넓이의 최댓값
-
-
-
-점 $A$에서 변 $BC$에 내린 수선의 발을 $H$라 하면
-
-
-
 $$
-\overline{AH}=\overline{AB}\sin 60^{\circ}
-=5\sqrt{3}\cdot\frac{\sqrt{3}}{2}
+
+이에요.
+
+### $\triangle PBC$ 넓이의 최댓값
+
+점 $A$에서 변 $BC$에 내린 수선의 발을 $H$라 하면
+
+$$
+\overline{AH}=\overline{AB}\sin 60^{\circ}
+=5\sqrt{3}\cdot\frac{\sqrt{3}}{2}
 =\frac{15}{2}
-$$
-
-
-
-$\triangle PBC$의 넓이는
-
-
-
+$$
+
+예요. $\triangle PBC$의 넓이는
+
 $$
 \frac{1}{2}\times\overline{BC}\times(\text{점 }P\text{와 직선 }BC\text{ 사이 거리})
-$$
-
-
-
-점 $P$가 원 $O$(중심 $A$, 반지름 $3\sqrt{3}$) 위를 움직일 때, 직선 $BC$로부터 가장 멀어지는 방향은 $A$에서 $BC$의 반대쪽이므로 그 거리의 최댓값은 $\overline{AH}+\overline{AP}$이고 $\overline{AP}\le 3\sqrt{3}$.
-
-
-
 $$
-\begin{aligned}
-\triangle PBC\text{의 넓이}
-&\le \frac{1}{2}\times(\overline{AH}+3\sqrt{3})\times 8\sqrt{3} \\
-&=\frac{1}{2}\times\left(\frac{15}{2}+3\sqrt{3}\right)\times 8\sqrt{3} \\
-&=36+30\sqrt{3}
+
+이에요. 점 $P$가 원 $O$(중심 $A$, 반지름 $3\sqrt{3}$) 위를 움직일 때, 직선 $BC$로부터 가장 멀어지는 방향은 $A$에서 $BC$의 반대쪽이므로 그 거리의 최댓값은 $\overline{AH}+\overline{AP}$이고 $\overline{AP}\le 3\sqrt{3}$이에요.
+
+$$
+\begin{aligned}
+\triangle PBC\text{의 넓이}
+&\le \frac{1}{2}\times(\overline{AH}+3\sqrt{3})\times 8\sqrt{3} \\
+&=\frac{1}{2}\times\left(\frac{15}{2}+3\sqrt{3}\right)\times 8\sqrt{3} \\
+&=36+30\sqrt{3}
 \end{aligned}
-$$
-
-
-
-(등호는 $P$가 $AH$의 연장 방향 쪽 원 위에 있을 때)
-
-
-
+$$
+
+(등호는 $P$가 $AH$의 연장 방향 쪽 원 위에 있을 때)
+
+따라서 정답은 **④**예요.
+
+## 풀이: 사인법칙과 코사인법칙($\angle B$)을 이용한 풀이
+
+선분 $\mathrm{AB}$ 위에 $\overline{\mathrm{AD}} : \overline{\mathrm{DB}} = 3 : 2$가 되도록 점 $\mathrm{D}$를 잡았으므로, $\overline{\mathrm{AD}} = 3k$, $\overline{\mathrm{DB}} = 2k$($k > 0$)라 하면 $\overline{\mathrm{AB}} = 5k$이고 원 $O$의 반지름의 길이는 $r = \overline{\mathrm{AD}} = 3k$이다. 점 $\mathrm{E}$도 원 $O$ 위의 점이므로 $\overline{\mathrm{AE}} = 3k$이다.
+
+삼각형 $\mathrm{ABC}$에서 사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}} : \overline{\mathrm{AB}} = \sin A : \sin C = 8 : 5
+$$
+
+이므로 $\overline{\mathrm{BC}} = 8k$이다.
+
+두 삼각형 $\mathrm{ADE}$와 $\mathrm{ABC}$는 $\angle A$를 공유하므로 넓이의 비는 다음과 같다.
+
+$$
+\frac{\triangle\mathrm{ADE}}{\triangle\mathrm{ABC}} = \frac{\frac{1}{2} \cdot \overline{\mathrm{AD}} \cdot \overline{\mathrm{AE}} \sin A}{\frac{1}{2} \cdot \overline{\mathrm{AB}} \cdot \overline{\mathrm{AC}} \sin A} = \frac{3k \cdot 3k}{5k \cdot \overline{\mathrm{AC}}} = \frac{9k}{5\overline{\mathrm{AC}}} = \frac{9}{35}
+$$
+
+따라서 $\overline{\mathrm{AC}} = 7k$이다.
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여
+
+$$
+\cos B = \frac{(5k)^2 + (8k)^2 - (7k)^2}{2 \cdot 5k \cdot 8k} = \frac{40k^2}{80k^2} = \frac{1}{2}
+$$
+
+이므로 $B = \frac{\pi}{3}$이다.
+
+삼각형 $\mathrm{ABC}$의 외접원의 반지름의 길이가 $R = 7$이므로 사인법칙에 의하여
+
+$$
+\frac{\overline{\mathrm{AC}}}{\sin B} = 2R \implies \frac{7k}{\frac{\sqrt{3}}{2}} = 14 \implies k = \sqrt{3}
+$$
+
+이다. 따라서 $\overline{\mathrm{AB}} = 5\sqrt{3}$, $\overline{\mathrm{BC}} = 8\sqrt{3}$, 원 $O$의 반지름의 길이는 $r = 3\sqrt{3}$이다.
+
+점 $\mathrm{A}$에서 직선 $\mathrm{BC}$에 내린 수선의 발을 $\mathrm{H}$라 하면
+
+$$
+\overline{\mathrm{AH}} = \overline{\mathrm{AB}}\sin B = 5\sqrt{3} \cdot \frac{\sqrt{3}}{2} = \frac{15}{2}
+$$
+
+이다. 점 $\mathrm{P}$가 원 $O$ 위를 움직일 때 점 $\mathrm{P}$와 직선 $\mathrm{BC}$ 사이의 거리의 최댓값은 $\overline{\mathrm{AH}} + r = \frac{15}{2} + 3\sqrt{3}$이므로, 삼각형 $\mathrm{PBC}$의 넓이의 최댓값은 다음과 같다.
+
+$$
+\frac{1}{2} \cdot 8\sqrt{3} \cdot \left(\frac{15}{2} + 3\sqrt{3}\right) = 30\sqrt{3} + 36 = 36 + 30\sqrt{3}
+$$
+
+따라서 정답은 **④**예요.
+
+## 풀이: $\cos A$와 헤론의 공식 및 넓이 분해를 이용한 풀이
+
+풀이 1과 같은 방법으로 $\overline{\mathrm{AB}} = 5k$, $\overline{\mathrm{AC}} = 7k$, $\overline{\mathrm{BC}} = 8k$, 원 $O$의 반지름의 길이 $r = 3k$($k > 0$)를 구한다.
+
+삼각형 $\mathrm{ABC}$에서 $\angle A$에 대하여 코사인법칙을 적용하면 다음과 같다.
+
+$$
+\cos A = \frac{(5k)^2 + (7k)^2 - (8k)^2}{2 \cdot 5k \cdot 7k} = \frac{25 + 49 - 64}{70} = \frac{1}{7}
+$$
+
+$0 < A < \pi$이므로 $\sin A = \sqrt{1 - \cos^2 A} = \sqrt{1 - \frac{1}{49}} = \frac{4\sqrt{3}}{7}$이다. 삼각형 $\mathrm{ABC}$의 외접원의 반지름의 길이가 $7$이므로 사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}} = 2 \cdot 7 \cdot \sin A = 14 \cdot \frac{4\sqrt{3}}{7} = 8\sqrt{3}
+$$
+
+이다. 따라서 $k = \sqrt{3}$이므로 $\overline{\mathrm{AB}} = 5\sqrt{3}$, $\overline{\mathrm{AC}} = 7\sqrt{3}$, $r = 3\sqrt{3}$이다.
+
+삼각형 $\mathrm{ABC}$의 세 변의 길이의 합의 절반을 $s$라 하면 $s = \frac{5\sqrt{3} + 7\sqrt{3} + 8\sqrt{3}}{2} = 10\sqrt{3}$이므로, 헤론의 공식에 의하여 삼각형 $\mathrm{ABC}$의 넓이는 다음과 같다.
+
+$$
+\triangle\mathrm{ABC} = \sqrt{10\sqrt{3}(10\sqrt{3} - 5\sqrt{3})(10\sqrt{3} - 7\sqrt{3})(10\sqrt{3} - 8\sqrt{3})} = \sqrt{10\sqrt{3} \cdot 5\sqrt{3} \cdot 3\sqrt{3} \cdot 2\sqrt{3}} = 30\sqrt{3}
+$$
+
+점 $\mathrm{A}$에서 직선 $\mathrm{BC}$까지의 거리를 $h$라 하면, 원 $O$ 위의 점 $\mathrm{P}$에서 직선 $\mathrm{BC}$까지의 거리의 최댓값은 $h + r$이다. 따라서 삼각형 $\mathrm{PBC}$의 넓이의 최댓값은 다음과 같이 구할 수 있다.
+
+$$
+\frac{1}{2}\overline{\mathrm{BC}}(h + r) = \frac{1}{2}\overline{\mathrm{BC}}\cdot h + \frac{1}{2}\overline{\mathrm{BC}}\cdot r = \triangle\mathrm{ABC} + \frac{1}{2}\overline{\mathrm{BC}}\cdot r = 30\sqrt{3} + \frac{1}{2} \cdot 8\sqrt{3} \cdot 3\sqrt{3} = 36 + 30\sqrt{3}
+$$
+
+따라서 정답은 **④**예요.
+
+## 풀이: 피타고라스 정리를 이용한 높이와 사인법칙 풀이
+
+풀이 1과 같은 방법으로 $\overline{\mathrm{AB}} = 5k$, $\overline{\mathrm{AC}} = 7k$, $\overline{\mathrm{BC}} = 8k$, 원 $O$의 반지름의 길이 $r = 3k$($k > 0$)를 구한다.
+
+꼭짓점 $\mathrm{A}$에서 직선 $\mathrm{BC}$에 내린 수선의 발을 $\mathrm{H}$라 하고, $\overline{\mathrm{BH}} = x$, $\overline{\mathrm{AH}} = h$라 하자. $5k < 7k < 8k$이므로 두 직각삼각형 $\mathrm{ABH}$와 $\mathrm{ACH}$에서 피타고라스 정리에 의해 $\overline{\mathrm{CH}} = 8k - x$에 대하여 다음이 성립한다.
+
+$$
+h^2 = (5k)^2 - x^2 = (7k)^2 - (8k - x)^2
+$$
+
+이를 정리하면
+
+$$
+25k^2 - x^2 = 49k^2 - 64k^2 + 16kx - x^2 \implies 16kx = 40k^2 \implies x = \frac{5}{2}k
+$$
+
+이다. 따라서 $h = \sqrt{(5k)^2 - \left(\frac{5}{2}k\right)^2} = \frac{5\sqrt{3}}{2}k$이고, 직각삼각형 $\mathrm{ABH}$에서
+
+$$
+\sin B = \frac{h}{\overline{\mathrm{AB}}} = \frac{\frac{5\sqrt{3}}{2}k}{5k} = \frac{\sqrt{3}}{2}
+$$
+
+이다.
+
+삼각형 $\mathrm{ABC}$에서 사인법칙에 의하여 $\frac{7k}{\sin B} = 2 \cdot 7$이므로 $k = \sqrt{3}$이다. 그러므로 $\overline{\mathrm{BC}} = 8\sqrt{3}$, $h = \frac{15}{2}$, $r = 3\sqrt{3}$이며, 삼각형 $\mathrm{PBC}$의 넓이의 최댓값은 다음과 같다.
+
+$$
+\frac{1}{2} \cdot 8\sqrt{3} \cdot \left(\frac{15}{2} + 3\sqrt{3}\right) = 36 + 30\sqrt{3}
+$$
+
+따라서 정답은 **④**예요.
+
+## 풀이: 좌표평면과 원의 방정식을 이용한 풀이
+
+풀이 1과 같은 방법으로 $\overline{\mathrm{AB}} = 5\sqrt{3}$, $\overline{\mathrm{BC}} = 8\sqrt{3}$, $B = \frac{\pi}{3}$, 원 $O$의 반지름의 길이 $r = 3\sqrt{3}$을 구한다.
+
+좌표평면에서 점 $\mathrm{B}$를 원점 $(0, 0)$에 두고, 점 $\mathrm{C}$가 $x$축의 양의 방향 위에 놓이도록 설정하면 $\mathrm{C}(8\sqrt{3}, 0)$이다. 점 $\mathrm{A}$가 제$1$사분면에 있도록 잡으면 $\overline{\mathrm{AB}} = 5\sqrt{3}$이고 $\angle B = \frac{\pi}{3}$이므로 점 $\mathrm{A}$의 좌표는 다음과 같다.
+
+$$
+\mathrm{A}\left(5\sqrt{3}\cos\frac{\pi}{3},\; 5\sqrt{3}\sin\frac{\pi}{3}\right) = \left(\frac{5\sqrt{3}}{2},\; \frac{15}{2}\right)
+$$
+
+따라서 원 $O$의 방정식은 다음과 같다.
+
+$$
+\left(x - \frac{5\sqrt{3}}{2}\right)^2 + \left(y - \frac{15}{2}\right)^2 = 27
+$$
+
+원 $O$ 위의 점 $\mathrm{P}(x, y)$에 대하여 직선 $\mathrm{BC}$는 $x$축이므로 삼각형 $\mathrm{PBC}$의 넓이는 $\frac{1}{2} \cdot 8\sqrt{3} \cdot |y| = 4\sqrt{3}|y|$이다. 원 $O$ 위의 점의 $y$좌표의 범위는 $\frac{15}{2} - 3\sqrt{3} \le y \le \frac{15}{2} + 3\sqrt{3}$이고, $\frac{15}{2} > 3\sqrt{3}$이므로 $|y|$의 최댓값은 $y = \frac{15}{2} + 3\sqrt{3}$일 때이다.
+
+따라서 삼각형 $\mathrm{PBC}$의 넓이의 최댓값은 다음과 같다.
+
+$$
+4\sqrt{3}\left(\frac{15}{2} + 3\sqrt{3}\right) = 36 + 30\sqrt{3}
+$$
+
 따라서 정답은 **④**예요.
