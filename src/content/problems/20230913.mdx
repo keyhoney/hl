@@ -1,140 +1,519 @@
 ## 문제
 
-그림과 같이 선분 $AB$를 지름으로 하는 반원의 호 $AB$ 위에 두 점 $C$, $D$가 있다. 선분 $AB$의 중점 $O$에 대하여 두 선분 $AD$, $CO$가 점 $E$에서 만나고, $\overline{CE} = 4$, $\ \overline{ED} = 3\sqrt{2}$, $\ \angle CEA = \frac{3}{4}\pi$이다. $\overline{AC} \times \overline{CD}$의 값은? \[4점\]
+그림과 같이 선분 $AB$를 지름으로 하는 반원의 호 $AB$ 위에 두 점 $C$, $D$가 있다.
 
+선분 $AB$의 중점 $O$에 대하여 두 선분 $AD$, $CO$가 점 $E$에서 만나고,
 
+$$
+\overline{CE}=4,\qquad \overline{ED}=3\sqrt{2},\qquad \angle CEA=\frac{3\pi}{4}
+$$
 
-![](/images/docx2mdx/230913-20260602-122438/media/image1.webp)
+이다.
 
+$\overline{AC}\times\overline{CD}$의 값은?
 
+![반원 위의 점 A, B, C, D와 선분 AD, CO의 교점 E](/images/docx2mdx/230913-20260602-122438/media/image1.webp)
+
+[4점]
 
 ① $6\sqrt{10}$ ② $10\sqrt{5}$ ③ $16\sqrt{2}$ ④ $12\sqrt{5}$ ⑤ $20\sqrt{2}$
 
+## 풀이: 코사인법칙과 사인법칙 이용
 
-
-
-
-## 풀이
-
-$E$는 직선 $AD$ 위의 점이므로 $\angle CEA$와 $\angle CED$는 보각 관계예요.
-
-
+점 $E$는 선분 $AD$ 위에 있으므로
 
 $$
-\angle CED=\pi-\angle CEA=\pi-\frac{3\pi}{4}=\frac{\pi}{4}
+\angle CED=\pi-\angle CEA
+=\pi-\frac{3\pi}{4}
+=\frac{\pi}{4}
 $$
 
+예요.
 
-
-삼각형 $CDE$에서 코사인법칙에 의해
-
-
+삼각형 $CDE$에서 코사인법칙을 적용하면
 
 $$
-\overline{CD}^{2}
-=\overline{CE}^{2}+\overline{ED}^{2}-2\cdot\overline{CE}\cdot\overline{ED}\cdot\cos\angle CED
+\begin{aligned}
+\overline{CD}^2
+&=\overline{CE}^2+\overline{ED}^2
+-2\overline{CE}\cdot\overline{ED}\cos\angle CED\\
+&=4^2+(3\sqrt{2})^2
+-2\cdot4\cdot3\sqrt{2}\cdot\frac{\sqrt{2}}2\\
+&=16+18-24\\
+&=10
+\end{aligned}
 $$
 
-
-
-$$
-=4^{2}+(3\sqrt{2})^{2}-2\cdot 4\cdot 3\sqrt{2}\cdot\cos\frac{\pi}{4}
-$$
-
-
-
-$$
-=16+18-24\sqrt{2}\cdot\frac{\sqrt{2}}{2}=34-24=10
-$$
-
-
-
-이므로 $\overline{CD}=\sqrt{10}$이에요.
-
-
-
-![](/images/docx2mdx/230913-20260602-122438/media/image2.webp)
-
-
-
-$O$는 원의 중심이고 $C$, $E$, $O$는 한 직선 위에 있으며 $\overline{CE}=4$이므로
-
-
-
-$$
-\overline{OE}=\overline{OC}-\overline{CE}=r-4
-$$
-
-
-
-이에요 ($E$는 선분 $CO$ 위).
-
-
-
-직선 $AD$ 위에서 $\overline{EA}$와 $\overline{ED}$는 반대 방향이므로, $\angle CEA=\dfrac{3\pi}{4}$일 때 $\angle OED=\dfrac{3\pi}{4}$예요.
-
-
-
-삼각형 $OED$에서 $\overline{OD}=r$, $\overline{OE}=r-4$, $\overline{ED}=3\sqrt{2}$이므로 코사인법칙에 의해
-
-
-
-$$
-r^{2}=(r-4)^{2}+(3\sqrt{2})^{2}-2(r-4)\cdot 3\sqrt{2}\cdot\cos\frac{3\pi}{4}
-$$
-
-
-
-$$
-r^{2}=r^{2}-8r+16+18+6(r-4)=r^{2}-2r+10
-$$
-
-
-
-따라서 $10-2r=0$, $r=5$이고 지름은 $2r=10$이에요.
-
-
-
-삼각형 $ACD$에서 $\angle CAD=\theta$라 하면, 원주각과 사인법칙에 의해
-
-
-
-$$
-\frac{\overline{CD}}{\sin\theta}=2r=10
-\quad\Rightarrow\quad
-\sin\theta=\frac{\sqrt{10}}{10}
-$$
-
-
-
-삼각형 $AEC$에서 $\angle CEA=\dfrac{3\pi}{4}$이고, $\angle CAE=\theta$이므로 사인법칙에 의해
-
-
-
-$$
-\frac{\overline{AC}}{\sin\dfrac{3\pi}{4}}=\frac{\overline{CE}}{\sin\theta}
-$$
-
-
-
-$$
-\overline{AC}
-=\frac{4\cdot\sin\dfrac{3\pi}{4}}{\sin\theta}
-=\frac{4\cdot\dfrac{\sqrt{2}}{2}}{\dfrac{\sqrt{10}}{10}}
-=\frac{2\sqrt{2}\cdot 10}{\sqrt{10}}
-=\frac{20\sqrt{2}}{\sqrt{10}}=2\sqrt{20}=4\sqrt{5}
-$$
-
-
+이에요.
 
 따라서
 
-
-
 $$
-\overline{AC}\times\overline{CD}=4\sqrt{5}\times\sqrt{10}=4\sqrt{50}=20\sqrt{2}
+\overline{CD}=\sqrt{10}
 $$
 
+이에요.
 
+![반원의 반지름과 선분 CD를 이용한 보조 그림](/images/docx2mdx/230913-20260602-122438/media/image2.webp)
+
+이제 반원의 반지름의 길이를 $R$이라 하면
+
+$$
+\overline{OC}=\overline{OD}=R
+$$
+
+이에요.
+
+점 $E$는 선분 $CO$ 위에 있으므로
+
+$$
+\overline{OE}=R-4
+$$
+
+예요.
+
+또한 $\angle OED$와 $\angle CEA$는 맞꼭지각이므로
+
+$$
+\angle OED=\frac{3\pi}{4}
+$$
+
+예요.
+
+삼각형 $OED$에서 코사인법칙을 적용하면
+
+$$
+\begin{aligned}
+R^2
+&=(R-4)^2+(3\sqrt{2})^2\\
+&\quad-2(R-4)\cdot3\sqrt{2}\cos\frac{3\pi}{4}
+\end{aligned}
+$$
+
+이에요.
+
+$\cos\dfrac{3\pi}{4}=-\dfrac{\sqrt{2}}2$이므로
+
+$$
+\begin{aligned}
+R^2
+&=(R-4)^2+18+6(R-4)\\
+&=R^2-8R+16+18+6R-24\\
+&=R^2-2R+10
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+2R=10,\qquad R=5
+$$
+
+예요.
+
+이제 $\angle CAD=\theta$라 할게요.
+
+점 $E$가 선분 $AD$ 위에 있으므로
+
+$$
+\angle CAE=\angle CAD=\theta
+$$
+
+예요.
+
+삼각형 $ACD$는 반지름이 $5$인 원에 내접하므로 사인법칙에 의해
+
+$$
+\frac{\overline{CD}}{\sin\theta}=2R=10
+$$
+
+이에요.
+
+따라서
+
+$$
+\sin\theta=\frac{\sqrt{10}}{10}
+$$
+
+예요.
+
+삼각형 $ACE$에서 사인법칙을 적용하면
+
+$$
+\frac{\overline{AC}}{\sin\angle CEA}
+=\frac{\overline{CE}}{\sin\angle CAE}
+$$
+
+이므로
+
+$$
+\frac{\overline{AC}}{\sin\frac{3\pi}{4}}
+=\frac4{\sin\theta}
+$$
+
+예요.
+
+따라서
+
+$$
+\begin{aligned}
+\overline{AC}
+&=\frac{4\sin\frac{3\pi}{4}}{\sin\theta}\\
+&=\frac{4\cdot\frac{\sqrt{2}}2}{\frac{\sqrt{10}}{10}}\\
+&=4\sqrt{5}
+\end{aligned}
+$$
+
+예요.
+
+그러므로
+
+$$
+\begin{aligned}
+\overline{AC}\times\overline{CD}
+&=4\sqrt{5}\times\sqrt{10}\\
+&=4\sqrt{50}\\
+&=20\sqrt{2}
+\end{aligned}
+$$
+
+예요.
+
+따라서 정답은 **⑤**예요.
+
+## 풀이: 수선의 발과 피타고라스 정리 이용
+
+점 $D$에서 직선 $CO$에 내린 수선의 발을 $H$라 할게요.
+
+점 $E$는 선분 $AD$ 위에 있으므로
+
+$$
+\angle CED=\pi-\frac{3\pi}{4}=\frac{\pi}{4}
+$$
+
+예요.
+
+따라서 직각삼각형 $EHD$는 직각이등변삼각형이에요.
+
+$\overline{ED}=3\sqrt{2}$이므로
+
+$$
+\overline{EH}=\overline{DH}=3
+$$
+
+이에요.
+
+$\overline{CE}=4$이므로
+
+$$
+\overline{CH}=\overline{CE}-\overline{EH}=4-3=1
+$$
+
+이에요.
+
+직각삼각형 $CHD$에서 피타고라스 정리를 적용하면
+
+$$
+\begin{aligned}
+\overline{CD}^2
+&=\overline{CH}^2+\overline{DH}^2\\
+&=1^2+3^2\\
+&=10
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+\overline{CD}=\sqrt{10}
+$$
+
+이에요.
+
+반원의 반지름의 길이를 $R$이라 하면
+
+$$
+\overline{OD}=R,\qquad\overline{OE}=R-4
+$$
+
+예요.
+
+점 $H$는 반직선 $EO$ 위에 있고, $O$는 $E$와 $H$ 사이 또는 $H$와 같은 위치에 있으므로
+
+$$
+\overline{OH}=\overline{OE}+\overline{EH}=R-1
+$$
+
+이에요.
+
+직각삼각형 $OHD$에서 피타고라스 정리를 적용하면
+
+$$
+R^2=(R-1)^2+3^2
+$$
+
+이므로
+
+$$
+R^2=R^2-2R+10
+$$
+
+이에요.
+
+따라서
+
+$$
+R=5
+$$
+
+이고,
+
+$$
+\overline{OE}=5-4=1
+$$
+
+이에요.
+
+이제 점 $A$에서 직선 $CO$에 내린 수선의 발을 $I$라 할게요.
+
+$\angle AEI$와 $\angle DEH$는 맞꼭지각이므로
+
+$$
+\angle AEI=\frac{\pi}{4}
+$$
+
+예요.
+
+따라서 직각삼각형 $AEI$는 직각이등변삼각형이에요.
+
+$$
+\overline{AI}=\overline{EI}=x\quad(x>0)
+$$
+
+라 하면, 그림의 위치 관계에서
+
+$$
+\overline{OI}=x-1
+$$
+
+이에요.
+
+$\overline{OA}=5$이므로 직각삼각형 $OIA$에서
+
+$$
+x^2+(x-1)^2=25
+$$
+
+예요.
+
+정리하면
+
+$$
+2x^2-2x-24=0
+$$
+
+즉,
+
+$$
+(x-4)(x+3)=0
+$$
+
+이에요.
+
+$x>0$이므로
+
+$$
+x=4
+$$
+
+예요.
+
+따라서
+
+$$
+\overline{AI}=4
+$$
+
+이고,
+
+$$
+\overline{CI}=\overline{CE}+\overline{EI}=4+4=8
+$$
+
+이에요.
+
+직각삼각형 $AIC$에서 피타고라스 정리를 적용하면
+
+$$
+\begin{aligned}
+\overline{AC}
+&=\sqrt{\overline{AI}^2+\overline{CI}^2}\\
+&=\sqrt{4^2+8^2}\\
+&=\sqrt{80}\\
+&=4\sqrt{5}
+\end{aligned}
+$$
+
+예요.
+
+그러므로
+
+$$
+\overline{AC}\times\overline{CD}
+=4\sqrt{5}\times\sqrt{10}
+=20\$AD$ 위에 있으므로
+
+$$
+\angle CED=\frac{\pi}{4}
+$$
+
+예요.
+
+삼각형 $CED$에서 코사인법칙을 적용하면
+
+$$
+\begin{aligned}
+\overline{CD}^2
+&=4^2+(3\sqrt{2})^2
+-2\cdot4\cdot3\sqrt{2}\cos\frac{\pi}{4}\\
+&=16+18-24\\
+&=10
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+\overline{CD}=\sqrt{10}
+$$
+
+이에요.
+
+반원의 반지름의 길이를 $R$이라 하면
+
+$$
+\overline{OD}=R,\qquad\overline{OE}=R-4
+$$
+
+예요.
+
+또한 맞꼭지각의 성질에 의해
+
+$$
+\angle OED=\frac{3\pi}{4}
+$$
+
+이므로 삼각형 $OED$에서 코사인법칙을 적용하면
+
+$$
+R^2=(R-4)^2+18+6(R-4)
+$$
+
+예요.
+
+이를 정리하면
+
+$$
+R^2=R^2-2R+10
+$$
+
+이므로
+
+$$
+R=5
+$$
+
+예요.
+
+따라서
+
+$$
+\overline{OE}=5-4=1
+$$
+
+이에요.
+
+이제 반원을 포함하는 전체 원에서 직선 $CO$가 원과 만나는 점 중 $C$가 아닌 점을 $F$라 할게요.
+
+$CF$는 원의 지름이므로
+
+$$
+\overline{OF}=5
+$$
+
+예요.
+
+점 $E$는 선분 $CO$ 위에 있으므로 점 $F$는 반직선 $EO$ 위에 있고,
+
+$$
+\overline{EF}=\overline{EO}+\overline{OF}=1+5=6
+$$
+
+이에요.
+
+원의 내부에 있는 점 $E$에서 두 현 $AD$, $CF$가 만나므로 방멱의 정리에 의해
+
+$$
+\overline{AE}\cdot\overline{ED}
+=\overline{CE}\cdot\overline{EF}
+$$
+
+예요.
+
+주어진 길이를 대입하면
+
+$$
+\overline{AE}\cdot3\sqrt{2}=4\cdot6
+$$
+
+이므로
+
+$$
+\overline{AE}=\frac{24}{3\sqrt{2}}=4\sqrt{2}
+$$
+
+예요.
+
+이제 삼각형 $ACE$에서 코사인법칙을 적용하면
+
+$$
+\begin{aligned}
+\overline{AC}^2
+&=\overline{AE}^2+\overline{CE}^2\\
+&\quad-2\overline{AE}\cdot\overline{CE}\cos\angle AEC\\
+&=(4\sqrt{2})^2+4^2
+-2\cdot4\sqrt{2}\cdot4\cos\frac{3\pi}{4}\\
+&=32+16+32\\
+&=80
+\end{aligned}
+$$
+
+이에요.
+
+따라서
+
+$$
+\overline{AC}=4\sqrt{5}
+$$
+
+예요.
+
+그러므로
+
+$$
+\begin{aligned}
+\overline{AC}\times\overline{CD}
+&=4\sqrt{5}\times\sqrt{10}\\
+&=20\sqrt{2}
+\end{aligned}
+$$
+
+예요.
 
 따라서 정답은 **⑤**예요.

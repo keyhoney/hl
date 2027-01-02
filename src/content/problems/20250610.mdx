@@ -1,4 +1,5 @@
 ## 문제
+
 다음 조건을 만족시키는 삼각형 $ABC$의 외접원의 넓이가 $9\pi$일 때, 삼각형 $ABC$의 넓이는? \[4점\]
 
 > **조건**
@@ -13,9 +14,8 @@
 
 
 ## 풀이
-외접원의 넓이가 $9\pi$이므로 반지름 $R$에 대해 아래와 같아요.
 
-
+외접원의 넓이가 $9\pi$이므로 반지름 $R$에 대하여
 
 $$
 \pi R^{2}=9\pi
@@ -23,11 +23,9 @@ $$
 R=3
 $$
 
+이에요. 세 변 $\mathrm{BC}$, $\mathrm{CA}$, $\mathrm{AB}$의 길이를 각각 $a$, $b$, $c$라 할게요.
 
-
-**(가)** $3\sin A=2\sin B$에서 사인법칙에 의해 아래와 같아요.
-
-
+**(가)** $3\sin A=2\sin B$에서 사인법칙 $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=2R$을 이용하면
 
 $$
 3\cdot\frac{a}{2R}=2\cdot\frac{b}{2R}
@@ -37,19 +35,13 @@ $$
 a=\frac{2}{3}b
 $$
 
+예요.
 
-
-**(나)** $\cos B=\cos C$이고 $0<B,C<\pi$이므로 $\angle B=\angle C$, 따라서 $b=c$예요.
-
-
+**(나)** $\cos B=\cos C$이고 $0<B,C<\pi$이므로 $B=C$이고, 따라서 $b=c$인 이등변삼각형이에요.
 
 ![](/images/docx2mdx/250610-20260604-131109/media/image1.webp)
 
-
-
-코사인법칙에 의해 아래와 같아요.
-
-
+코사인법칙에 의해
 
 $$
 \cos A=\frac{b^{2}+c^{2}-a^{2}}{2bc}
@@ -57,27 +49,25 @@ $$
 =\frac{7}{9}
 $$
 
-
-
-$$
-\sin A=\sqrt{1-\left(\frac{7}{9}\right)^{2}}=\frac{4\sqrt{2}}{9}
-$$
-
-
-
-사인법칙으로 아래와 같아요.
-
-
+이고, $0<A<\pi$에서 $\sin A>0$이므로
 
 $$
-a=2R\sin A=6\cdot\frac{4\sqrt{2}}{9}=\frac{8\sqrt{2}}{3}
+\sin A=\sqrt{1-\left(\frac{7}{9}\right)^{2}}
+=\sqrt{\frac{32}{81}}
+=\frac{4\sqrt{2}}{9}
 $$
 
+예요.
 
+사인법칙으로 변 $\mathrm{BC}$의 길이를 구하면
 
-$b=c=\dfrac{3}{2}a$이므로 넓이 $S$는 아래와 같아요.
+$$
+a=2R\sin A
+=6\cdot\frac{4\sqrt{2}}{9}
+=\frac{8\sqrt{2}}{3}
+$$
 
-
+이고, $b=c=\dfrac{3}{2}a$이므로 삼각형의 넓이 $S$는
 
 $$
 \begin{aligned}
@@ -91,6 +81,266 @@ S
 \end{aligned}
 $$
 
+예요.
 
+따라서 정답은 **⑤**예요.
+
+## 풀이: 사인법칙과 코사인법칙을 이용한 풀이
+
+삼각형 $\mathrm{ABC}$의 세 변 $\mathrm{BC}$, $\mathrm{CA}$, $\mathrm{AB}$의 길이를 각각 $a$, $b$, $c$라 하고, 외접원의 반지름의 길이를 $R$이라 하자. 외접원의 넓이가 $9\pi$이므로 $\pi R^2 = 9\pi$에서 $R = 3$이다.
+
+조건 (나)에서 $\cos B = \cos C$이고 $0 < B < \pi$, $0 < C < \pi$이므로 $B = C$이다. 따라서 삼각형 $\mathrm{ABC}$는 $b = c$인 이등변삼각형이다.
+
+조건 (가)에서 $3\sin A = 2\sin B$이고 사인법칙에 의하여 $\sin A = \frac{a}{2R}$, $\sin B = \frac{b}{2R}$이므로
+
+$$
+3 \cdot \frac{a}{2R} = 2 \cdot \frac{b}{2R}
+\implies 3a = 2b
+$$
+
+이다. 양수 $k$에 대하여 $a = 2k$, $b = c = 3k$라 하자.
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙을 적용하면
+
+$$
+\cos A = \frac{b^2 + c^2 - a^2}{2bc}
+= \frac{9k^2 + 9k^2 - 4k^2}{2 \cdot 3k \cdot 3k}
+= \frac{14}{18}
+= \frac{7}{9}
+$$
+
+이다. $0 < A < \pi$에서 $\sin A > 0$이므로
+
+$$
+\sin A = \sqrt{1 - \cos^2 A}
+= \sqrt{1 - \left(\frac{7}{9}\right)^2}
+= \frac{4\sqrt{2}}{9}
+$$
+
+이다. 사인법칙에 의하여 $a = 2R\sin A$이므로
+
+$$
+2k = 2 \cdot 3 \cdot \frac{4\sqrt{2}}{9}
+= \frac{8\sqrt{2}}{3}
+\implies k = \frac{4\sqrt{2}}{3}
+$$
+
+이고, $b = c = 3k = 4\sqrt{2}$이다.
+
+따라서 삼각형 $\mathrm{ABC}$의 넓이는
+
+$$
+\frac{1}{2}bc\sin A
+= \frac{1}{2} \cdot 4\sqrt{2} \cdot 4\sqrt{2} \cdot \frac{4\sqrt{2}}{9}
+= \frac{64\sqrt{2}}{9}
+$$
+
+이다.
+
+따라서 정답은 **⑤**예요.
+
+## 풀이: 이등변삼각형의 성질과 수선의 발을 이용한 풀이
+
+외접원의 넓이가 $9\pi$이므로 반지름의 길이는 $R = 3$이다. 조건 (나)에서 $0 < B, C < \pi$이고 $\cos B = \cos C$이므로 $B = C$, 즉 $\overline{\mathrm{AB}} = \overline{\mathrm{AC}}$이다. 조건 (가)와 사인법칙에 의하여 $\overline{\mathrm{BC}} : \overline{\mathrm{AC}} = \sin A : \sin B = 2 : 3$이므로, 양수 $k$에 대하여
+
+$$
+\overline{\mathrm{BC}} = 2k, \qquad \overline{\mathrm{AB}} = \overline{\mathrm{AC}} = 3k
+$$
+
+라 두자.
+
+꼭짓점 $\mathrm{A}$에서 변 $\mathrm{BC}$에 내린 수선의 발을 $\mathrm{H}$라 하면 이등변삼각형의 성질에 의해
+
+$$
+\overline{\mathrm{BH}} = \overline{\mathrm{CH}} = k
+$$
+
+이다. 직각삼각형 $\mathrm{ABH}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{AH}}
+= \sqrt{\overline{\mathrm{AB}}^2 - \overline{\mathrm{BH}}^2}
+= \sqrt{(3k)^2 - k^2}
+= 2\sqrt{2}k
+$$
+
+이다. 따라서
+
+$$
+\sin B = \frac{\overline{\mathrm{AH}}}{\overline{\mathrm{AB}}}
+= \frac{2\sqrt{2}k}{3k}
+= \frac{2\sqrt{2}}{3}
+$$
+
+이고, 삼각형 $\mathrm{ABC}$에서 사인법칙을 적용하면
+
+$$
+\overline{\mathrm{AC}} = 2R\sin B
+= 2 \cdot 3 \cdot \frac{2\sqrt{2}}{3}
+= 4\sqrt{2}
+$$
+
+이므로 $3k = 4\sqrt{2}$에서 $k = \dfrac{4\sqrt{2}}{3}$이다.
+
+따라서 삼각형 $\mathrm{ABC}$의 넓이는
+
+$$
+\frac{1}{2} \times \overline{\mathrm{BC}} \times \overline{\mathrm{AH}}
+= \frac{1}{2} \times 2k \times 2\sqrt{2}k
+= 2\sqrt{2}k^2
+= 2\sqrt{2} \cdot \left(\frac{4\sqrt{2}}{3}\right)^2
+= \frac{64\sqrt{2}}{9}
+$$
+
+이다.
+
+따라서 정답은 **⑤**예요.
+
+## 풀이: 외접원의 중심과 피타고라스 정리를 이용한 기하적 풀이
+
+외접원의 반지름의 길이는 $R = 3$이다. 조건 (가), (나)와 사인법칙에 의해 $\overline{\mathrm{BC}} = 2k$, $\overline{\mathrm{AB}} = \overline{\mathrm{AC}} = 3k$ ($k > 0$)로 둘 수 있다. 꼭짓점 $\mathrm{A}$에서 변 $\mathrm{BC}$에 내린 수선의 발을 $\mathrm{H}$라 하면
+
+$$
+\overline{\mathrm{BH}} = k, \qquad \overline{\mathrm{AH}} = 2\sqrt{2}k
+$$
+
+이다.
+
+세 변의 길이의 비가 $2:3:3$이므로 가장 큰 각의 코사인은
+
+$$
+\frac{2^2 + 3^2 - 3^2}{2 \cdot 2 \cdot 3} = \frac{1}{3} > 0
+$$
+
+이어서 삼각형 $\mathrm{ABC}$는 예각삼각형이고, 외접원의 중심 $\mathrm{O}$는 삼각형 내부에 있다. 따라서 $\mathrm{O}$는 선분 $\mathrm{AH}$ 위에 있고
+
+$$
+\overline{\mathrm{OH}} = \overline{\mathrm{AH}} - \overline{\mathrm{AO}} = 2\sqrt{2}k - 3
+$$
+
+이다. 직각삼각형 $\mathrm{OBH}$에서 $\overline{\mathrm{OB}} = R = 3$이므로 피타고라스 정리에 의하여
+
+$$
+(2\sqrt{2}k - 3)^2 + k^2 = 3^2
+$$
+
+$$
+8k^2 - 12\sqrt{2}k + 9 + k^2 = 9
+$$
+
+$$
+9k^2 - 12\sqrt{2}k = 0
+$$
+
+이다. $k > 0$이므로
+
+$$
+k = \frac{12\sqrt{2}}{9} = \frac{4\sqrt{2}}{3}
+$$
+
+이다.
+
+따라서 삼각형 $\mathrm{ABC}$의 넓이는
+
+$$
+\frac{1}{2} \times \overline{\mathrm{BC}} \times \overline{\mathrm{AH}}
+= \frac{1}{2} \times 2k \times 2\sqrt{2}k
+= 2\sqrt{2}k^2
+= 2\sqrt{2} \cdot \frac{32}{9}
+= \frac{64\sqrt{2}}{9}
+$$
+
+이다.
+
+따라서 정답은 **⑤**예요.
+
+## 풀이: 삼각함수의 배각 공식을 이용한 풀이
+
+조건 (나)에서 $0 < B, C < \pi$이고 $\cos B = \cos C$이므로 $B = C$이다. 삼각형의 세 내각의 합이 $\pi$이므로 $A = \pi - 2B$이다. 이를 조건 (가)의 $3\sin A = 2\sin B$에 대입하면
+
+$$
+3\sin(\pi - 2B) = 2\sin B
+$$
+
+$$
+3\sin 2B = 2\sin B
+$$
+
+이다. 사인 함수의 배각 공식 $\sin 2B = 2\sin B\cos B$를 적용하면
+
+$$
+6\sin B\cos B = 2\sin B
+$$
+
+이고, $0 < B < \pi$에서 $\sin B > 0$이므로 $\cos B = \dfrac{1}{3}$이다.
+
+따라서
+
+$$
+\sin B = \sin C
+= \sqrt{1 - \left(\frac{1}{3}\right)^2}
+= \frac{2\sqrt{2}}{3}
+$$
+
+이고, 조건 (가)에 의해
+
+$$
+\sin A = \frac{2}{3}\sin B
+= \frac{4\sqrt{2}}{9}
+$$
+
+이다.
+
+외접원의 넓이가 $9\pi$이므로 반지름의 길이는 $R = 3$이다. 사인법칙으로 세 변의 길이를 $a = 2R\sin A$, $b = 2R\sin B$, $c = 2R\sin C$로 나타내어 넓이 공식 $S = \frac{1}{2}bc\sin A$에 대입하면
+
+$$
+S = 2R^2\sin A\sin B\sin C
+$$
+
+이므로
+
+$$
+S = 2 \cdot 3^2 \cdot \frac{4\sqrt{2}}{9} \cdot \frac{2\sqrt{2}}{3} \cdot \frac{2\sqrt{2}}{3}
+= \frac{64\sqrt{2}}{9}
+$$
+
+이다.
+
+따라서 정답은 **⑤**예요.
+
+## 풀이: 헤론의 공식과 외접원의 넓이 공식을 이용한 풀이
+
+외접원의 반지름의 길이는 $R = 3$이다. 조건 (가), (나)와 사인법칙에 의해 삼각형 $\mathrm{ABC}$의 세 변의 길이를 $a = 2k$, $b = 3k$, $c = 3k$ ($k > 0$)라 하자.
+
+삼각형 $\mathrm{ABC}$의 넓이 $S$를 외접원의 반지름 $R$을 이용하여 나타내면
+
+$$
+S = \frac{abc}{4R}
+= \frac{2k \cdot 3k \cdot 3k}{4 \cdot 3}
+= \frac{3}{2}k^3
+$$
+
+이다. 한편, $s = \frac{a + b + c}{2} = \frac{2k + 3k + 3k}{2} = 4k$라 하고 헤론의 공식을 적용하면
+
+$$
+S = \sqrt{s(s - a)(s - b)(s - c)}
+= \sqrt{4k \cdot 2k \cdot k \cdot k}
+= 2\sqrt{2}k^2
+$$
+
+이다. 두 식이 같으므로
+
+$$
+\frac{3}{2}k^3 = 2\sqrt{2}k^2
+$$
+
+이고, $k > 0$이므로 $k = \dfrac{4\sqrt{2}}{3}$이다. 따라서 삼각형 $\mathrm{ABC}$의 넓이는
+
+$$
+S = \frac{3}{2}\left(\frac{4\sqrt{2}}{3}\right)^3
+= \frac{64\sqrt{2}}{9}
+$$
+
+이다.
 
 따라서 정답은 **⑤**예요.

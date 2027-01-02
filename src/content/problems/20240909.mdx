@@ -5,17 +5,15 @@ $0 \leq x \leq 2\pi$일 때, 부등식 $\cos x \leq \sin \frac{\pi}{7}$를 만�
 
 
 ## 풀이
-$\sin\dfrac{\pi}{7}>0$이므로 아래와 같아요.
+$\sin\dfrac{\pi}{7}=\cos\left(\dfrac{\pi}{2}-\dfrac{\pi}{7}\right)=\cos\dfrac{5\pi}{14}$이므로 주어진 부등식은 아래와 같아요.
 
 
 
-$$
-\sin\frac{\pi}{7}=\cos\left(\frac{\pi}{2}-\frac{\pi}{7}\right)=\cos\frac{5\pi}{14}
-$$
 
 
 
-이므로 부등식은 아래와 같아요.
+
+
 
 
 
@@ -25,7 +23,6 @@ $$
 
 
 
-와 같아요.
 
 
 
@@ -33,7 +30,7 @@ $$
 
 
 
-$0\le x\le 2\pi$에서 $\cos x$는 $x=\dfrac{5\pi}{14}$와 $x=2\pi-\dfrac{5\pi}{14}$에서 $\cos\dfrac{5\pi}{14}$와 같고, 그 **사이**에서 값이 더 작아요. 따라서 아래와 같아요.
+$y=\cos x$의 그래프는 직선 $x=\pi$에 대하여 대칭이고, $[0,\pi]$에서 감소하고 $[\pi,2\pi]$에서 증가해요. 따라서 $0\le x\le 2\pi$에서 $\cos x=\cos\dfrac{5\pi}{14}$의 해는 $x=\dfrac{5\pi}{14}$와 $x=2\pi-\dfrac{5\pi}{14}$이고, $\cos x\le\cos\dfrac{5\pi}{14}$는 그 **사이**에서 성립해요. 즉 아래와 같아요.
 
 
 
@@ -49,8 +46,237 @@ $$
 
 
 
-(대칭으로 $\dfrac{\pi}{2}-\alpha=\beta-\dfrac{3\pi}{2}=t=\dfrac{\pi}{7}$를 써도 같은 결과예요.)
+(또한 $\dfrac{\pi}{2}-\alpha=\beta-\dfrac{3\pi}{2}=\dfrac{\pi}{7}$이므로 $\alpha$와 $\beta$의 대칭 관계로 확인해도 같은 결과예요.)
 
 
 
 따라서 정답은 **③**예요.
+
+
+## 풀이: 사인함수로 통일하고 평행이동한 그래프를 이용하는 풀이
+
+$\cos x=\sin\left(x+\dfrac{\pi}{2}\right)$이므로 주어진 부등식은
+
+$$
+\sin\left(x+\frac{\pi}{2}\right)\le\sin\frac{\pi}{7}
+$$
+
+예요. $t=x+\dfrac{\pi}{2}$로 치환하면 $0\le x\le2\pi$에서
+
+$$
+\frac{\pi}{2}\le t\le\frac{5\pi}{2}
+$$
+
+이고, 부등식은
+
+$$
+\sin t\le\sin\frac{\pi}{7}
+\quad\left(\frac{\pi}{2}\le t\le\frac{5\pi}{2}\right)
+$$
+
+예요.
+
+$y=\sin t$의 그래프는 직선 $t=\dfrac{\pi}{2}$에 대하여 대칭이고 주기가 $2\pi$예요. 구간 $\left[\dfrac{\pi}{2},\dfrac{5\pi}{2}\right]$에서 방정식 $\sin t=\sin\dfrac{\pi}{7}$의 두 해는
+
+$$
+t=\pi-\frac{\pi}{7}=\frac{6\pi}{7},
+\qquad
+t=2\pi+\frac{\pi}{7}=\frac{15\pi}{7}
+$$
+
+예요. $y=\sin t$는 $\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$에서 감소하고 $\left[\dfrac{3\pi}{2},\dfrac{5\pi}{2}\right]$에서 증가하므로, $\sin t\le\sin\dfrac{\pi}{7}$을 만족시키는 $t$의 값의 범위는
+
+$$
+\frac{6\pi}{7}\le t\le\frac{15\pi}{7}
+$$
+
+예요. 따라서 $x=t-\dfrac{\pi}{2}$에서
+
+$$
+\alpha=\frac{6\pi}{7}-\frac{\pi}{2}=\frac{5\pi}{14},
+\qquad
+\beta=\frac{15\pi}{7}-\frac{\pi}{2}=\frac{23\pi}{14}
+$$
+
+이고
+
+$$
+\beta-\alpha
+=\frac{15\pi}{7}-\frac{6\pi}{7}
+=\frac{9\pi}{7}
+$$
+
+예요.
+
+
+## 풀이: 사인함수로 통일하고 대칭이동한 그래프를 이용하는 풀이
+
+$\cos x=\sin\left(\dfrac{\pi}{2}-x\right)$이므로 주어진 부등식은
+
+$$
+\sin\left(\frac{\pi}{2}-x\right)\le\sin\frac{\pi}{7}
+$$
+
+예요. $t=\dfrac{\pi}{2}-x$로 치환하면 $0\le x\le2\pi$에서
+
+$$
+-\frac{3\pi}{2}\le t\le\frac{\pi}{2}
+$$
+
+이고, 부등식은
+
+$$
+\sin t\le\sin\frac{\pi}{7}
+\quad\left(-\frac{3\pi}{2}\le t\le\frac{\pi}{2}\right)
+$$
+
+예요.
+
+$y=\sin t$는 $\left[-\dfrac{3\pi}{2},-\dfrac{\pi}{2}\right]$에서 감소하고 $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$에서 증가해요. 구간 $\left[-\dfrac{3\pi}{2},\dfrac{\pi}{2}\right]$에서 방정식 $\sin t=\sin\dfrac{\pi}{7}$의 두 해는
+
+$$
+t=-\pi-\frac{\pi}{7}=-\frac{8\pi}{7},
+\qquad
+t=\frac{\pi}{7}
+$$
+
+예요. 따라서 $\sin t\le\sin\dfrac{\pi}{7}$을 만족시키는 $t$의 값의 범위는
+
+$$
+-\frac{8\pi}{7}\le t\le\frac{\pi}{7}
+$$
+
+예요. $x=\dfrac{\pi}{2}-t$이므로
+
+$$
+\alpha=\frac{\pi}{2}-\frac{\pi}{7}=\frac{5\pi}{14},
+\qquad
+\beta=\frac{\pi}{2}+\frac{8\pi}{7}=\frac{23\pi}{14}
+$$
+
+이고
+
+$$
+\beta-\alpha
+=\left(\frac{\pi}{2}+\frac{8\pi}{7}\right)
+-\left(\frac{\pi}{2}-\frac{\pi}{7}\right)
+=\frac{9\pi}{7}
+$$
+
+예요.
+
+
+## 풀이: 단위원과 호의 중심각을 이용하는 풀이
+
+좌표평면 위의 단위원 $X^2+Y^2=1$에서 각 $x$의 동경이 단위원과 만나는 점의 좌표는
+
+$$
+(X,Y)=(\cos x,\sin x)
+$$
+
+이므로 주어진 부등식은
+
+$$
+X\le\sin\frac{\pi}{7}
+$$
+
+과 같아요.
+
+제1사분면에서 각 $\dfrac{\pi}{7}$의 동경이 단위원과 만나는 점을
+
+$$
+A\left(\cos\frac{\pi}{7},\sin\frac{\pi}{7}\right)
+$$
+
+라 해요. 점 $A$를 직선 $Y=X$에 대하여 대칭이동한 점을
+
+$$
+P\left(\sin\frac{\pi}{7},\cos\frac{\pi}{7}\right)
+$$
+
+라 하면, 동경 $OP$가 나타내는 각의 크기는
+
+$$
+\alpha=\frac{\pi}{2}-\frac{\pi}{7}=\frac{5\pi}{14}
+$$
+
+예요.
+
+점 $P$를 $X$축에 대하여 대칭이동한 점을
+
+$$
+Q\left(\sin\frac{\pi}{7},-\cos\frac{\pi}{7}\right)
+$$
+
+라 하면, 구간 $[0,2\pi]$에서 동경 $OQ$가 나타내는 각의 크기는
+
+$$
+\beta=2\pi-\alpha
+=2\pi-\frac{5\pi}{14}
+=\frac{23\pi}{14}
+$$
+
+예요.
+
+단위원 위에서 $X\le\sin\dfrac{\pi}{7}$을 만족시키는 점은 직선 $X=\sin\dfrac{\pi}{7}$의 왼쪽에 있으므로, 각 $x$의 범위는 점 $P$에서 시계 반대 방향으로 점 $Q$까지의 호에 대응하여
+
+$$
+\alpha\le x\le\beta
+$$
+
+예요. 따라서
+
+$$
+\beta-\alpha
+=2\pi-2\alpha
+=2\pi-2\left(\frac{\pi}{2}-\frac{\pi}{7}\right)
+=\pi+\frac{2\pi}{7}
+=\frac{9\pi}{7}
+$$
+
+예요.
+
+
+## 풀이: $y=\sin x$와 $y=\cos x$의 그래프의 대칭성을 이용하는 풀이
+
+두 함수 $y=\cos x$와 $y=\sin x$의 그래프는 직선 $x=\dfrac{\pi}{4}$에 대하여 서로 대칭이에요. 곡선 $y=\sin x$ 위의 점
+
+$$
+\left(\frac{\pi}{7},\sin\frac{\pi}{7}\right)
+$$
+
+을 직선 $x=\dfrac{\pi}{4}$에 대하여 대칭이동한 점은
+
+$$
+\left(\frac{\pi}{2}-\frac{\pi}{7},\sin\frac{\pi}{7}\right)
+=\left(\frac{5\pi}{14},\sin\frac{\pi}{7}\right)
+$$
+
+이고, 이 점은 곡선 $y=\cos x$ 위에 있어요. 따라서 방정식 $\cos x=\sin\dfrac{\pi}{7}$의 구간 $[0,\pi]$에서의 해는
+
+$$
+\alpha=\frac{5\pi}{14}
+$$
+
+예요.
+
+또한 $y=\cos x$의 그래프는 직선 $x=\pi$에 대하여 대칭이고, $[0,\pi]$에서 감소하고 $[\pi,2\pi]$에서 증가해요. 따라서 부등식 $\cos x\le\sin\dfrac{\pi}{7}$의 해는 $\alpha\le x\le\beta$이고, 두 경계 $\alpha$, $\beta$는 직선 $x=\pi$에 대하여 대칭이므로
+
+$$
+\frac{\alpha+\beta}{2}=\pi
+\quad\Rightarrow\quad
+\beta=2\pi-\alpha
+$$
+
+예요. 그러므로
+
+$$
+\beta-\alpha
+=(2\pi-\alpha)-\alpha
+=2(\pi-\alpha)
+=2\left(\pi-\frac{5\pi}{14}\right)
+=2\cdot\frac{9\pi}{14}
+=\frac{9\pi}{7}
+$$
+
+예요.

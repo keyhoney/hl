@@ -237,6 +237,22 @@
   box-shadow: 0 24px 60px -42px rgb(23 27 53 / 0.75);
 }
 
+.home-hero-title-initial {
+  position: relative;
+  color: var(--color-amber-200);
+  font-weight: 700;
+}
+
+.home-hero-title-initial::after {
+  position: absolute;
+  inset-inline: 0.06em;
+  bottom: -0.08em;
+  height: 1px;
+  border-radius: 9999px;
+  background-color: rgb(234 215 172 / 0.5);
+  content: "";
+}
+
 .home-quick-links > a {
   border-color: var(--border-default);
   border-radius: 0.75rem;

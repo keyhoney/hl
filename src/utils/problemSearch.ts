@@ -12,6 +12,7 @@ export function problemSearchBlob(problem: Problem): string {
     .join(' ');
 
   return [
+    problem.id,
     problem.examName,
     problem.subject,
     problem.unitName,

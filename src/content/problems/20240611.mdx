@@ -98,3 +98,108 @@ $$
 
 
 따라서 정답은 **③**예요.
+
+
+## 풀이: 점과 직선 사이의 거리 공식과 선분의 차를 이용하는 풀이
+
+곡선 $y=x^2$ 위의 점 $(a,a^2)$과 직선 $2tx-y-1=0$ 사이의 거리를 $d$라 하면
+$$
+d=\frac{|2ta-a^2-1|}{\sqrt{4t^2+1}}
+=\frac{|(a-t)^2+(1-t^2)|}{\sqrt{4t^2+1}}
+$$
+이에요. $0<t<1$이므로 $1-t^2>0$이고, 따라서 $d$는 $a=t$일 때 최솟값을 가져요. 즉
+$$
+\mathrm{P}(t,t^2)
+$$
+이에요. 한편 직선 $\mathrm{OP}$는 $y=tx$이므로 직선 $y=2tx-1$과의 교점은
+$$
+tx=2tx-1\quad\Rightarrow\quad x=\frac1t
+$$
+에서
+$$
+\mathrm{Q}\left(\frac1t,1\right)
+$$
+이에요. $0<t<1$이면 $0<t<\dfrac1t$이므로 세 점 $\mathrm O,\mathrm P,\mathrm Q$는 이 순서대로 한 직선 위에 있어요. 이때
+$$
+\overline{\mathrm{OP}}=\sqrt{t^2+t^4}=t\sqrt{1+t^2},
+$$
+$$
+\overline{\mathrm{OQ}}=\sqrt{\frac1{t^2}+1}=\frac{\sqrt{1+t^2}}t
+$$
+이므로
+$$
+\overline{\mathrm{PQ}}
+=\overline{\mathrm{OQ}}-\overline{\mathrm{OP}}
+=\left(\frac1t-t\right)\sqrt{1+t^2}
+=\frac{(1-t)(1+t)\sqrt{1+t^2}}t
+$$
+이에요. 따라서
+$$
+\lim_{t\to1-}\frac{\overline{\mathrm{PQ}}}{1-t}
+=\lim_{t\to1-}\frac{(1+t)\sqrt{1+t^2}}t
+=2\sqrt2
+$$
+이에요.
+
+
+## 풀이: 점과 직선 사이의 거리와 삼각비를 이용하는 풀이
+
+$\mathrm{P}(t,t^2)$에서 직선 $l:2tx-y-1=0$에 내린 수선의 발을 $\mathrm H$라 하면
+$$
+\overline{\mathrm{PH}}
+=\frac{|2t^2-t^2-1|}{\sqrt{4t^2+1}}
+=\frac{1-t^2}{\sqrt{4t^2+1}}
+$$
+이에요. 직선 $\mathrm{OP}$의 기울기는 $t$, 직선 $l$의 기울기는 $2t$이므로 두 직선이 이루는 예각을 $\theta$라 하면
+$$
+\tan\theta
+=\frac{2t-t}{1+2t\cdot t}
+=\frac{t}{1+2t^2}
+$$
+이에요. 따라서
+$$
+\sin\theta
+=\frac{t}{\sqrt{t^2+(1+2t^2)^2}}
+=\frac{t}{\sqrt{(4t^2+1)(t^2+1)}}
+$$
+이에요. 직각삼각형 $\mathrm{PHQ}$에서 $\angle\mathrm{HQP}=\theta$이므로
+$$
+\overline{\mathrm{PQ}}
+=\frac{\overline{\mathrm{PH}}}{\sin\theta}
+=\frac{1-t^2}{\sqrt{4t^2+1}}
+\cdot\frac{\sqrt{(4t^2+1)(t^2+1)}}t
+=\frac{(1-t)(1+t)\sqrt{t^2+1}}t
+$$
+이에요. 따라서
+$$
+\lim_{t\to1-}\frac{\overline{\mathrm{PQ}}}{1-t}
+=\lim_{t\to1-}\frac{(1+t)\sqrt{t^2+1}}t
+=2\sqrt2
+$$
+이에요.
+
+
+## 풀이: 닮음을 이용하는 풀이
+
+$\mathrm{P}(t,t^2)$과 $\mathrm{Q}\left(\dfrac1t,1\right)$은 제1사분면에서 반직선 $\mathrm{OP}$ 위에 순서대로 놓여 있어요. 두 점 $\mathrm P,\mathrm Q$에서 $x$축에 내린 수선의 발로 만들어지는 두 직각삼각형은 서로 닮음이고, 닮음비는 $y$좌표의 비예요. 따라서
+$$
+\frac{\overline{\mathrm{PQ}}}{\overline{\mathrm{OQ}}}
+=\frac{1-t^2}{1}
+=1-t^2
+$$
+이므로
+$$
+\overline{\mathrm{PQ}}=(1-t^2)\overline{\mathrm{OQ}}
+$$
+이에요. 이때
+$$
+\overline{\mathrm{OQ}}=\sqrt{\frac1{t^2}+1}
+$$
+이므로
+$$
+\lim_{t\to1-}\frac{\overline{\mathrm{PQ}}}{1-t}
+=\lim_{t\to1-}\frac{(1-t^2)\overline{\mathrm{OQ}}}{1-t}
+=\lim_{t\to1-}(1+t)\overline{\mathrm{OQ}}
+=2\sqrt2
+$$
+이에요.

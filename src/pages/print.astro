@@ -26,11 +26,21 @@ const subjectStats = ALL_SUBJECTS.map((subject) => {
   <div class="print-app" data-cart-print>
     {/* Menu landing (no ?ids=, ?book=, ?all= params) */}
     <section class="print-landing" data-print-landing hidden>
-      <p class="print-landing-kicker">PRINT &amp; PDF ARCHIVE</p>
-      <h1 class="print-landing-title">문제집 PDF 출력</h1>
-      <p class="print-landing-description">
-        모든 문제집은 A4 세로 2단 분할 레이아웃으로 생성되며, 각 문항 상단에 정답과 웹 해설 바로가기 링크가 포함됩니다.
-      </p>
+      <header class="brand-hero relative overflow-hidden rounded-2xl px-6 py-9 text-white sm:px-10 sm:py-11">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold tracking-wide text-indigo-100">
+            <span>문제집 PDF 출력</span>
+            <span aria-hidden="true" class="text-white/40">·</span>
+            <span>PRINT &amp; PDF ARCHIVE</span>
+          </div>
+          <h1 class="text-2xl font-extrabold leading-[1.22] tracking-tight sm:text-4xl">
+            기출을 모아 <span class="text-indigo-200">나만의 문제집</span>으로
+          </h1>
+          <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
+            모든 문제집은 A4 세로 2단 분할 레이아웃으로 생성되며, 각 문항 상단에 정답과 웹 해설 바로가기 링크가 포함됩니다.
+          </p>
+        </div>
+      </header>
 
       <div class="print-landing-grid">
         <a href="/cart" class="print-landing-card">

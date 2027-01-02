@@ -74,3 +74,143 @@ $$
 
 
 따라서 정답은 **②**예요.
+
+
+## 풀이: 각 영역의 넓이를 따로 구하는 풀이
+
+$0\le x\le2$에서 $f(x)\ge0$이므로
+$$
+\begin{aligned}
+\text{($A$의 넓이)}
+&=\int_0^2 k(x^3-5x^2+6x)\,dx \\
+&=k\left[\frac14x^4-\frac53x^3+3x^2\right]_0^2 \\
+&=k\left(4-\frac{40}{3}+12\right)
+=\frac83k
+\end{aligned}
+$$
+이에요. 또 $2\le x\le3$에서 $f(x)\le0$이므로
+$$
+\begin{aligned}
+\text{($B$의 넓이)}
+&=-\int_2^3 k(x^3-5x^2+6x)\,dx \\
+&=-k\left[\frac14x^4-\frac53x^3+3x^2\right]_2^3 \\
+&=-k\left\{\left(\frac{81}{4}-45+27\right)-\frac83\right\} \\
+&=-k\left(\frac94-\frac83\right)
+=\frac5{12}k
+\end{aligned}
+$$
+이에요. 따라서
+$$
+\frac83k-\frac5{12}k
+=\frac{27}{12}k
+=\frac94k
+=3
+$$
+이므로
+$$
+k=\frac43
+$$
+이에요.
+
+
+## 풀이: 식을 변형하여 다항함수의 넓이 공식을 이용하는 풀이
+
+$\text{($A$의 넓이)}-\text{($B$의 넓이)}=\displaystyle\int_0^3 f(x)\,dx$이고
+$$
+\begin{aligned}
+f(x)
+&=kx(x-2)(x-3) \\
+&=kx\{(x-3)+1\}(x-3) \\
+&=kx(x-3)^2+kx(x-3)
+\end{aligned}
+$$
+이에요. 두 공식
+$$
+\int_\alpha^\beta (x-\alpha)(x-\beta)^2\,dx
+=\frac{(\beta-\alpha)^4}{12},
+$$
+$$
+\int_\alpha^\beta (x-\alpha)(x-\beta)\,dx
+=-\frac{(\beta-\alpha)^3}{6}
+$$
+를 적용하면
+$$
+\begin{aligned}
+\int_0^3 f(x)\,dx
+&=k\int_0^3 x(x-3)^2\,dx+k\int_0^3 x(x-3)\,dx \\
+&=k\cdot\frac{3^4}{12}-k\cdot\frac{3^3}{6} \\
+&=\frac{81}{12}k-\frac{27}{6}k
+=\frac94k
+\end{aligned}
+$$
+이에요. 이것이 $3$이므로
+$$
+k=\frac43
+$$
+이에요.
+
+
+## 풀이: 평행이동과 우함수·기함수의 정적분 성질을 이용하는 풀이
+
+$\text{($A$의 넓이)}-\text{($B$의 넓이)}=\displaystyle\int_0^3 f(x)\,dx$에서
+$$
+x=t+\frac32
+$$
+로 치환하면 적분 구간은 $\left[-\dfrac32,\dfrac32\right]$이고
+$$
+\begin{aligned}
+f\left(t+\frac32\right)
+&=k\left(t+\frac32\right)\left(t-\frac12\right)\left(t-\frac32\right) \\
+&=k\left(t^2-\frac94\right)\left(t-\frac12\right) \\
+&=k\left(t^3-\frac12t^2-\frac94t+\frac98\right)
+\end{aligned}
+$$
+이에요. 적분 구간이 원점에 대하여 대칭이므로 홀수 차수 항의 정적분은 $0$이고,
+$$
+\begin{aligned}
+\int_0^3 f(x)\,dx
+&=\int_{-3/2}^{3/2}k\left(-\frac12t^2+\frac98\right)\,dt \\
+&=2k\int_0^{3/2}\left(-\frac12t^2+\frac98\right)\,dt \\
+&=2k\left[-\frac16t^3+\frac98t\right]_0^{3/2} \\
+&=2k\left(-\frac9{16}+\frac{27}{16}\right)
+=\frac94k
+\end{aligned}
+$$
+이에요. 이것이 $3$이므로
+$$
+k=\frac43
+$$
+이에요.
+
+
+## 풀이: 서로 다른 세 실근을 갖는 삼차함수의 넓이 공식을 이용하는 풀이
+
+삼차함수 $y=a(x-\alpha)(x-\beta)(x-\gamma)$ ($\alpha<\beta<\gamma$)의 그래프와 $x$축으로 둘러싸인 두 영역의 넓이는 각각
+$$
+S_1=\frac{|a|}{12}(\beta-\alpha)^3(2\gamma-\alpha-\beta),
+$$
+$$
+S_2=\frac{|a|}{12}(\gamma-\beta)^3(\beta+\gamma-2\alpha)
+$$
+이에요. 여기서 $\alpha=0$, $\beta=2$, $\gamma=3$, $a=k>0$이므로
+$$
+\text{($A$의 넓이)}
+=\frac{k}{12}\cdot2^3\cdot(6-0-2)
+=\frac83k,
+$$
+$$
+\text{($B$의 넓이)}
+=\frac{k}{12}\cdot1^3\cdot(2+3-0)
+=\frac5{12}k
+$$
+이에요. 따라서
+$$
+\frac83k-\frac5{12}k
+=\frac94k
+=3
+$$
+에서
+$$
+k=\frac43
+$$
+이에요.

@@ -1,4 +1,5 @@
 ## 문제
+
 그림과 같이 곡선 $y = 1 - 2^{- x}$ 위의 제$1$사분면에 있는 점 $A$를 지나고 $y$축에 평행한 직선이 곡선 $y = 2^{x}$과 만나는 점을 $B$라 하자. 점 $A$를 지나고 $x$축에 평행한 직선이 곡선 $y = 2^{x}$과 만나는 점을 $C$, 점 $C$를 지나고 $y$축에 평행한 직선이 곡선 $y = 1 - 2^{- x}$과 만나는 점을 $D$라 하자. $\overline{AB} = 2\overline{CD}$일 때, 사각형 $ABCD$의 넓이는? \[4점\]
 
 ![](/images/docx2mdx/250612-20260604-131335/media/image2.webp)
@@ -9,95 +10,350 @@
 
 
 ## 풀이
-점 $A$의 $x$좌표를 $k$($k>0$), 점 $C$의 $x$좌표를 $m$이라 해요.
 
-
+점 $A$의 $x$좌표를 $k$ ($k>0$), 점 $C$의 $x$좌표를 $m$이라 하면
 
 $$
 A(k,\,1-2^{-k}),\quad B(k,\,2^{k}),\quad C(m,\,2^{m}),\quad D(m,\,1-2^{-m})
 $$
 
+이에요.
 
-
-$A$와 $C$를 잇는 직선이 $x$축에 평행하므로 아래와 같아요.
-
-
+$A$와 $C$의 $y$좌표가 같으므로
 
 $$
 1-2^{-k}=2^{m}
 \quad\cdots\cdots\text{㉠}
 $$
 
+이에요. $k>0$에서 $0<2^{-k}<1$이므로 $0<2^{m}=1-2^{-k}<1$, 즉 $m<0$이에요. 따라서 점 $B$는 점 $A$보다 위에 있고, 점 $D$는 $x$축 아래에 있어요.
 
-
-$y$축 방향 거리는 아래와 같아요.
-
-
+두 선분의 길이는
 
 $$
-\overline{AB}=2^{k}+2^{-k}-1,\quad
-\overline{CD}=2^{m}+2^{-m}-1
+\overline{AB}=2^{k}-\left(1-2^{-k}\right)=2^{k}+2^{-k}-1
 $$
 
+$$
+\overline{CD}=2^{m}-\left(1-2^{-m}\right)=2^{m}+2^{-m}-1
+$$
 
-
-$\overline{AB}=2\overline{CD}$에서 아래와 같아요.
-
-
+이에요. $\overline{AB}=2\overline{CD}$에서
 
 $$
-2^{k}+2^{-k}-1=2(2^{m}+2^{-m}-1)
+2^{k}+2^{-k}-1=2\left(2^{m}+2^{-m}-1\right)
 \quad\cdots\cdots\text{㉡}
 $$
 
-
-
-$2^{k}=a$($a>0$)로 두고 ㉠을 ㉡에 대입하면 $2^{m}=1-2^{-k}=1-\dfrac{1}{a}$이므로, 정리하면 $a=3$이에요. 따라서 아래와 같아요.
-
-
+이에요. $a=2^{k}$라 하면 $k>0$이므로 $a>1$이고, ㉠에서
 
 $$
-k=\log_{2}3,\quad 2^{-k}=\frac{1}{3},\quad
-m=\log_{2}\frac{2}{3}
+2^{m}=1-\frac{1}{a}=\frac{a-1}{a},
+\qquad
+2^{-m}=\frac{a}{a-1}
 $$
 
-
-
-좌표는 아래와 같아요.
-
-
+이에요. 이를 ㉡에 대입하면
 
 $$
-A\!\left(\log_{2}3,\,\frac{2}{3}\right),\
-B\!\left(\log_{2}3,\,3\right),\
-C\!\left(\log_{2}\frac{2}{3},\,\frac{2}{3}\right),\
-D\!\left(\log_{2}\frac{2}{3},\,-\frac{1}{2}\right)
+\frac{a^2-a+1}{a}
+=2\cdot\frac{a^2-a+1}{a(a-1)}
 $$
 
-
+이에요. $a>1$에서 $a^2-a+1>0$이므로 양변을 $\dfrac{a^2-a+1}{a(a-1)}$로 나누면
 
 $$
-\overline{AC}=\log_{2}3-\log_{2}\frac{2}{3}=\log_{2}\frac{9}{2},\quad
-\overline{AB}=\frac{7}{3},\quad
-\overline{CD}=\frac{7}{6}
+a-1=2
+\quad\Rightarrow\quad
+a=3
 $$
 
+이에요. 따라서
 
+$$
+k=\log_{2}3,\qquad
+2^{m}=\frac{2}{3}\quad\Rightarrow\quad
+m=\log_{2}\frac{2}{3}=1-\log_{2}3
+$$
 
-사각형 $ABCD$는 대각선 $AC$를 공유하는 삼각형 $ABC$와 $ACD$로 나눌 수 있어요.
+이고, $2^{-m}=\dfrac{3}{2}$이므로
 
+$$
+A\left(\log_{2}3,\,\frac{2}{3}\right),\quad
+B\left(\log_{2}3,\,3\right),\quad
+C\left(\log_{2}\frac{2}{3},\,\frac{2}{3}\right),\quad
+D\left(\log_{2}\frac{2}{3},\,-\frac{1}{2}\right)
+$$
 
+이에요. 따라서
+
+$$
+\overline{AC}
+=\log_{2}3-\log_{2}\frac{2}{3}
+=\log_{2}\frac{9}{2}
+=2\log_{2}3-1
+$$
+
+$$
+\overline{AB}=3-\frac{2}{3}=\frac{7}{3},\qquad
+\overline{CD}=\frac{2}{3}-\left(-\frac{1}{2}\right)=\frac{7}{6}
+$$
+
+이에요.
+
+사각형 $ABCD$는 $\overline{AB}\parallel\overline{CD}$이고 두 변 사이의 거리가 $\overline{AC}$인 사다리꼴이므로 넓이 $S$는
 
 $$
 \begin{aligned}
 S
-&=\frac{1}{2}\cdot\overline{AC}\cdot\overline{AB}
-+\frac{1}{2}\cdot\overline{AC}\cdot\overline{CD} \\
-&=\frac{1}{2}\cdot\log_{2}\frac{9}{2}\cdot\left(\frac{7}{3}+\frac{7}{6}\right)
+&=\frac{1}{2}\left(\overline{AB}+\overline{CD}\right)\times\overline{AC} \\
+&=\frac{1}{2}\left(\frac{7}{3}+\frac{7}{6}\right)\left(2\log_{2}3-1\right) \\
+&=\frac{7}{4}\left(2\log_{2}3-1\right)
 =\frac{7}{2}\log_{2}3-\frac{7}{4}
 \end{aligned}
 $$
 
+이에요.
 
+따라서 정답은 **③**예요.
+
+## 풀이: 점 $\mathrm{A}$의 $x$좌표를 미지수로 설정한 풀이
+
+점 $\mathrm{A}$의 $x$좌표를 $a$ ($a > 0$)라 하면 $\mathrm{A}(a, 1 - 2^{-a})$이고, 점 $\mathrm{B}$의 좌표는 $\mathrm{B}(a, 2^a)$이다. 점 $\mathrm{C}$는 $y$좌표가 $1 - 2^{-a}$이고 곡선 $y = 2^x$ 위의 점이므로
+
+$$
+2^{x_{\mathrm{C}}} = 1 - 2^{-a}
+\quad\Rightarrow\quad
+x_{\mathrm{C}} = \log_2(1 - 2^{-a})
+$$
+
+이다. 점 $\mathrm{D}$는 $x$좌표가 $x_{\mathrm{C}}$이고 곡선 $y = 1 - 2^{-x}$ 위의 점이므로
+
+$$
+y_{\mathrm{D}} = 1 - 2^{-x_{\mathrm{C}}}
+= 1 - \frac{1}{1 - 2^{-a}}
+$$
+
+이다.
+
+$t = 2^a$ ($t > 1$)로 놓으면 두 선분 $\mathrm{AB}$, $\mathrm{CD}$의 길이는 다음과 같다.
+
+$$
+\overline{\mathrm{AB}}
+= 2^a - (1 - 2^{-a})
+= t - \left(1 - \frac{1}{t}\right)
+= \frac{t^2 - t + 1}{t}
+$$
+
+$$
+\overline{\mathrm{CD}}
+= (1 - 2^{-a}) - \left(1 - \frac{1}{1 - 2^{-a}}\right)
+= \frac{1}{1 - \frac{1}{t}} - \frac{1}{t}
+= \frac{t}{t - 1} - \frac{1}{t}
+= \frac{t^2 - t + 1}{t(t - 1)}
+$$
+
+$\overline{\mathrm{AB}} = 2\overline{\mathrm{CD}}$이므로
+
+$$
+\frac{t^2 - t + 1}{t}
+= 2 \cdot \frac{t^2 - t + 1}{t(t - 1)}
+$$
+
+이다. 모든 실수 $t$에 대하여 $t^2 - t + 1 = \left(t - \frac{1}{2}\right)^2 + \frac{3}{4} > 0$이고 $t > 1$이므로 양변을 $\frac{t^2 - t + 1}{t}$로 나누면
+
+$$
+1 = \frac{2}{t - 1}
+\implies t = 3
+$$
+
+이다. 따라서 $2^a = 3$에서 $a = \log_2 3$이다.
+
+이때 $\overline{\mathrm{AB}} = \frac{3^2 - 3 + 1}{3} = \frac{7}{3}$, $\overline{\mathrm{CD}} = \frac{7}{6}$이고,
+
+$$
+x_{\mathrm{C}}
+= \log_2\left(1 - \frac{1}{3}\right)
+= \log_2 \frac{2}{3}
+= 1 - \log_2 3
+$$
+
+이므로
+
+$$
+\overline{\mathrm{AC}}
+= a - x_{\mathrm{C}}
+= \log_2 3 - (1 - \log_2 3)
+= 2\log_2 3 - 1
+$$
+
+이다.
+
+사각형 $\mathrm{ABCD}$는 $\overline{\mathrm{AB}} \parallel \overline{\mathrm{CD}}$이고 $\overline{\mathrm{AC}} \perp \overline{\mathrm{AB}}$인 사다리꼴이므로 구하는 넓이는
+
+$$
+\frac{1}{2}(\overline{\mathrm{AB}} + \overline{\mathrm{CD}}) \times \overline{\mathrm{AC}}
+= \frac{1}{2}\left(\frac{7}{3} + \frac{7}{6}\right)(2\log_2 3 - 1)
+= \frac{7}{4}(2\log_2 3 - 1)
+= \frac{7}{2}\log_2 3 - \frac{7}{4}
+$$
+
+이다.
+
+따라서 정답은 **③**예요.
+
+## 풀이: 선분 $\mathrm{AC}$의 $y$좌표를 미지수로 설정한 풀이
+
+점 $\mathrm{A}$가 제1사분면에 있는 점이므로 두 점 $\mathrm{A}$, $\mathrm{C}$의 $y$좌표를 $k$ ($0 < k < 1$)라 하자. 점 $\mathrm{A}$는 곡선 $y = 1 - 2^{-x}$ 위의 점이므로
+
+$$
+k = 1 - 2^{-x_{\mathrm{A}}}
+\implies 2^{-x_{\mathrm{A}}} = 1 - k
+\implies 2^{x_{\mathrm{A}}} = \frac{1}{1 - k}
+$$
+
+이다. 점 $\mathrm{B}$는 $x$좌표가 $x_{\mathrm{A}}$이고 곡선 $y = 2^x$ 위의 점이므로
+
+$$
+y_{\mathrm{B}} = 2^{x_{\mathrm{A}}} = \frac{1}{1 - k}
+$$
+
+이다.
+
+한편 점 $\mathrm{C}$는 곡선 $y = 2^x$ 위의 점이므로 $2^{x_{\mathrm{C}}} = k$이다. 점 $\mathrm{D}$는 $x$좌표가 $x_{\mathrm{C}}$이고 곡선 $y = 1 - 2^{-x}$ 위의 점이므로
+
+$$
+y_{\mathrm{D}} = 1 - 2^{-x_{\mathrm{C}}} = 1 - \frac{1}{k}
+$$
+
+이다.
+
+두 선분 $\mathrm{AB}$, $\mathrm{CD}$의 길이를 $k$로 나타내면 다음과 같다.
+
+$$
+\overline{\mathrm{AB}}
+= y_{\mathrm{B}} - k
+= \frac{1}{1 - k} - k
+= \frac{k^2 - k + 1}{1 - k}
+$$
+
+$$
+\overline{\mathrm{CD}}
+= k - y_{\mathrm{D}}
+= k - \left(1 - \frac{1}{k}\right)
+= \frac{k^2 - k + 1}{k}
+$$
+
+$\overline{\mathrm{AB}} = 2\overline{\mathrm{CD}}$이고 $k^2 - k + 1 > 0$이므로
+
+$$
+\frac{1}{1 - k} = \frac{2}{k}
+\implies k = 2(1 - k)
+\implies k = \frac{2}{3}
+$$
+
+이다.
+
+$k = \frac{2}{3}$을 대입하면 $2^{x_{\mathrm{A}}} = 3$, $2^{x_{\mathrm{C}}} = \frac{2}{3}$이므로
+
+$$
+x_{\mathrm{A}} = \log_2 3, \qquad x_{\mathrm{C}} = 1 - \log_2 3
+$$
+
+이다. 따라서
+
+$$
+\overline{\mathrm{AB}} = 3 - \frac{2}{3} = \frac{7}{3}, \qquad
+\overline{\mathrm{CD}} = \frac{7}{6}, \qquad
+\overline{\mathrm{AC}} = x_{\mathrm{A}} - x_{\mathrm{C}} = 2\log_2 3 - 1
+$$
+
+이므로 사다리꼴 $\mathrm{ABCD}$의 넓이는
+
+$$
+\frac{1}{2}\left(\frac{7}{3} + \frac{7}{6}\right)(2\log_2 3 - 1)
+= \frac{7}{2}\log_2 3 - \frac{7}{4}
+$$
+
+이다.
+
+따라서 정답은 **③**예요.
+
+## 풀이: 두 곡선의 점대칭성을 이용한 풀이
+
+곡선 $y = 1 - 2^{-x}$은 곡선 $y = 2^x$을 원점에 대하여 대칭이동한 곡선 $y = -2^{-x}$을 $y$축의 방향으로 $1$만큼 평행이동한 것이므로, 두 곡선 $y = 2^x$과 $y = 1 - 2^{-x}$은 점 $\left(0, \frac{1}{2}\right)$에 대하여 서로 대칭이다.
+
+두 점 $\mathrm{C}(x_{\mathrm{C}}, y_{\mathrm{C}})$, $\mathrm{D}(x_{\mathrm{C}}, y_{\mathrm{D}})$를 점 $\left(0, \frac{1}{2}\right)$에 대하여 대칭이동한 점을 각각
+
+$$
+\mathrm{C}'(-x_{\mathrm{C}}, 1 - y_{\mathrm{C}}), \qquad
+\mathrm{D}'(-x_{\mathrm{C}}, 1 - y_{\mathrm{D}})
+$$
+
+라 하면 점 $\mathrm{C}'$은 곡선 $y = 1 - 2^{-x}$ 위의 점이고 점 $\mathrm{D}'$은 곡선 $y = 2^x$ 위의 점이며 $\overline{\mathrm{C}'\mathrm{D}'} = \overline{\mathrm{CD}}$이다.
+
+$p = 2^{x_{\mathrm{A}}}$ ($p > 1$), $q = 2^{-x_{\mathrm{C}}}$ ($q > 1$)라 하자. 두 점 $\mathrm{A}$, $\mathrm{C}$의 $y$좌표가 같으므로
+
+$$
+1 - \frac{1}{p} = \frac{1}{q}
+\implies \frac{1}{p} + \frac{1}{q} = 1
+$$
+
+이다. 이 관계식을 이용하여 $\overline{\mathrm{AB}}$와 $\overline{\mathrm{CD}}$를 나타내면
+
+$$
+\overline{\mathrm{AB}}
+= p - \left(1 - \frac{1}{p}\right)
+= p - \frac{1}{q}
+= \frac{pq - 1}{q}
+$$
+
+$$
+\overline{\mathrm{CD}}
+= \overline{\mathrm{C}'\mathrm{D}'}
+= q - \left(1 - \frac{1}{q}\right)
+= q - \frac{1}{p}
+= \frac{pq - 1}{p}
+$$
+
+이다. $p > 1$, $q > 1$에서 $pq - 1 > 0$이므로
+
+$$
+\frac{\overline{\mathrm{AB}}}{\overline{\mathrm{CD}}}
+= \frac{p}{q} = 2
+\implies p = 2q
+$$
+
+이다. 이를 $\frac{1}{p} + \frac{1}{q} = 1$에 대입하면
+
+$$
+\frac{1}{2q} + \frac{1}{q} = 1
+\implies \frac{3}{2q} = 1
+\implies q = \frac{3}{2}, \quad p = 3
+$$
+
+이다. 따라서 $2^{x_{\mathrm{A}}} = 3$에서 $x_{\mathrm{A}} = \log_2 3$이고, $2^{-x_{\mathrm{C}}} = \frac{3}{2}$에서
+
+$$
+x_{\mathrm{C}} = \log_2 \frac{2}{3} = 1 - \log_2 3
+$$
+
+이다.
+
+또한
+
+$$
+\overline{\mathrm{AB}} = 3 - \frac{2}{3} = \frac{7}{3}, \qquad
+\overline{\mathrm{CD}} = \frac{3}{2} - \frac{1}{3} = \frac{7}{6}
+$$
+
+이고 $\overline{\mathrm{AC}} = x_{\mathrm{A}} - x_{\mathrm{C}} = 2\log_2 3 - 1$이므로 사각형 $\mathrm{ABCD}$의 넓이는
+
+$$
+\frac{1}{2}\left(\frac{7}{3} + \frac{7}{6}\right)(2\log_2 3 - 1)
+= \frac{7}{2}\log_2 3 - \frac{7}{4}
+$$
+
+이다.
 
 따라서 정답은 **③**예요.

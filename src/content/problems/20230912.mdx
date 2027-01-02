@@ -1,146 +1,355 @@
 ## 문제
 
-실수 $t(t> 0)$에 대하여 직선 $y = x + t$와 곡선 $y = x^{2}$이 만나는 두 점을 $A$, $B$라 하자. 점 $A$를 지나고 $x$축에 평행한 직선이 곡선 $y = x^{2}$과 만나는 점 중 $A$가 아닌 점을 $C$, 점 $B$에서 선분 $AC$에 내린 수선의 발을 $H$라 하자. $\displaystyle \lim\limits_{t \rightarrow 0+}\ \frac{\overline{AH} - \overline{CH}}{t}$의 값은? (단, 점 $A$의 $x$좌표는 양수이다.) \[4점\]
+실수 $t$ ($t>0$)에 대하여 직선 $y=x+t$와 곡선 $y=x^2$이 만나는 두 점을 $A$, $B$라 하자.
 
+점 $A$를 지나고 $x$축에 평행한 직선이 곡선 $y=x^2$과 만나는 점 중 $A$가 아닌 점을 $C$, 점 $B$에서 선분 $AC$에 내린 수선의 발을 $H$라 하자.
 
+$$
+\lim_{t\to0+}\frac{\overline{AH}-\overline{CH}}{t}
+$$
+
+의 값은? (단, 점 $A$의 $x$좌표는 양수이다.)
+
+![직선과 포물선의 교점 및 수선의 발](/images/docx2mdx/230912-20260602-122348/media/image0.webp)
+
+[4점]
 
 ① $1$ ② $2$ ③ $3$ ④ $4$ ⑤ $5$
 
+## 풀이: 근의 공식과 유리화 이용
 
-
-![](/images/docx2mdx/230912-20260602-122348/media/image0.webp)
-
-
-
-
-
-## 풀이
-
-직선 $y=x+t$와 곡선 $y=x^{2}$의 교점의 $x$좌표는
-
-
+직선 $y=x+t$와 곡선 $y=x^2$의 교점의 $x$좌표는
 
 $$
-x^{2}=x+t \quad\Rightarrow\quad x^{2}-x-t=0
+x^2=x+t
 $$
 
-
-
-을 만족해요.
-
-
-
-두 근을 $\alpha$, $\beta$($\alpha>\beta$)라 하면, $t>0$이고 점 $A$의 $x$좌표가 양수이므로
-
-
+즉,
 
 $$
-A(\alpha,\alpha^{2}),\qquad B(\beta,\beta^{2})
+x^2-x-t=0
 $$
 
+의 두 근이에요.
 
-
-이에요. 근의 공식에 의해
-
-
+근의 공식에 의해
 
 $$
-\alpha=\frac{1+\sqrt{1+4t}}{2},\qquad
-\beta=\frac{1-\sqrt{1+4t}}{2}
+x=\frac{1\pm\sqrt{1+4t}}2
 $$
-
-
-
-이에요.
-
-
-
-점 $A$를 지나 $x$축에 평행한 직선은 $y=\alpha^{2}$이고, $y=x^{2}$과의 교점은 $x=\pm\alpha$이므로 $y=x^{2}$의 대칭성에 의해
-
-
-
-$$
-C(-\alpha,\alpha^{2})
-$$
-
-
-
-예요 ($x=\alpha$는 점 $A$).
-
-
-
-선분 $AC$는 $y=\alpha^{2}$ 위의 수평선분이고, $B(\beta,\beta^{2})$에서 이 직선에 내린 수선의 발은
-
-
-
-$$
-H(\beta,\alpha^{2})
-$$
-
-
-
-이에요.
-
-
-
-따라서
-
-
-
-$$
-\overline{AH}=\alpha-\beta,\qquad
-\overline{CH}=\beta-(-\alpha)=\alpha+\beta
-$$
-
-
-
-이므로
-
-
-
-$$
-\overline{AH}-\overline{CH}=(\alpha-\beta)-(\alpha+\beta)=-2\beta
-$$
-
-
-
-이에요.
-
-
-
-$$
-\lim_{t\to 0+}\frac{\overline{AH}-\overline{CH}}{t}
-=\lim_{t\to 0+}\frac{-2\beta}{t}
-$$
-
-
-
-이고, $\beta=\dfrac{1-\sqrt{1+4t}}{2}$이므로
-
-
-
-$$
--2\beta=-(1-\sqrt{1+4t})=\sqrt{1+4t}-1
-$$
-
-
-
-이에요.
-
-
-
-$$
-\lim_{t\to 0+}\frac{\sqrt{1+4t}-1}{t}
-=\lim_{t\to 0+}\frac{(\sqrt{1+4t}-1)(\sqrt{1+4t}+1)}{t(\sqrt{1+4t}+1)}
-=\lim_{t\to 0+}\frac{4t}{t(\sqrt{1+4t}+1)}
-=\lim_{t\to 0+}\frac{4}{\sqrt{1+4t}+1}
-=2
-$$
-
-
 
 예요.
 
+$t>0$이므로 $\sqrt{1+4t}>1$이에요.
 
+점 $A$의 $x$좌표가 양수이므로 두 근을 $\alpha$, $\beta$라 하면
+
+$$
+\alpha=\frac{1+\sqrt{1+4t}}2>0
+$$
+
+$$
+\beta=\frac{1-\sqrt{1+4t}}2<0
+$$
+
+이고,
+
+$$
+A(\alpha,\alpha^2),\qquad B(\beta,\beta^2)
+$$
+
+예요.
+
+곡선 $y=x^2$은 $y$축에 대하여 대칭이므로 점 $A$와 높이가 같은 다른 점 $C$의 좌표는
+
+$$
+C(-\alpha,\alpha^2)
+$$
+
+예요.
+
+선분 $AC$는 $x$축에 평행하므로 점 $B$에서 내린 수선의 발 $H$는
+
+$$
+H(\beta,\alpha^2)
+$$
+
+예요.
+
+이때 이차방정식의 근과 계수의 관계에 의해
+
+$$
+\alpha+\beta=1
+$$
+
+이므로
+
+$$
+\beta-(-\alpha)=1>0
+$$
+
+이에요.
+
+또한 $\beta<0<\alpha$이므로
+
+$$
+-\alpha<\beta<\alpha
+$$
+
+예요.
+
+따라서 점 $H$는 선분 $AC$ 위에 있고,
+
+$$
+\overline{AH}=\alpha-\beta
+$$
+
+$$
+\overline{CH}=\beta+\alpha
+$$
+
+예요.
+
+두 근의 값을 대입하면
+
+$$
+\overline{AH}=\sqrt{1+4t}
+$$
+
+이고,
+
+$$
+\overline{CH}=1
+$$
+
+이에요.
+
+따라서 구하는 극한값은
+
+$$
+\lim_{t\to0+}\frac{\sqrt{1+4t}-1}{t}
+$$
+
+예요.
+
+분자를 유리화하면
+
+$$
+\begin{aligned}
+&\lim_{t\to0+}\frac{\sqrt{1+4t}-1}{t}\\
+&=\lim_{t\to0+}\frac{(1+4t)-1}{t(\sqrt{1+4t}+1)}\\
+&=\lim_{t\to0+}\frac4{\sqrt{1+4t}+1}\\
+&=\frac4{1+1}\\
+&=2
+\end{aligned}
+$$
+
+예요.
+
+따라서 정답은 **②**예요.
+
+## 풀이: 근과 계수의 관계와 변수 치환 이용
+
+직선 $y=x+t$와 곡선 $y=x^2$의 교점의 $x$좌표는
+
+$$
+x^2-x-t=0
+$$
+
+의 두 근이에요.
+
+두 근을 $\alpha$, $\beta$ ($\alpha<\beta$)라 하면 근과 계수의 관계에 의해
+
+$$
+\alpha+\beta=1,\qquad\alpha\beta=-t
+$$
+
+예요.
+
+$t>0$이므로 $\alpha\beta<0$이고, 두 근의 합이 양수이므로
+
+$$
+\alpha<0<\beta
+$$
+
+예요.
+
+점 $A$의 $x$좌표가 양수이므로
+
+$$
+A(\beta,\beta^2),\qquad B(\alpha,\alpha^2)
+$$
+
+예요.
+
+곡선 $y=x^2$의 대칭성을 이용하면
+
+$$
+C(-\beta,\beta^2)
+$$
+
+이고, 선분 $AC$가 수평이므로
+
+$$
+H(\alpha,\beta^2)
+$$
+
+예요.
+
+$\alpha+\beta=1>0$이므로 $-\beta<\alpha$이고, $\alpha<\beta$이므로 점 $H$는 선분 $AC$ 위에 있어요.
+
+따라서
+
+$$
+\overline{AH}=\beta-\alpha
+$$
+
+$$
+\overline{CH}=\alpha+\beta=1
+$$
+
+이에요.
+
+그러므로
+
+$$
+\begin{aligned}
+\overline{AH}-\overline{CH}
+&=(\beta-\alpha)-(\alpha+\beta)\\
+&=-2\alpha
+\end{aligned}
+$$
+
+예요.
+
+한편 $\alpha$는 방정식 $x^2-x-t=0$의 근이므로
+
+$$
+\alpha^2-\alpha-t=0
+$$
+
+즉,
+
+$$
+t=\alpha(\alpha-1)
+$$
+
+이에요.
+
+따라서
+
+$$
+\frac{\overline{AH}-\overline{CH}}t
+=\frac{-2\alpha}{\alpha(\alpha-1)}
+=\frac{-2}{\alpha-1}
+$$
+
+이에요.
+
+또한
+
+$$
+\alpha=\frac{1-\sqrt{1+4t}}2
+$$
+
+이므로 $t\to0+$일 때 $\alpha\to0-$예요.
+
+따라서
+
+$$
+\begin{aligned}
+\lim_{t\to0+}\frac{\overline{AH}-\overline{CH}}t
+&=\lim_{\alpha\to0-}\frac{-2}{\alpha-1}\\
+&=\frac{-2}{-1}\\
+&=2
+\end{aligned}
+$$
+
+예요.
+
+따라서 정답은 **②**예요.
+
+## 풀이: 미분계수의 정의 이용
+
+직선 $y=x+t$와 곡선 $y=x^2$의 교점의 $x$좌표는
+
+$$
+x^2-x-t=0
+$$
+
+의 두 근이에요.
+
+점 $A$의 $x$좌표가 양수이므로
+
+$$
+x_A=\frac{1+\sqrt{1+4t}}2
+$$
+
+이고, 점 $B$의 $x$좌표는
+
+$$
+x_B=\frac{1-\sqrt{1+4t}}2
+$$
+
+예요.
+
+곡선 $y=x^2$의 대칭성에 의해 점 $C$의 $x$좌표는 $-x_A$이고, 점 $H$의 $x$좌표는 $x_B$예요.
+
+이때 $-x_A<x_B<x_A$이므로
+
+$$
+\overline{AH}=x_A-x_B=\sqrt{1+4t}
+$$
+
+$$
+\overline{CH}=x_B+x_A=1
+$$
+
+이에요.
+
+따라서 구하는 극한값은
+
+$$
+\lim_{t\to0+}\frac{\sqrt{1+4t}-1}{t}
+$$
+
+예요.
+
+함수
+
+$$
+f(t)=\sqrt{1+4t}
+$$
+
+라 하면 $f(0)=1$이므로
+
+$$
+\lim_{t\to0+}\frac{\sqrt{1+4t}-1}{t}
+=\lim_{t\to0+}\frac{f(t)-f(0)}{t-0}
+$$
+
+이에요.
+
+함수 $f$는 $t=0$의 근방에서 미분가능하므로 이 극한값은 $f'(0)$과 같아요.
+
+$f(t)$를 미분하면
+
+$$
+\begin{aligned}
+f'(t)
+&=\frac12(1+4t)^{-\frac12}\cdot4\\
+&=\frac2{\sqrt{1+4t}}
+\end{aligned}
+$$
+
+예요.
+
+따라서
+
+$$
+f'(0)=\frac2{\sqrt1}=2
+$$
+
+예요.
 
 따라서 정답은 **②**예요.

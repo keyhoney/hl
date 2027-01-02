@@ -24,15 +24,41 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
     data-total-pages={totalPages}
   >
     {/* Page Header */}
-    <div class="page-intro border-b border-slate-200/90 pb-5">
-      <p class="section-kicker mb-1.5">PROBLEM ARCHIVE</p>
-      <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-        문항 검색·목록
-      </h1>
-      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-        평가원 수능·모의평가 기출 {problems.length}문항을 학년도, 교육과정 분류, 배점, 해법 구성 조건으로 찾으실 수 있습니다.
-      </p>
-    </div>
+    <section class="brand-hero relative overflow-hidden rounded-2xl px-6 py-9 text-white sm:px-10 sm:py-11">
+      <div class="relative z-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold tracking-wide text-indigo-100">
+            <span>문항 검색·목록</span>
+            <span aria-hidden="true" class="text-white/40">·</span>
+            <span>PROBLEM ARCHIVE</span>
+          </div>
+
+          <h1 class="text-2xl font-extrabold leading-[1.22] tracking-tight sm:text-4xl">
+            평가원 기출을 <span class="text-indigo-200">기준별로 찾고</span>,<br class="hidden sm:block" />
+            풀이를 비교하세요
+          </h1>
+
+          <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
+            평가원 수능·모의평가 기출 {problems.length}문항을 학년도, 교육과정 분류, 배점, 해법 구성 조건으로 찾으실 수 있습니다.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-3 gap-2 rounded-xl border border-white/12 bg-white/6 p-4 text-center backdrop-blur-xs">
+          <div class="flex flex-col">
+            <dt class="text-[11px] font-medium text-indigo-200/90">전체 문항</dt>
+            <dd class="mt-0.5 text-xl font-extrabold tabular-nums text-white lg:text-2xl">{problems.length}<span class="ml-0.5 text-xs font-semibold text-indigo-200/80">개</span></dd>
+          </div>
+          <div class="flex flex-col border-l border-white/10">
+            <dt class="text-[11px] font-medium text-indigo-200/90">학년도</dt>
+            <dd class="mt-0.5 text-xl font-extrabold tabular-nums text-white lg:text-2xl">{availableYears.length}<span class="ml-0.5 text-xs font-semibold text-indigo-200/80">개</span></dd>
+          </div>
+          <div class="flex flex-col border-l border-white/10">
+            <dt class="text-[11px] font-medium text-indigo-200/90">과목</dt>
+            <dd class="mt-0.5 text-xl font-extrabold tabular-nums text-white lg:text-2xl">{ALL_SUBJECTS.length}<span class="ml-0.5 text-xs font-semibold text-indigo-200/80">개</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
     {/* Search & Filter Controls */}
     <div class="archive-filter-panel space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -47,7 +73,7 @@ const totalPages = Math.max(1, Math.ceil(problems.length / PAGE));
               id="search-input"
               type="text"
               data-search-input
-              placeholder="예: 22번, 삼중접선, 역함수 정적분, 사차함수, 미적분 I..."
+              placeholder="예: 20230629, 22번, 사차함수, 접선"
               class="w-full rounded-lg border border-slate-300 px-4 py-2.5 pl-10 pr-9 text-sm focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
             />
             <svg class="pointer-events-none absolute left-3 top-3 h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

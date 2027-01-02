@@ -139,3 +139,148 @@ $$
 
 
 따라서 정답은 **①**예요.
+
+
+## 풀이: 원주각·중심각의 성질과 이차방정식을 이용하는 풀이
+
+선분 $\mathrm{AE}$를 지름으로 하는 원의 중심을 $\mathrm{O_1}$, 선분 $\mathrm{CE}$를 지름으로 하는 원의 중심을 $\mathrm{O_2}$라 해요. $\angle\mathrm{DAB}=\beta$라 하면 원주각의 성질에 의하여
+$$
+\angle\mathrm{AP_1E}=\angle\mathrm{AP_2E}=\frac{\pi}{2}
+$$
+이므로 $\angle\mathrm{P_1EP_2}=\pi-\beta$이에요. 따라서 중심각과 현의 길이의 관계에서
+$$
+\overline{\mathrm{P_1P_2}}
+=\overline{\mathrm{AE}}\sin(\pi-\beta)
+=\overline{\mathrm{AE}}\sin\beta
+$$
+이에요. 같은 방법으로 $\angle\mathrm{BCD}=\alpha$라 하면
+$$
+\overline{\mathrm{Q_1Q_2}}=\overline{\mathrm{CE}}\sin\alpha
+$$
+이에요.
+
+$\overline{\mathrm{AE}}:\overline{\mathrm{CE}}=1:2$이고
+$$
+\sin\alpha=\sqrt{1-\left(-\frac13\right)^2}=\frac{2\sqrt2}{3}
+$$
+이며 $\overline{\mathrm{P_1P_2}}:\overline{\mathrm{Q_1Q_2}}=3:5\sqrt2$이므로
+$$
+\sin\beta:\left(2\cdot\frac{2\sqrt2}{3}\right)=3:5\sqrt2
+$$
+에서
+$$
+\sin\beta=\frac45
+$$
+이에요. $\dfrac{\pi}{2}<\beta<\pi$이므로
+$$
+\cos\beta=-\frac35
+$$
+이에요.
+
+이제 $\overline{\mathrm{AB}}=x$, $\overline{\mathrm{AD}}=y$ ($x>y>0$)라 해요. 삼각형 $\mathrm{ABD}$의 넓이에서
+$$
+\frac12xy\cdot\frac45=2
+\quad\Rightarrow\quad
+xy=5
+$$
+이에요. 한편 삼각형 $\mathrm{BCD}$에서 코사인법칙에 의하여
+$$
+\overline{\mathrm{BD}}^2
+=3^2+2^2-2\cdot3\cdot2\left(-\frac13\right)
+=17
+$$
+이고, 삼각형 $\mathrm{ABD}$에서 코사인법칙에 의하여
+$$
+17=x^2+y^2-2xy\cos\beta
+=x^2+y^2+6
+$$
+이므로
+$$
+x^2+y^2=11
+$$
+이에요. 따라서
+$$
+(x-y)^2=x^2+y^2-2xy=11-10=1
+$$
+이고 $x>y$이므로 $x-y=1$, 즉 $y=x-1$이에요. 이를 $xy=5$에 대입하면
+$$
+x(x-1)=5
+\quad\Rightarrow\quad
+x^2-x-5=0
+$$
+이고 $x>0$이므로
+$$
+x=\frac{1+\sqrt{21}}2,\qquad
+y=x-1=\frac{-1+\sqrt{21}}2
+$$
+이에요. 따라서
+$$
+\overline{\mathrm{AB}}+\overline{\mathrm{AD}}
+=x+y=\sqrt{21}
+$$
+이에요.
+
+
+## 풀이: 수선의 발과 피타고라스 정리를 이용하는 풀이
+
+$\angle\mathrm{BCD}=\alpha$, $\angle\mathrm{DAB}=\beta$라 하면 앞서와 같이 사인법칙 또는 원주각의 성질에서
+$$
+\sin\beta=\frac45,\qquad \cos\beta=-\frac35
+$$
+을 얻어요.
+
+두 각 $\alpha,\beta$가 모두 둔각이므로 점 $\mathrm D$에서 직선 $\mathrm{BC}$의 연장선에 내린 수선의 발을 $\mathrm{H'}$, 직선 $\mathrm{BA}$의 연장선에 내린 수선의 발을 $\mathrm H$라 해요.
+
+직각삼각형 $\mathrm{CDH'}$에서 $\angle\mathrm{DCH'}=\pi-\alpha$이므로
+$$
+\overline{\mathrm{CH'}}
+=2\cos(\pi-\alpha)
+=2\cdot\frac13=\frac23,
+$$
+$$
+\overline{\mathrm{DH'}}
+=2\sin(\pi-\alpha)
+=2\cdot\frac{2\sqrt2}{3}=\frac{4\sqrt2}{3}
+$$
+이에요. 따라서 직각삼각형 $\mathrm{BDH'}$에서
+$$
+\overline{\mathrm{BD}}^2
+=\left(3+\frac23\right)^2+\left(\frac{4\sqrt2}{3}\right)^2
+=\frac{153}{9}=17
+$$
+이에요.
+
+한편 $\overline{\mathrm{AB}}=x$, $\overline{\mathrm{AD}}=y$라 하면 직각삼각형 $\mathrm{DAH}$에서 $\angle\mathrm{DAH}=\pi-\beta$이므로
+$$
+\overline{\mathrm{AH}}=\frac35y,\qquad
+\overline{\mathrm{DH}}=\frac45y
+$$
+이에요. 삼각형 $\mathrm{ABD}$의 넓이에서
+$$
+\frac12\cdot x\cdot\frac45y=2
+\quad\Rightarrow\quad
+xy=5
+$$
+이에요. 직각삼각형 $\mathrm{BDH}$에서
+$$
+\begin{aligned}
+\overline{\mathrm{BD}}^2
+&=\overline{\mathrm{BH}}^2+\overline{\mathrm{DH}}^2 \\
+&=\left(x+\frac35y\right)^2+\left(\frac45y\right)^2 \\
+&=x^2+\frac65xy+y^2
+=x^2+y^2+6
+\end{aligned}
+$$
+이고, $\overline{\mathrm{BD}}^2=17$이므로
+$$
+x^2+y^2=11
+$$
+이에요. 따라서
+$$
+(x+y)^2=x^2+y^2+2xy=11+10=21
+$$
+이므로
+$$
+\overline{\mathrm{AB}}+\overline{\mathrm{AD}}=x+y=\sqrt{21}
+$$
+이에요.

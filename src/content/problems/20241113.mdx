@@ -80,3 +80,149 @@ $$
 
 
 따라서 정답은 **①**예요.
+
+
+## 풀이: 수선의 발과 피타고라스 정리, 삼각형의 넓이와 외접원 반지름의 관계식을 이용하는 풀이
+
+삼각형 $ABC$에서 $\overline{BC}=\sqrt{13}>\overline{AB}=3$이므로
+$\angle C<\angle A=\dfrac{\pi}{3}$예요. 즉 $\angle A$와 $\angle C$는 모두 예각이므로
+점 $B$에서 선분 $AC$에 내린 수선의 발 $H$는 선분 $AC$ 위에 있어요.
+
+직각삼각형 $ABH$에서 $\angle BAH=\dfrac{\pi}{3}$이므로
+
+$$
+\overline{AH}=\overline{AB}\cos\frac{\pi}{3}=\frac{3}{2},
+\qquad
+\overline{BH}=\overline{AB}\sin\frac{\pi}{3}=\frac{3\sqrt{3}}{2}
+$$
+
+이에요. 직각삼각형 $BCH$에서 피타고라스 정리에 의해
+
+$$
+\overline{CH}
+=\sqrt{\overline{BC}^{2}-\overline{BH}^{2}}
+=\sqrt{13-\frac{27}{4}}
+=\sqrt{\frac{25}{4}}
+=\frac{5}{2}
+$$
+
+이므로
+
+$$
+\overline{AC}=\overline{AH}+\overline{CH}
+=\frac{3}{2}+\frac{5}{2}=4
+$$
+
+이에요.
+
+따라서 삼각형 $ABC$의 넓이는
+
+$$
+S_{1}=\frac{1}{2}\cdot\overline{AC}\cdot\overline{BH}
+=\frac{1}{2}\cdot 4\cdot\frac{3\sqrt{3}}{2}
+=3\sqrt{3}
+$$
+
+이고,
+
+$$
+S_{2}=\frac{5}{6}S_{1}=\frac{5\sqrt{3}}{2}
+$$
+
+이에요.
+
+삼각형 $ACD$의 넓이와 외접원의 반지름의 길이 $R$ 사이의 관계식
+$S_{2}=\dfrac{\overline{AC}\cdot\overline{AD}\cdot\overline{CD}}{4R}$에
+$\overline{AC}=4$, $\overline{AD}\cdot\overline{CD}=9$를 대입하면
+
+$$
+\frac{5\sqrt{3}}{2}=\frac{4\cdot 9}{4R}=\frac{9}{R}
+\quad\Rightarrow\quad
+R=\frac{18}{5\sqrt{3}}
+$$
+
+이에요. 또한
+
+$$
+S_{2}=\frac{1}{2}\cdot\overline{AD}\cdot\overline{CD}\cdot\sin(\angle ADC)
+=\frac{9}{2}\sin(\angle ADC)
+=\frac{5\sqrt{3}}{2}
+$$
+
+에서
+
+$$
+\sin(\angle ADC)=\frac{5\sqrt{3}}{9}
+$$
+
+이에요. 그러므로
+
+$$
+\frac{R}{\sin(\angle ADC)}
+=\frac{\dfrac{18}{5\sqrt{3}}}{\dfrac{5\sqrt{3}}{9}}
+=\frac{18\cdot 9}{25\cdot 3}
+=\frac{54}{25}
+$$
+
+이에요.
+
+
+## 풀이: 구하는 식을 $\overline{AC}$에 대한 식으로 정리하는 풀이
+
+삼각형 $ACD$에서 사인법칙에 의해 $2R=\dfrac{\overline{AC}}{\sin(\angle ADC)}$이므로
+
+$$
+\frac{R}{\sin(\angle ADC)}
+=\frac{\overline{AC}}{2\sin^{2}(\angle ADC)}
+$$
+
+이에요. 조건 $S_{2}=\dfrac{5}{6}S_{1}$을 넓이 공식으로 나타내면
+
+$$
+\frac{1}{2}\cdot\overline{AD}\cdot\overline{CD}\cdot\sin(\angle ADC)
+=\frac{5}{6}\cdot\left(\frac{1}{2}\cdot\overline{AB}\cdot\overline{AC}\cdot\sin\frac{\pi}{3}\right)
+$$
+
+이에요. 양변에 $\overline{AD}\cdot\overline{CD}=9$, $\overline{AB}=3$,
+$\sin\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}$을 대입하여 정리하면
+
+$$
+\frac{9}{2}\sin(\angle ADC)
+=\frac{5}{6}\cdot\frac{3\sqrt{3}}{4}\overline{AC}
+=\frac{5\sqrt{3}}{8}\overline{AC}
+$$
+
+이므로
+
+$$
+\sin(\angle ADC)=\frac{5\sqrt{3}}{36}\overline{AC}
+$$
+
+이에요. 이를 구하는 식에 대입하면
+
+$$
+\frac{R}{\sin(\angle ADC)}
+=\frac{\overline{AC}}{2\cdot\left(\dfrac{5\sqrt{3}}{36}\overline{AC}\right)^{2}}
+=\frac{\overline{AC}}{2\cdot\dfrac{75}{1296}\overline{AC}^{2}}
+=\frac{216}{25\overline{AC}}
+$$
+
+이에요. 삼각형 $ABC$에서 코사인법칙을 적용하면
+
+$$
+(\sqrt{13})^{2}=3^{2}+\overline{AC}^{2}-2\cdot 3\cdot\overline{AC}\cdot\cos\frac{\pi}{3}
+$$
+
+$$
+\overline{AC}^{2}-3\overline{AC}-4=0
+$$
+
+이고 $\overline{AC}>0$이므로 $\overline{AC}=4$예요. 따라서
+
+$$
+\frac{R}{\sin(\angle ADC)}
+=\frac{216}{25\cdot 4}
+=\frac{54}{25}
+$$
+
+이에요.
