@@ -12,15 +12,7 @@
 
 ## 풀이
 
-삼각형 $\rm ABD$에서 $\angle \rm BAD = \angle \rm BAC$이고 점 $\rm D$는 $\overline{\rm AC}$ 위에 있으므로 $\angle \rm BAD = \angle \rm BAC$이에요. 문제에서 $\angle \rm BAC = \angle \rm BDA$이니
-
-
-
-$\angle \rm BAD = \angle \rm BDA$
-
-
-
-이에요. 두 각의 크기가 같으므로 **맞은편 변의 길이가 같아**요. $\angle \rm BAD$의 맞은편은 $\overline{\rm BD}$, $\angle \rm BDA$의 맞은편은 $\overline{\rm AB}$이므로
+점 $\rm D$가 $\overline{\rm AC}$ 위에 있으므로 $\angle \rm BAD = \angle \rm BAC$예요. 문제에서 $\angle \rm BAC = \angle \rm BDA$이므로 $\angle \rm BAD = \angle \rm BDA$이에요. 두 각의 크기가 같으므로 **맞은편 변의 길이가 같아**요. $\angle \rm BAD$의 맞은편은 $\overline{\rm BD}$, $\angle \rm BDA$의 맞은편은 $\overline{\rm AB}$이므로
 
 
 
@@ -124,13 +116,19 @@ $\overline{\rm DH'}^{2} = 7$, $\overline{\rm DH'} = \sqrt{7}$
 
 
 
-$\overline{\rm DE} = x$라 하고, $\angle \rm BED = \angle \rm BAC$이므로 $\cos(\angle \rm BED) = \dfrac{1}{8}$이에요. 그림에서 $\rm E$가 선분 $\overline{\rm BC}$ 위에 있고 $\overline{\rm DH'} \perp \overline{\rm BC}$일 때, $\angle \rm H'ED$와 $\angle \rm BED$가 같아지는 경우를 보면 직각삼각형 $\rm DH'E$에서
+$\overline{\rm DE} = x$라 하면 $\angle \rm BED = \angle \rm BAC$이므로 $\sin(\angle \rm BED) = \sin(\angle \rm BAC)$이에요. $\overline{\rm DH'} \perp \overline{\rm BC}$이므로 직각삼각형 $\rm DH'E$에서
 
+$$
+\overline{\rm DH'} = \overline{\rm DE}\sin(\angle \rm H'ED)
+$$
 
+이에요. 점 $\rm H'$, $\rm E$, $\rm B$가 모두 직선 $\rm BC$ 위에 있으므로 $\angle \rm H'ED$는 $\angle \rm BED$와 같거나 그 보각이에요. 따라서 어느 경우든 $\sin(\angle \rm H'ED) = \sin(\angle \rm BED) = \sin(\angle \rm BAC)$이고,
 
-$\overline{\rm DH'} = \overline{\rm DE} \sin(\angle \rm H'ED) = x \sin(\angle \rm BAC)$
+$$
+\overline{\rm DH'} = x \sin(\angle \rm BAC)
+$$
 
-
+이에요.
 
 $\sin^{2}(\angle \rm BAC) + \cos^{2}(\angle \rm BAC) = 1$이고 $\angle \rm BAC$는 삼각형의 내각이므로 $\sin(\angle \rm BAC) > 0$이에요.
 
@@ -168,4 +166,213 @@ $x > 0$이므로 $x = \dfrac{8}{3}$이에요.
 
 
 
-따라서 $\overline{\rm DE} = \dfrac{8}{3}$이고, 정답은 **③**이에요.
+따라서 $\overline{\rm DE} = \dfrac{8}{3}$이에요.
+
+## 풀이: 코사인법칙과 삼각형의 닮음
+
+$\angle \mathrm{BAC} = \angle \mathrm{BDA} = \angle \mathrm{BED} = \theta$라 할게요.
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}}^2 = \overline{\mathrm{AB}}^2 + \overline{\mathrm{AC}}^2 - 2 \cdot \overline{\mathrm{AB}} \cdot \overline{\mathrm{AC}} \cos\theta
+$$
+
+$$
+= 4^2 + 5^2 - 2 \cdot 4 \cdot 5 \cdot \dfrac{1}{8} = 36
+$$
+
+이므로 $\overline{\mathrm{BC}} = 6$이에요.
+
+$\angle \mathrm{BAD} = \angle \mathrm{BDA} = \theta$이므로 삼각형 $\mathrm{ABD}$는 $\overline{\mathrm{BD}} = \overline{\mathrm{AB}} = 4$인 이등변삼각형이에요.
+
+$\overline{\mathrm{AD}} = x$라 하고 삼각형 $\mathrm{ABD}$에서 코사인법칙을 적용하면
+
+$$
+\overline{\mathrm{BD}}^2 = \overline{\mathrm{AB}}^2 + \overline{\mathrm{AD}}^2 - 2 \cdot \overline{\mathrm{AB}} \cdot \overline{\mathrm{AD}} \cos\theta
+$$
+
+$$
+4^2 = 4^2 + x^2 - 2 \cdot 4 \cdot x \cdot \dfrac{1}{8}
+$$
+
+$$
+x^2 - x = 0
+$$
+
+이고 $x > 0$이므로 $\overline{\mathrm{AD}} = 1$이에요.
+
+따라서 $\overline{\mathrm{CD}} = \overline{\mathrm{AC}} - \overline{\mathrm{AD}} = 5 - 1 = 4$예요.
+
+이제 두 삼각형 $\mathrm{BCD}$와 $\mathrm{CDE}$에서
+
+$$
+\angle \mathrm{BDC} = 180^\circ - \angle \mathrm{BDA} = 180^\circ - \theta
+$$
+
+$$
+\angle \mathrm{DEC} = 180^\circ - \angle \mathrm{BED} = 180^\circ - \theta
+$$
+
+이므로 $\angle \mathrm{BDC} = \angle \mathrm{DEC}$이고, $\angle \mathrm{C}$는 공통이에요.
+
+따라서 $\triangle \mathrm{BCD} \sim \triangle \mathrm{DCE}$ (AA 닮음)이에요.
+
+대응변의 길이의 비가 같으므로
+
+$$
+\overline{\mathrm{BC}} : \overline{\mathrm{DC}} = \overline{\mathrm{BD}} : \overline{\mathrm{DE}}
+$$
+
+$$
+6 : 4 = 4 : \overline{\mathrm{DE}}
+$$
+
+$$
+6\,\overline{\mathrm{DE}} = 16
+$$
+
+따라서 $\overline{\mathrm{DE}} = \dfrac{8}{3}$이에요.
+
+## 풀이: 수선의 발과 피타고라스 정리 (중학 도형 풀이)
+
+$\angle \mathrm{BAC} = \angle \mathrm{BDA} = \angle \mathrm{BED} = \theta$라 할게요.
+
+삼각형 $\mathrm{ABD}$는 $\angle \mathrm{BAD} = \angle \mathrm{BDA} = \theta$인 이등변삼각형이므로 $\overline{\mathrm{BD}} = \overline{\mathrm{AB}} = 4$예요.
+
+점 $\mathrm{B}$에서 선분 $\mathrm{AC}$에 내린 수선의 발을 $\mathrm{H}$라 하면, $\mathrm{H}$는 밑변 $\mathrm{AD}$의 중점이에요.
+
+직각삼각형 $\mathrm{ABH}$에서
+
+$$
+\overline{\mathrm{AH}} = \overline{\mathrm{AB}}\cos\theta = 4 \cdot \dfrac{1}{8} = \dfrac{1}{2}
+$$
+
+이므로 $\overline{\mathrm{AD}} = 2\overline{\mathrm{AH}} = 1$이에요.
+
+따라서
+
+$$
+\overline{\mathrm{CD}} = \overline{\mathrm{AC}} - \overline{\mathrm{AD}} = 5 - 1 = 4,\qquad
+\overline{\mathrm{CH}} = \overline{\mathrm{AC}} - \overline{\mathrm{AH}} = 5 - \dfrac{1}{2} = \dfrac{9}{2}
+$$
+
+이에요.
+
+직각삼각형 $\mathrm{ABH}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{BH}}^2 = \overline{\mathrm{AB}}^2 - \overline{\mathrm{AH}}^2 = 4^2 - \left(\dfrac{1}{2}\right)^2 = \dfrac{63}{4}
+$$
+
+이고, 직각삼각형 $\mathrm{BCH}$에서 피타고라스 정리에 의하여
+
+$$
+\overline{\mathrm{BC}}^2 = \overline{\mathrm{BH}}^2 + \overline{\mathrm{CH}}^2 = \dfrac{63}{4} + \left(\dfrac{9}{2}\right)^2 = \dfrac{63}{4} + \dfrac{81}{4} = \dfrac{144}{4} = 36
+$$
+
+이므로 $\overline{\mathrm{BC}} = 6$이에요.
+
+두 삼각형 $\mathrm{BCD}$와 $\mathrm{CDE}$에서 $\angle \mathrm{C}$가 공통이고 $\angle \mathrm{BDC} = \angle \mathrm{DEC} = 180^\circ - \theta$이므로 $\triangle \mathrm{BCD} \sim \triangle \mathrm{DCE}$ (AA 닮음)이에요.
+
+따라서 $\overline{\mathrm{BC}} : \overline{\mathrm{DC}} = \overline{\mathrm{BD}} : \overline{\mathrm{DE}}$, 즉 $6 : 4 = 4 : \overline{\mathrm{DE}}$이므로
+
+$$
+\overline{\mathrm{DE}} = \dfrac{8}{3}
+$$
+
+이에요.
+
+## 풀이: 사인법칙의 활용
+
+$\angle \mathrm{BAC} = \angle \mathrm{BDA} = \angle \mathrm{BED} = \theta$라 할게요.
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여
+
+$$
+\overline{\mathrm{BC}}^2 = 4^2 + 5^2 - 2 \cdot 4 \cdot 5 \cdot \dfrac{1}{8} = 36 \implies \overline{\mathrm{BC}} = 6
+$$
+
+이에요.
+
+점 $\mathrm{D}$가 $\overline{\mathrm{AC}}$ 위에 있으므로 $\angle \mathrm{BAD} = \theta$이고, $\angle \mathrm{BDA} = \theta$이므로 삼각형 $\mathrm{ABD}$는 $\overline{\mathrm{AB}} = \overline{\mathrm{BD}} = 4$인 이등변삼각형이에요. 코사인법칙에 의하여
+
+$$
+4^2 = 4^2 + \overline{\mathrm{AD}}^2 - 2 \cdot 4 \cdot \overline{\mathrm{AD}} \cdot \dfrac{1}{8}
+$$
+
+이고 $\overline{\mathrm{AD}} > 0$이므로 $\overline{\mathrm{AD}} = 1$이에요. 따라서 $\overline{\mathrm{CD}} = 5 - 1 = 4$예요.
+
+$\overline{\mathrm{BD}} = \overline{\mathrm{CD}} = 4$이므로 삼각형 $\mathrm{BCD}$는 이등변삼각형이에요. $\angle \mathrm{BDC} = \pi - \theta$이므로
+
+$$
+\angle \mathrm{DBC} = \angle \mathrm{DCB} = \dfrac{\pi - (\pi - \theta)}{2} = \dfrac{\theta}{2}
+$$
+
+이에요.
+
+삼각형 $\mathrm{ABC}$에서 사인법칙을 적용하면
+
+$$
+\dfrac{\overline{\mathrm{BC}}}{\sin\theta} = \dfrac{\overline{\mathrm{AB}}}{\sin\dfrac{\theta}{2}}
+\implies \dfrac{6}{\sin\theta} = \dfrac{4}{\sin\dfrac{\theta}{2}}
+\implies \dfrac{\sin\dfrac{\theta}{2}}{\sin\theta} = \dfrac{2}{3}
+$$
+
+이에요.
+
+삼각형 $\mathrm{BDE}$에서 $\angle \mathrm{DBE} = \dfrac{\theta}{2}$, $\angle \mathrm{BED} = \theta$이므로 사인법칙을 적용하면
+
+$$
+\dfrac{\overline{\mathrm{DE}}}{\sin\dfrac{\theta}{2}} = \dfrac{\overline{\mathrm{BD}}}{\sin\theta}
+$$
+
+$$
+\overline{\mathrm{DE}} = \overline{\mathrm{BD}} \cdot \dfrac{\sin\dfrac{\theta}{2}}{\sin\theta} = 4 \cdot \dfrac{2}{3} = \dfrac{8}{3}
+$$
+
+이에요.
+
+## 풀이: 이등변삼각형 $\triangle \mathrm{CDE}$의 성질과 $\cos C$ 이용
+
+$\angle \mathrm{BAC} = \angle \mathrm{BDA} = \angle \mathrm{BED} = \theta$라 할게요.
+
+삼각형 $\mathrm{ABC}$에서 코사인법칙에 의하여 $\overline{\mathrm{BC}} = 6$이고, 이등변삼각형 $\mathrm{ABD}$에서 $\overline{\mathrm{BD}} = 4$, $\overline{\mathrm{AD}} = 1$이므로 $\overline{\mathrm{CD}} = 4$예요.
+
+삼각형 $\mathrm{BCD}$는 $\overline{\mathrm{BD}} = \overline{\mathrm{CD}} = 4$인 이등변삼각형이므로 $\angle \mathrm{DBC} = \angle \mathrm{C}$예요. $\angle \mathrm{BDC} = \pi - \theta$이므로
+
+$$
+\angle \mathrm{C} = \dfrac{\pi - (\pi - \theta)}{2} = \dfrac{\theta}{2}
+$$
+
+이에요.
+
+삼각형 $\mathrm{CDE}$에서 외각의 성질에 의하여 $\angle \mathrm{BED} = \angle \mathrm{C} + \angle \mathrm{EDC}$이므로
+
+$$
+\theta = \dfrac{\theta}{2} + \angle \mathrm{EDC} \implies \angle \mathrm{EDC} = \dfrac{\theta}{2} = \angle \mathrm{C}
+$$
+
+이에요.
+
+따라서 삼각형 $\mathrm{CDE}$는 $\overline{\mathrm{DE}} = \overline{\mathrm{CE}}$인 이등변삼각형이에요.
+
+점 $\mathrm{D}$에서 선분 $\mathrm{BC}$에 내린 수선의 발을 $\mathrm{M}$이라 하면 $\overline{\mathrm{CM}} = \dfrac{1}{2}\overline{\mathrm{BC}} = 3$이므로, 직각삼각형 $\mathrm{CDM}$에서
+
+$$
+\cos C = \dfrac{\overline{\mathrm{CM}}}{\overline{\mathrm{CD}}} = \dfrac{3}{4}
+$$
+
+이에요.
+
+점 $\mathrm{E}$에서 선분 $\mathrm{CD}$에 내린 수선의 발을 $\mathrm{N}$이라 하면 $\overline{\mathrm{CN}} = \dfrac{1}{2}\overline{\mathrm{CD}} = 2$이므로, 직각삼각형 $\mathrm{CEN}$에서
+
+$$
+\cos C = \dfrac{\overline{\mathrm{CN}}}{\overline{\mathrm{CE}}} \implies \dfrac{3}{4} = \dfrac{2}{\overline{\mathrm{CE}}} \implies \overline{\mathrm{CE}} = \dfrac{8}{3}
+$$
+
+이에요.
+
+따라서 $\overline{\mathrm{DE}} = \overline{\mathrm{CE}} = \dfrac{8}{3}$이에요.
+
+정답은 **③**이에요.

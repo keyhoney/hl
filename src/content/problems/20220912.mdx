@@ -7,58 +7,139 @@
 
 
 ## 풀이
-삼각형 $ABC$의 외접원의 반지름이 $2\sqrt{7}$이므로 $2R=4\sqrt{7}$이에요.
 
-사인법칙에 의해
+**1단계: $\overline{BC}$, $\overline{BD}$의 길이 구하기**
+
+삼각형 $ABC$와 삼각형 $BCD$의 외접원은 반지름의 길이가 $2\sqrt{7}$인 같은 원이에요. 두 삼각형에 각각 사인법칙을 적용하면
+
 $$
-\frac{\overline{BC}}{\sin(\angle BAC)}=2R=4\sqrt{7}
+\overline{BC}=4\sqrt{7}\sin\frac{\pi}{3}=2\sqrt{21}
 $$
-이고, $\angle BAC=\dfrac{\pi}{3}$이니
+
 $$
-\overline{BC}=\sin\frac{\pi}{3}\times 4\sqrt{7}=\frac{\sqrt{3}}{2}\times 4\sqrt{7}=2\sqrt{21}
+\overline{BD}=4\sqrt{7}\sin(\angle BCD)=4\sqrt{7}\cdot\frac{2\sqrt{7}}{7}=8
 $$
+
 이에요.
 
-점 $B,\ C,\ D$는 같은 원 위에 있으므로 $\triangle BCD$의 외접원 반지름도 $2\sqrt{7}$이에요.
+**2단계: $\angle BDC$의 크기 구하기**
 
-$\triangle BCD$에서 $\angle BCD$의 대변은 $\overline{BD}$이므로 사인법칙으로
-$$
-\frac{\overline{BD}}{\sin(\angle BCD)}=4\sqrt{7}
-$$
-$$
-\overline{BD}=\frac{2\sqrt{7}}{7}\times 4\sqrt{7}=8
-$$
-이에요.
+점 $D$는 점 $A$를 포함하지 않는 호 $BC$ 위에 있으므로 사각형 $ABDC$는 원에 내접해요. 원에 내접하는 사각형의 대각의 크기의 합은 $\pi$이므로
 
-점 $D$는 $A$를 포함하지 않는 호 $\overset{\frown}{BC}$ 위에 있으므로, $\angle BDC$와 $\angle BAC$는 현 $\overline{BC}$에 대한 원주각이 서로 보각이에요. 따라서
 $$
-\angle BDC=\pi-\angle BAC=\pi-\frac{\pi}{3}=\frac{2\pi}{3}
+\angle BDC=\pi-\frac{\pi}{3}=\frac{2}{3}\pi
 $$
-이에요.
 
-$\overline{CD}=x$라 두고 $\triangle BCD$에 코사인법칙을 쓰면($\angle BDC$의 양변 $\overline{BD}$, $\overline{CD}$, 대변 $\overline{BC}$)
-$$
-\overline{BC}^2=\overline{BD}^2+x^2-2\cdot\overline{BD}\cdot x\cdot\cos(\angle BDC)
-$$
-$$
-(2\sqrt{21})^2=8^2+x^2-2\cdot 8\cdot x\cdot\cos\frac{2\pi}{3}
-$$
-$\cos\dfrac{2\pi}{3}=-\dfrac{1}{2}$이므로
-$$
-84=64+x^2+8x
-$$
-$$
-x^2+8x-20=0
-$$
-$$
-(x-2)(x+10)=0
-$$
-이에요. $x>0$이어야 하므로 $x=2$, 즉 $\overline{CD}=2$예요.
+예요.
 
-그러므로
+**3단계: $\overline{CD}$의 길이 구하기**
+
+$\overline{CD}=x$ $(x>0)$라 하고 삼각형 $BCD$에 코사인법칙을 적용하면
+
+$$
+\left(2\sqrt{21}\right)^{2}=8^{2}+x^{2}-2\cdot 8\cdot x\cdot\cos\frac{2}{3}\pi
+$$
+
+이에요. 이 식을 정리하면
+
+$$
+x^{2}+8x-20=0
+$$
+
+$$
+(x+10)(x-2)=0
+$$
+
+이고, $x>0$이므로 $x=2$예요. 따라서
+
 $$
 \overline{BD}+\overline{CD}=8+2=10
 $$
+
 이에요.
 
-따라서 정답은 **②**예요.
+따라서 정답은 **②**이고, 구하는 값은 $10$이에요.
+
+
+## 풀이: 삼각함수의 덧셈정리 이용
+
+사인법칙에 의하여 $\overline{BD}=8$이고, 사각형 $ABDC$가 원에 내접하므로 $\angle BDC=\dfrac{2}{3}\pi$예요.
+
+$\angle BCD=\alpha$라 하면 삼각형의 세 내각의 크기의 합에서
+
+$$
+\angle DBC=\frac{\pi}{3}-\alpha
+$$
+
+예요. 이때 $0<\alpha<\dfrac{\pi}{3}$이므로
+
+$$
+\cos\alpha=\sqrt{1-\sin^{2}\alpha}=\sqrt{1-\frac{4}{7}}=\frac{\sqrt{21}}{7}
+$$
+
+이에요. 덧셈정리를 적용하면
+
+$$
+\begin{aligned}
+\sin\left(\frac{\pi}{3}-\alpha\right)
+&=\frac{\sqrt{3}}{2}\cdot\frac{\sqrt{21}}{7}-\frac{1}{2}\cdot\frac{2\sqrt{7}}{7} \\
+&=\frac{\sqrt{7}}{14}
+\end{aligned}
+$$
+
+예요. 따라서 삼각형 $BCD$에서 사인법칙에 의하여
+
+$$
+\overline{CD}=4\sqrt{7}\cdot\frac{\sqrt{7}}{14}=2
+$$
+
+이고, $\overline{BD}+\overline{CD}=10$이에요.
+
+따라서 정답은 **②**이고, 구하는 값은 $10$이에요.
+
+
+## 그래프 풀이: 수선을 내려 피타고라스 정리 이용
+
+사인법칙에 의하여 $\overline{BC}=2\sqrt{21}$, $\overline{BD}=8$이고, $\angle BDC=\dfrac{2}{3}\pi$예요.
+
+점 $C$에서 직선 $BD$에 내린 수선의 발을 $H$라 해요. $\angle BDC$가 둔각이므로 점 $H$는 선분 $BD$를 점 $D$ 쪽으로 연장한 선 위에 있고, $\angle CDH=\dfrac{\pi}{3}$예요.
+
+$\overline{CD}=x$ $(x>0)$라 하면
+
+$$
+\overline{DH}=\frac{x}{2},\quad \overline{CH}=\frac{\sqrt{3}}{2}x
+$$
+
+이에요. 직각삼각형 $BHC$에서 피타고라스 정리에 의하여
+
+$$
+\left(8+\frac{x}{2}\right)^{2}+\left(\frac{\sqrt{3}}{2}x\right)^{2}=84
+$$
+
+이므로
+
+$$
+(x+10)(x-2)=0
+$$
+
+이에요. $x>0$이므로 $x=2$이고, $\overline{BD}+\overline{CD}=10$이에요.
+
+**참고: 점 $D$에서 변 $BC$에 수선을 내리는 방법**
+
+$\angle BCD$와 $\angle DBC$는 모두 예각이므로 점 $D$에서 직선 $BC$에 내린 수선의 발 $I$는 선분 $BC$ 위에 있어요. 이때
+
+$$
+\overline{DI}=\frac{2\sqrt{7}}{7}x,\quad \overline{BI}=2\sqrt{21}-\frac{\sqrt{21}}{7}x
+$$
+
+예요. 직각삼각형 $BID$에 피타고라스 정리를 적용하여 정리하면
+
+$$
+(x-2)(x-10)=0
+$$
+
+이에요.
+
+한편 $\sin(\angle BCD)=\dfrac{2\sqrt{7}}{7}>\dfrac{1}{2}$이므로 $\angle BCD>\dfrac{\pi}{6}$이고, $\angle DBC=\dfrac{\pi}{3}-\angle BCD<\dfrac{\pi}{6}$예요. 따라서 $\angle DBC<\angle BCD$이므로 $\overline{CD}<\overline{BD}=8$이에요. 그러므로 $x=2$예요.
+
+따라서 정답은 **②**이고, 구하는 값은 $10$이에요.

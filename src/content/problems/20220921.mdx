@@ -10,56 +10,107 @@ $$
 ![](/images/docx2mdx/220921-20260430-112428/media/image3.webp)
 
 ## 풀이
-$y=a^{x-1}$은 $y=a^x$를 $x$축 방향으로 $1$만큼 평행이동한 그래프이고, $y=\log_a(x-1)$은 $y=\log_a x$를 같은 방향으로 $1$만큼 평행이동한 그래프예요.
 
-$y=a^x$와 $y=\log_a x$는 직선 $y=x$에 대하여 대칭이므로, 평행이동 후에는 직선 **$y=x-1$**에 대하여 대칭이에요.
+**1단계: 두 점 $A$, $B$의 대칭성 확인하기**
 
-직선 $y=-x+4$의 기울기는 $-1$, $y=x-1$의 기울기는 $1$이니 두 직선은 서로 수직이에요. 대칭축이 수직인 직선과 만나는 두 교점 $A,\ B$는 그 대칭축에 대응하는 점들이라, $y=-x+4$와 $y=x-1$의 교점 $M$은 선분 $\overline{AB}$의 중점이에요.
+두 곡선 $y=a^{x-1}$, $y=\log_a(x-1)$은 각각 곡선 $y=a^{x}$, $y=\log_a x$를 $x$축의 방향으로 $1$만큼 평행이동한 것이에요. 따라서 두 곡선은 직선 $y=x-1$에 대하여 대칭이에요.
 
-$M$의 좌표는
-$$
--x+4=x-1 \quad\Rightarrow\quad x=\frac52,\quad y=\frac32
-$$
-이니 $M\bigl(\dfrac52,\dfrac32\bigr)$이에요.
+직선 $y=-x+4$는 직선 $y=x-1$에 수직이므로 점 $A$를 직선 $y=x-1$에 대하여 대칭이동한 점은 직선 $y=-x+4$와 곡선 $y=\log_a(x-1)$ 위에 있어요. 이때 $y=\log_a(x-1)$은 증가하고 $y=-x+4$는 감소하므로 두 그래프의 교점은 하나뿐이에요. 따라서 이 점이 $B$이고, 선분 $AB$의 중점 $M$은 두 직선 $y=-x+4$, $y=x-1$의 교점이에요.
 
-$\overline{AB}=2\sqrt{2}$이면 중점까지 거리는 $\overline{AM}=\sqrt{2}$예요. $A$는 $y=-x+4$ 위의 점이므로 $A(k,-k+4)$라 두면
 $$
-\left(k-\frac52\right)^2+\left(-k+4-\frac32\right)^2
-=\left(k-\frac52\right)^2+\left(-k+\frac52\right)^2
-=2\left(k-\frac52\right)^2=2
+M\left(\frac{5}{2},\,\frac{3}{2}\right)
 $$
-이에요. 따라서 $\left|k-\dfrac52\right|=1$, 즉 $k=\dfrac32$ 또는 $k=\dfrac72$예요.
 
-점 $A$는 $y=a^{x-1}$과의 교점인데, $a>1$이고 그림의 위치 관계로 $x$가 더 작은 쪽이 지수곡선 쪽에 해당해요. 따라서 $A\bigl(\dfrac32,\dfrac52\bigr)$이에요. 이 점에서 $y=a^{x-1}$에 대입하면
-$$
-\frac52=a^{\frac32-1}=a^{\frac12}
-$$
-이니 $a^{\frac12}=\dfrac52$, 즉
-$$
-a=\frac{25}{4}
-$$
-이에요.
+**2단계: 점 $A$, $B$의 좌표와 $a$의 값 구하기**
 
-$y=a^{x-1}$과 $y$축의 교점 $C$는 $x=0$일 때
-$$
-y=a^{-1}=\frac{4}{25}
-$$
-이므로 $C\bigl(0,\dfrac{4}{25}\bigr)$이에요.
+$A(k,\,4-k)$라 하면 $\overline{AM}=\sqrt{2}$이므로
 
-직선 $y=-x+4$, 즉 $x+y-4=0$과 점 $C$ 사이의 거리는
 $$
-d=\frac{|0+\frac{4}{25}-4|}{\sqrt{1^2+1^2}}=\frac{96/25}{\sqrt2}=\frac{48\sqrt2}{25}
+2\left(k-\frac{5}{2}\right)^{2}=2
 $$
-이에요. 이는 $C$에서 직선 $AB$에 내린 수선의 길이와 같아요.
 
-따라서
-$$
-S=\frac12\cdot\overline{AB}\cdot d=\frac12\cdot 2\sqrt2\cdot\frac{48\sqrt2}{25}=\frac{96}{25}
-$$
-이에요. 그러면
-$$
-50S=50\times\frac{96}{25}=192
-$$
-이에요.
+이에요. 따라서 $k=\dfrac{3}{2}$ 또는 $k=\dfrac{7}{2}$예요.
 
-구하는 값은 $\boxed{192}$예요.
+$k=\dfrac{7}{2}$이면 $a^{\frac{5}{2}}=\dfrac{1}{2}$이므로 $a>1$에 모순이에요. 따라서
+
+$$
+A\left(\frac{3}{2},\,\frac{5}{2}\right),\quad B\left(\frac{7}{2},\,\frac{1}{2}\right)
+$$
+
+이에요. 점 $A$가 곡선 $y=a^{x-1}$ 위에 있으므로 $a^{\frac{1}{2}}=\dfrac{5}{2}$, 즉 $a=\dfrac{25}{4}$예요.
+
+**3단계: 삼각형의 넓이 구하기**
+
+점 $C$의 좌표는 $\left(0,\,\dfrac{4}{25}\right)$예요. 점 $C$와 직선 $x+y-4=0$ 사이의 거리를 $h$라 하면
+
+$$
+h=\frac{\left\lvert \frac{4}{25}-4\right\rvert}{\sqrt{2}}=\frac{48\sqrt{2}}{25}
+$$
+
+이므로
+
+$$
+S=\frac{1}{2}\cdot 2\sqrt{2}\cdot\frac{48\sqrt{2}}{25}=\frac{96}{25}
+$$
+
+예요. 따라서 $50S=192$예요.
+
+따라서 구하는 값은 $\boxed{192}$예요.
+
+
+## 스킬: 두 삼각형의 넓이의 차 이용하기
+
+직선 $y=x-1$에 대한 대칭성과 $\overline{AB}=2\sqrt{2}$, $a>1$에서
+
+$$
+A\left(\frac{3}{2},\,\frac{5}{2}\right),\quad B\left(\frac{7}{2},\,\frac{1}{2}\right),\quad C\left(0,\,\frac{4}{25}\right)
+$$
+
+예요.
+
+직선 $y=-x+4$가 $y$축과 만나는 점을 $D(0,\,4)$라 하면 점 $A$는 선분 $DB$ 위에 있고, $\overline{CD}=\dfrac{96}{25}$이에요. 선분 $CD$를 공통인 밑변으로 보면 두 삼각형 $DBC$, $DAC$의 높이는 각각 점 $B$, $A$의 $x$좌표예요. 따라서
+
+$$
+S=\triangle DBC-\triangle DAC=\frac{1}{2}\cdot\frac{96}{25}\cdot\left(\frac{7}{2}-\frac{3}{2}\right)=\frac{96}{25}
+$$
+
+이에요. 그러므로 $50S=192$예요.
+
+따라서 구하는 값은 $\boxed{192}$예요.
+
+
+## 풀이: 식의 변형과 신발끈 공식 이용
+
+$A(p,\,q)$라 하면 $q=a^{p-1}$, $p+q=4$예요. $p-1=\log_a q$이므로 점 $(q+1,\,p-1)$은 곡선 $y=\log_a(x-1)$ 위에 있어요. 또 두 좌표의 합이 $4$이므로 직선 $y=-x+4$ 위에도 있어요. 두 그래프의 교점은 하나뿐이므로
+
+$$
+B(q+1,\,p-1)
+$$
+
+이에요. $\overline{AB}=2\sqrt{2}$에서
+
+$$
+\sqrt{2}\,\lvert q-p+1\rvert=2\sqrt{2}
+$$
+
+이므로 $q-p=1$ 또는 $q-p=-3$이에요.
+
+**(ⅰ)** $q-p=1$이면 $p=\dfrac{3}{2}$, $q=\dfrac{5}{2}$이고 $a=\dfrac{25}{4}$예요.
+
+**(ⅱ)** $q-p=-3$이면 $p=\dfrac{7}{2}$, $q=\dfrac{1}{2}$이고 $a^{\frac{5}{2}}=\dfrac{1}{2}$이므로 $a>1$에 모순이에요.
+
+따라서 점 $C\left(0,\,\dfrac{4}{25}\right)$가 원점에 오도록 세 점을 평행이동하면 두 점 $A$, $B$는 각각
+
+$$
+\left(\frac{3}{2},\,\frac{117}{50}\right),\quad \left(\frac{7}{2},\,\frac{17}{50}\right)
+$$
+
+로 옮겨져요. 신발끈 공식에 의하여
+
+$$
+S=\frac{1}{2}\left\lvert\frac{3}{2}\cdot\frac{17}{50}-\frac{7}{2}\cdot\frac{117}{50}\right\rvert=\frac{96}{25}
+$$
+
+예요. 그러므로 $50S=192$예요.
+
+따라서 구하는 값은 $\boxed{192}$예요.

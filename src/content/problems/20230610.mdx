@@ -1,104 +1,474 @@
 ## 문제
 
-그림과 같이 $\overline{AB} = 3$, $\overline{BC} = 2$, $\overline{AC} > 3$이고 $\cos (\angle BAC) = \frac{7}{8}$인 삼각형 $ABC$가 있다. 선분 $AC$의 중점을 $M$, 삼각형 $ABC$의 외접원이 직선 $BM$과 만나는 점 중 $B$가 아닌 점을 $D$라 할 때, 선분 $MD$의 길이는? \[4점\]
+그림과 같이 $\overline{AB}=3$, $\overline{BC}=2$, $\overline{AC}>3$이고 $\cos(\angle BAC)=\frac78$인 삼각형 $ABC$가 있다.
 
+선분 $AC$의 중점을 $M$, 삼각형 $ABC$의 외접원이 직선 $BM$과 만나는 점 중 $B$가 아닌 점을 $D$라 할 때, 선분 $MD$의 길이는?
 
+![삼각형 ABC와 외접원 및 점 M, D](/images/docx2mdx/230610-20260602-110642/media/image2.webp)
 
-![](/images/docx2mdx/230610-20260602-110642/media/image2.webp)
+[4점]
 
+① $\frac{3\sqrt{10}}5$ ② $\frac{7\sqrt{10}}{10}$ ③ $\frac{4\sqrt{10}}5$ ④ $\frac{9\sqrt{10}}{10}$ ⑤ $\sqrt{10}$
 
-
-① $\frac{3\sqrt{10}}{5}$ ② $\frac{7\sqrt{10}}{10}$ ③ $\frac{4\sqrt{10}}{5}$
-
-
-
-④ $\frac{9\sqrt{10}}{10}$ ⑤ $\sqrt{10}$
-
-
-
-
-
-## 풀이
+## 풀이: 코사인법칙과 두 현의 교점 이용
 
 $\angle BAC=\theta$, $\overline{AC}=a$라 하면 삼각형 $ABC$에서 코사인법칙에 의해
 
-
-
 $$
-\overline{BC}^{2}=\overline{AB}^{2}+\overline{AC}^{2}-2\cdot\overline{AB}\cdot\overline{AC}\cdot\cos\theta
+\overline{BC}^{2}=\overline{AB}^{2}+\overline{AC}^{2}-2\cdot\overline{AB}\cdot\overline{AC}\cos\theta
 $$
 
+예요.
 
-
-$$
-4=9+a^{2}-2\cdot 3\cdot a\cdot\frac{7}{8}
-=9+a^{2}-\frac{21}{4}a
-$$
-
-
+주어진 값을 대입하면
 
 $$
-a^{2}-\frac{21}{4}a+5=0 \quad\Rightarrow\quad 4a^{2}-21a+20=0
+4=9+a^{2}-2\cdot3\cdot a\cdot\frac78
 $$
 
+이므로
 
+$$
+a^{2}-\^{2}-21a+20=0
+$$
 
 $$
 (4a-5)(a-4)=0
 $$
 
+이에요.
 
-
-$\overline{AC}>3$이므로 $a=4$, 즉 $\overline{AC}=4$예요.
-
-
-
-$M$은 $AC$의 중점이므로 $\overline{AM}=\overline{MC}=2$예요.
-
-
-
-삼각형 $ABM$에서 코사인법칙에 의해
-
-
+따라서
 
 $$
-\overline{MB}^{2}
-=3^{2}+2^{2}-2\cdot 3\cdot 2\cdot\frac{7}{8}
-=13-\frac{21}{2}=\frac{5}{2}
+a=\frac54\quad\text{또는}\quad a=4
 $$
 
-
-
-$$
-\overline{MB}=\sqrt{\frac{5}{2}}=\frac{\sqrt{10}}{2}
-$$
-
-
-
-점 $M$은 현 $AC$ 위에 있고, 직선 $BM$이 외접원과 $B$, $D$에서 만나므로
-
-
+인데, $\overline{AC}>3$이므로
 
 $$
-\overline{MA}\cdot\overline{MC}=\overline{MB}\cdot\overline{MD}
+\overline{AC}=4
 $$
 
+예요.
 
+$M$은 선분 $AC$의 중점이므로
+
+$$
+\overline{AM}=\overline{MC}=2
+$$
+
+예요.
+
+삼각형 $ABM$에서 $\angle BAM=\angle BAC$이므로 코사인법칙에 의해
+
+$$
+\begin{aligned}
+\overline{BM}^{2}
+&=\overline{AB}^{2}+\overline{AM}^{2}
+-2\cdot\overline{AB}\cdot\overline{AM}\cos\theta\\
+&=3^{2}+2^{2}-2\cdot3\cdot2\cdot\frac78\\
+&=13-\frac{21}{2}\\
+&=\frac52
+\end{aligned}
+$$
+
+예요.
+
+따라서
+
+$$
+\overline{BM}=\sqrt{\frac52}=\frac{\sqrt{10}}2
+$$
+
+예요.
+
+점 $M$은 외접원의 두 현 $AC$, $BD$의 교점이므로 두 현의 교점에 관한 정리에 의해
+
+$$
+\overline{MA}\cdot\overline{MC}
+=\overline{MB}\cdot\overline{MD}
+$$
+
+가 성립해요.
+
+따라서
+
+$$
+2\cdot2=\frac{\sqrt{10}}2\cdot\overline{MD}
+$$
+
+이므로
+
+$$
+\begin{aligned}
+\overline{MD}
+&=\frac8{\sqrt{10}}\\
+&=\frac{4\sqrt{10}}5
+\end{aligned}
+$$
+
+예요.
+
+따라서 정답은 **③**이에요.
+
+## 풀이: 파푸스의 중선정리와 삼각형의 닮음 이용
+
+$\overline{AC}=a$라 하면 삼각형 $ABC$에서 코사인법칙에 의해
+
+$$
+2^{2}=3^{2}+a^{2}-2\cdot3\cdot a\cdot\frac78
+$$
 
 이에요.
 
-
-
-$$
-2\times 2=\frac{\sqrt{10}}{2}\times\overline{MD}
-$$
-
-
+이를 정리하면
 
 $$
-\overline{MD}=\frac{8}{\sqrt{10}}=\frac{4\sqrt{10}}{5}
+(4a-5)(a-4)=0
 $$
 
+이고, $a>3$이므로
 
+$$
+\overline{AC}=4
+$$
 
-따라서 정답은 **③**예요.
+예요.
+
+$M$은 선분 $AC$의 중점이므로
+
+$$
+\overline{AM}=\overline{MC}=2
+$$
+
+예요.
+
+삼각형 $ABC$에서 파푸스의 중선정리에 의해
+
+$$
+\overline{AB}^{2}+\overline{BC}^{2}
+=2\left(\overline{BM}^{2}+\overline{AM}^{2}\right)
+$$
+
+가 성립해요.
+
+따라서
+
+$$
+3^{2}+2^{2}=2\left(\overline{BM}^{2}+2^{2}\right)
+$$
+
+$$
+13=2\overline{BM}^{2}+8
+$$
+
+이므로
+
+$$
+\overline{BM}^{2}=\frac52
+$$
+
+예요.
+
+따라서
+
+$$
+\overline{BM}=\frac{\sqrt{10}}2
+$$
+
+예요.
+
+이제 두 삼각형 $ABM$과 $DCM$을 살펴볼게요.
+
+점 $A$, $B$, $C$, $D$는 같은 원 위에 있으므로 같은 호 $BC$에 대한 원주각의 크기는 같아요.
+
+따라서
+
+$$
+\angle BAM=\angle CDM
+$$
+
+이에요.
+
+또한 두 직선 $AC$, $BD$가 점 $M$에서 만나므로 맞꼭지각의 크기가 같아
+
+$$
+\angle AMB=\angle DMC
+$$
+
+예요.
+
+따라서 두 쌍의 대응각의 크기가 같으므로
+
+$$
+\triangle ABM\sim\triangle DCM
+$$
+
+이에요.
+
+닮음비에 의해
+
+$$
+\overline{BM}:\overline{CM}
+=\overline{AM}:\overline{DM}
+$$
+
+이므로
+
+$$
+\overline{BM}\cdot\overline{DM}
+=\overline{AM}\cdot\overline{CM}
+$$
+
+이에요.
+
+구한 값을 대입하면
+
+$$
+\frac{\sqrt{10}}2\cdot\overline{DM}=2\cdot2
+$$
+
+이므로
+
+$$
+\overline{DM}
+=\frac8{\sqrt{10}}
+=\frac{4\sqrt{10}}5
+$$
+
+예요.
+
+따라서 정답은 **③**이에요.
+
+## 풀이: 좌표평면을 이용한 풀이
+
+$\overline{AC}=a$라 하면 코사인법칙에 의해
+
+$$
+4=9+a^{2}-\frac{21}{4}a
+$$
+
+이므로
+
+$$
+(4a-5)(a-4)=0
+$$
+
+이에요.
+
+$a>3$이므로
+
+$$
+\overline{AC}=4
+$$
+
+예요.
+
+좌표평면 위에 세 점을
+
+$$
+A(0,0),\quad C(4,0)
+$$
+
+으로 놓고, 점 $B$가 $x$축 위쪽에 있도록 정할게요.
+
+$M$은 선분 $AC$의 중점이므로
+
+$$
+M(2,0)
+$$
+
+이에요.
+
+$\angle BAC=\theta$라 하면
+
+$$
+\cos\theta=\frac78
+$$
+
+이고, 삼각형의 내각이므로 $\sin\theta>0$이에요.
+
+따라서
+
+$$
+\sin\theta
+=\sqrt{1-\left(\frac78\right)^{2}}
+=\frac{\sqrt{15}}8
+$$
+
+이에요.
+
+$\overline{AB}=3$이므로 점 $B$의 좌표는
+
+$$
+\begin{aligned}
+B
+&=(3\cos\theta,3\sin\theta)\\
+&=\left(\frac{21}{8},\frac{3\sqrt{15}}8\right)
+\end{aligned}
+$$
+
+이에요.
+
+삼각형 $ABC$의 외접원의 중심을 $O(p,q)$라 할게요.
+
+$\overline{OA}=\overline{OC}$이므로
+
+$$
+p=2
+$$
+
+예요.
+
+또한 $\overline{OA}=\overline{OB}$이므로
+
+$$
+4+q^{2}
+=\left(2-\frac{21}{8}\right)^{2}
++\left(q-\frac{3\sqrt{15}}8\right)^{2}
+$$
+
+이에요.
+
+이를 전개하면
+
+$$
+4+q^{2}
+=\frac{25}{64}+q^{2}
+-\frac{3\sqrt{15}}4q+\frac{135}{64}
+$$
+
+이므로
+
+$$
+\frac{3\sqrt{15}}4q=-\frac32
+$$
+
+$$
+q=-\frac2{\sqrt{15}}
+$$
+
+예요.
+
+따라서 외접원의 중심은
+
+$$
+O\left(2,-\frac2{\sqrt{15}}\right)
+$$
+
+이고, 반지름의 제곱은
+
+$$
+R^{2}=4+\frac4{15}=\frac{64}{15}
+$$
+
+이에요.
+
+그러므로 외접원의 방정식은
+
+$$
+(x-2)^{2}+\left(y+\frac2{\sqrt{15}}\right)^{2}
+=\frac{64}{15}
+$$
+
+이에요.
+
+한편 직선 $BM$의 기울기는
+
+$$
+\frac{\frac{3\sqrt{15}}8-0}{\frac{21}{8}-2}
+=\frac{3\sqrt{15}}5
+$$
+
+이므로 직선 $BM$의 방정식은
+
+$$
+y=\frac{3\sqrt{15}}5(x-2)
+$$
+
+예요.
+
+이를 외접원의 방정식에 대입하면
+
+$$
+(x-2)^{2}
++\left(\frac{3\sqrt{15}}5(x-2)+\frac2{\sqrt{15}}\right)^{2}
+=\frac{64}{15}
+$$
+
+이에요.
+
+$t=x-2$로 놓으면
+
+$$
+t^{2}+\left(\frac{3\sqrt{15}}5t+\frac2{\sqrt{15}}\right)^{2}
+=\frac{64}{15}
+$$
+
+이고, 정리하면
+
+$$
+8t^{2}+3t-5=0
+$$
+
+$$
+(8t-5)(t+1)=0
+$$
+
+이에요.
+
+따라서
+
+$$
+t=\frac58\quad\text{또는}\quad t=-1
+$$
+
+이에요.
+
+점 $B$의 $x$좌표가 $\frac{21}{8}$이므로 점 $B$에 대응하는 값은
+
+$$
+t=\frac{21}{8}-2=\frac58
+$$
+
+이에요.
+
+따라서 점 $D$에 대응하는 값은 $t=-1$이고,
+
+$$
+x=1
+$$
+
+이에요.
+
+이를 직선 $BM$의 방정식에 대입하면
+
+$$
+y=\frac{3\sqrt{15}}5(1-2)
+=-\frac{3\sqrt{15}}5
+$$
+
+이므로
+
+$$
+D\left(1,-\frac{3\sqrt{15}}5\right)
+$$
+
+예요.
+
+따라서 두 점 $M$, $D$ 사이의 거리는
+
+$$
+\begin{aligned}
+\overline{MD}
+&=\sqrt{(1-2)^{2}+\left(-\frac{3\sqrt{15}}5\right)^{2}}\\
+&=\sqrt{1+\frac{135}{25}}\\
+&=\sqrt{\frac{32}{5}}\\
+&=\frac{4\sqrt{10}}5
+\end{aligned}
+$$
+
+예요.
+
+따라서 정답은 **③**이에요.

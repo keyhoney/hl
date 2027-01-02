@@ -119,3 +119,92 @@ $$
 
 
 따라서 정답은 **③**예요.
+
+
+=== 추가풀이
+### 풀이 1: 대칭성, 주기성 및 정삼각형의 중점과 높이 이용
+
+함수 $f(x) = \tan\frac{\pi x}{a}$ 의 그래프는 원점 $\mathrm{O}$ 에 대하여 대칭이므로, 원점을 지나는 직선이 곡선 $y = f(x)$ 와 만나는 두 점 $\mathrm{A}, \mathrm{B}$ 는 원점에 대하여 대칭이다.
+점 $\mathrm{A}$ 의 $x$ 좌표를 $-t$ $\left(0 < t < \frac{a}{2}\right)$ 라 하면 점 $\mathrm{B}$ 의 $x$ 좌표는 $t$ 이고, $k = \tan\frac{\pi t}{a}$ $\left(k > 0\right)$ 라 할 때 두 점의 좌표는
+$$\mathrm{A}(-t, -k), \quad \mathrm{B}(t, k)$$
+이다.
+
+함수 $f(x) = \tan\frac{\pi x}{a}$ 의 주기는 $\frac{\pi}{\frac{\pi}{a}} = a$ 이고, 점 $\mathrm{A}$ 를 지나고 $x$ 축에 평행한 직선이 곡선 $y = f(x)$ 와 만나는 점 중 $\mathrm{A}$ 가 아닌 점이 $\mathrm{C}$ 이므로, 점 $\mathrm{C}$ 의 좌표는
+$$\mathrm{C}(a - t, -k)$$
+이다. 따라서 정삼각형 $\mathrm{ABC}$ 의 한 변의 길이는
+$$\overline{\mathrm{AC}} = (a - t) - (-t) = a$$
+이다.
+
+삼각형 $\mathrm{ABC}$ 가 정삼각형이므로 점 $\mathrm{B}$ 에서 선분 $\mathrm{AC}$ 에 내린 수선의 발은 선분 $\mathrm{AC}$ 의 중점과 같다. 즉, 점 $\mathrm{B}$ 의 $x$ 좌표는 두 점 $\mathrm{A}, \mathrm{C}$ 의 $x$ 좌표의 평균이므로
+$$t = \frac{-t + (a - t)}{2} \implies 2t = a - 2t \implies t = \frac{a}{4}$$
+이다. 이를 $k = \tan\frac{\pi t}{a}$ 에 대입하면
+$$k = \tan\left(\frac{\pi}{a} \cdot \frac{a}{4}\right) = \tan\frac{\pi}{4} = 1$$
+이 된다.
+
+정삼각형 $\mathrm{ABC}$ 의 높이는 두 점 $\mathrm{B}, \mathrm{A}$ 의 $y$ 좌표의 차인 $k - (-k) = 2k = 2$ 이므로, 한 변의 길이가 $a$ 인 정삼각형의 높이 공식에 의하여
+$$\frac{\sqrt{3}}{2}a = 2 \implies a = \frac{4}{\sqrt{3}}$$
+이다. 따라서 삼각형 $\mathrm{ABC}$ 의 넓이는
+$$\frac{1}{2} \times \overline{\mathrm{AC}} \times 2 = a = \frac{4}{\sqrt{3}} = \frac{4\sqrt{3}}{3}$$
+이다.
+
+---
+
+### 풀이 2: 삼각비를 이용한 점 $\mathrm{B}$ 의 좌표 표현
+
+함수 $f(x) = \tan\frac{\pi x}{a}$ 의 그래프의 원점 대칭성에 의하여 원점 $\mathrm{O}$ 는 선분 $\mathrm{AB}$ 의 중점이다. 또한 함수 $f(x)$ 의 주기가 $a$ 이고 선분 $\mathrm{AC}$ 가 $x$ 축에 평행하므로 $\overline{\mathrm{AC}} = a$ 이다.
+삼각형 $\mathrm{ABC}$ 가 정삼각형이므로 $\overline{\mathrm{AB}} = \overline{\mathrm{AC}} = a$ 이고, 따라서
+$$\overline{\mathrm{OB}} = \frac{1}{2}\overline{\mathrm{AB}} = \frac{a}{2}$$
+이다.
+
+선분 $\mathrm{AC}$ 가 $x$ 축과 평행하므로 직선 $\mathrm{AB}$ 가 $x$ 축의 양의 방향과 이루는 각의 크기는 $\angle\mathrm{BAC} = 60^\circ$ 이다. 제$1$사분면 위의 점 $\mathrm{B}$ 에 대하여 $\overline{\mathrm{OB}} = \frac{a}{2}$ 이고 동경 $\mathrm{OB}$ 가 $x$ 축의 양의 방향과 이루는 각의 크기가 $60^\circ$ 이므로 점 $\mathrm{B}$ 의 좌표는
+$$\mathrm{B}\left(\frac{a}{2}\cos 60^\circ, \, \frac{a}{2}\sin 60^\circ\right) = \mathrm{B}\left(\frac{a}{4}, \, \frac{\sqrt{3}}{4}a\right)$$
+이다.
+
+점 $\mathrm{B}$ 가 곡선 $y = \tan\frac{\pi x}{a}$ 위의 점이므로 좌표를 대입하면
+$$\frac{\sqrt{3}}{4}a = \tan\left(\frac{\pi}{a} \cdot \frac{a}{4}\right) = \tan\frac{\pi}{4} = 1 \implies a = \frac{4}{\sqrt{3}}$$
+이다. 정삼각형 $\mathrm{ABC}$ 의 한 변의 길이가 $a = \frac{4}{\sqrt{3}}$ 이므로 넓이는
+$$\frac{\sqrt{3}}{4}a^2 = \frac{\sqrt{3}}{4} \cdot \frac{16}{3} = \frac{4\sqrt{3}}{3}$$
+이다.
+
+---
+
+### 풀이 3: 탄젠트함수의 두 대칭 중심과 삼각형의 중점연결정리 이용
+
+함수 $f(x) = \tan\frac{\pi x}{a}$ 에 대하여
+$$f(-x) = \tan\left(-\frac{\pi x}{a}\right) = -f(x)$$
+$$f(a - x) = \tan\left(\pi - \frac{\pi x}{a}\right) = -\tan\frac{\pi x}{a} = -f(x)$$
+이므로 함수 $y = f(x)$ 의 그래프는 원점 $\mathrm{O}(0, 0)$ 과 점 $\mathrm{M}\left(\frac{a}{2}, 0\right)$ 에 대하여 각각 점대칭이다.
+
+직선 $\mathrm{AB}$ 가 원점 $\mathrm{O}$ 를 지나므로 $\mathrm{O}$ 는 선분 $\mathrm{AB}$ 의 중점이다. 또한 점 $\mathrm{C}$ 는 점 $\mathrm{A}$ 와 $y$ 좌표가 같고 점 $\mathrm{A}$ 와 $\mathrm{B}$ 의 $y$ 좌표는 절댓값이 같고 부호가 반대이므로, 점 $\mathrm{C}$ 의 $y$ 좌표는 점 $\mathrm{B}$ 의 $y$ 좌표와 부호가 반대이다. 즉, 점 $\mathrm{C}$ 는 점 $\mathrm{B}$ 를 점 $\mathrm{M}\left(\frac{a}{2}, 0\right)$ 에 대하여 대칭이동한 점이므로 $\mathrm{M}$ 은 선분 $\mathrm{BC}$ 의 중점이다.
+
+삼각형 $\mathrm{ABC}$ 가 정삼각형이고 두 점 $\mathrm{O}, \mathrm{M}$ 이 각각 변 $\mathrm{AB}, \mathrm{BC}$ 의 중점이므로 삼각형 $\mathrm{OBM}$ 은 한 변의 길이가 $\overline{\mathrm{OM}} = \frac{a}{2}$ 인 정삼각형이며, 삼각형 $\mathrm{ABC}$ 의 한 변의 길이는 $a$ 이다.
+변 $\mathrm{OM}$ 의 양 끝점이 $\mathrm{O}(0, 0)$, $\mathrm{M}\left(\frac{a}{2}, 0\right)$ 이므로 제$1$사분면 위의 꼭짓점 $\mathrm{B}$ 의 $x$ 좌표는 선분 $\mathrm{OM}$ 의 중점의 $x$ 좌표인 $\frac{a}{4}$ 이고, $y$ 좌표는 정삼각형 $\mathrm{OBM}$ 의 높이인 $\frac{\sqrt{3}}{2} \cdot \frac{a}{2} = \frac{\sqrt{3}}{4}a$ 이다.
+
+점 $\mathrm{B}\left(\frac{a}{4}, \frac{\sqrt{3}}{4}a\right)$ 가 곡선 $y = \tan\frac{\pi x}{a}$ 위의 점이므로
+$$\frac{\sqrt{3}}{4}a = \tan\frac{\pi}{4} = 1 \implies a = \frac{4}{\sqrt{3}}$$
+이다. 따라서 정삼각형 $\mathrm{ABC}$ 의 넓이는
+$$\frac{\sqrt{3}}{4}a^2 = \frac{\sqrt{3}}{4} \cdot \frac{16}{3} = \frac{4\sqrt{3}}{3}$$
+이다.
+
+---
+
+### 풀이 4: 두 점 사이의 거리 공식을 이용한 대수적 풀이
+
+점 $\mathrm{A}$ 의 좌표를 $\mathrm{A}(-t, -k)$ $\left(0 < t < \frac{a}{2}, \, k = \tan\frac{\pi t}{a} > 0\right)$ 라 하면 원점 대칭에 의하여 $\mathrm{B}(t, k)$ 이고, 주기 $a$ 에 의하여 $\mathrm{C}(a - t, -k)$ 이다.
+
+삼각형 $\mathrm{ABC}$ 가 정삼각형이므로 $\overline{\mathrm{AB}}^2 = \overline{\mathrm{BC}}^2 = \overline{\mathrm{AC}}^2$ 이 성립한다.
+각 변의 길이의 제곱을 구하면
+$$\overline{\mathrm{AC}}^2 = \{(a - t) - (-t)\}^2 = a^2$$
+$$\overline{\mathrm{AB}}^2 = (t - (-t))^2 + (k - (-k))^2 = 4t^2 + 4k^2$$
+$$\overline{\mathrm{BC}}^2 = \{(a - t) - t\}^2 + (-k - k)^2 = (a - 2t)^2 + 4k^2$$
+이다. $\overline{\mathrm{AB}}^2 = \overline{\mathrm{BC}}^2$ 에서
+$$4t^2 + 4k^2 = (a - 2t)^2 + 4k^2 \implies (2t)^2 = (a - 2t)^2$$
+이고 $0 < t < \frac{a}{2}$ 에서 $2t > 0$, $a - 2t > 0$ 이므로
+$$2t = a - 2t \implies t = \frac{a}{4}$$
+이다. 따라서 $k = \tan\left(\frac{\pi}{a} \cdot \frac{a}{4}\right) = \tan\frac{\pi}{4} = 1$ 이다.
+
+이를 $\overline{\mathrm{AB}}^2 = \overline{\mathrm{AC}}^2$ 에 대입하면
+$$4\left(\frac{a}{4}\right)^2 + 4(1)^2 = a^2 \implies \frac{a^2}{4} + 4 = a^2 \implies \frac{3}{4}a^2 = 4 \implies a^2 = \frac{16}{3}$$
+이다. 정삼각형 $\mathrm{ABC}$ 의 한 변의 길이가 $a$ 이므로 구하는 넓이는
+$$\frac{\sqrt{3}}{4}a^2 = \frac{\sqrt{3}}{4} \cdot \frac{16}{3} = \frac{4\sqrt{3}}{3}$$
+이다.

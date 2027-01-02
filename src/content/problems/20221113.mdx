@@ -10,134 +10,155 @@
 
 
 
-
-
-
-
 ## 풀이
 
 두 점 $(a,\,\log_{2}a)$, $(b,\,\log_{2}b)$를 지나는 직선은
-
-
 
 $$
 y=\frac{\log_{2}b-\log_{2}a}{b-a}(x-a)+\log_{2}a
 $$
 
-
-
 이에요. $x=0$을 대입하면 $y$절편은
-
-
 
 $$
 -\frac{a(\log_{2}b-\log_{2}a)}{b-a}+\log_{2}a \quad\cdots\cdots\text{㉠}
 $$
 
-
-
 이에요.
 
-
-
 $\log_{4}x=\dfrac{1}{2}\log_{2}x$이므로, 두 점 $(a,\,\log_{4}a)$, $(b,\,\log_{4}b)$를 지나는 직선의 $y$절편은
-
-
 
 $$
 -\frac{a(\log_{4}b-\log_{4}a)}{b-a}+\log_{4}a
 =-\frac{1}{2}\cdot\frac{a(\log_{2}b-\log_{2}a)}{b-a}+\frac{1}{2}\log_{2}a \quad\cdots\cdots\text{㉡}
 $$
 
-
-
 이에요.
 
-
-
 ㉠과 ㉡이 같으므로
-
-
 
 $$
 -\frac{a(\log_{2}b-\log_{2}a)}{b-a}+\log_{2}a
 =-\frac{1}{2}\cdot\frac{a(\log_{2}b-\log_{2}a)}{b-a}+\frac{1}{2}\log_{2}a
 $$
 
-
-
 양변에 $2$를 곱하고 정리하면
-
-
 
 $$
 \log_{2}a=\frac{a(\log_{2}b-\log_{2}a)}{b-a}
 $$
 
-
-
 이에요. $(b-a)\log_{2}a=a(\log_{2}b-\log_{2}a)$에서
-
-
 
 $$
 \log_{2}a^{\,b-a}=a\log_{2}\frac{b}{a}=\log_{2}\left(\frac{b}{a}\right)^{a}
 $$
 
-
-
 이므로
-
-
 
 $$
 a^{\,b-a}=\left(\frac{b}{a}\right)^{a}, \qquad a^{b-a}\cdot a^{a}=b^{a}
 $$
 
-
-
 $$
 a^{b}=b^{a} \quad\cdots\cdots\text{㉢}
 $$
 
-
-
 이에요.
 
-
-
 한편 $f(x)=a^{bx}+b^{ax}$이고 $f(1)=40$이므로
-
-
 
 $$
 f(1)=a^{b}+b^{a}=40
 $$
 
-
-
 ㉢에 의해 $a^{b}=b^{a}$이므로
-
-
 
 $$
 2a^{b}=40, \qquad a^{b}=20, \qquad b^{a}=20
 $$
 
-
-
 이에요.
 
-
-
 따라서
-
-
 
 $$
 f(2)=a^{2b}+b^{2a}=(a^{b})^{2}+(b^{a})^{2}=20^{2}+20^{2}=800
 $$
 
-
-
 따라서 정답은 **②**예요.
+
+## 풀이: $y$좌표를 $\frac{1}{2}$배 한 직선이 원점을 지남을 이용한 풀이
+
+$\log_{4}a=\dfrac{1}{2}\log_{2}a$, $\log_{4}b=\dfrac{1}{2}\log_{2}b$이므로 두 점 $(a,\log_{4}a)$, $(b,\log_{4}b)$는 두 점 $(a,\log_{2}a)$, $(b,\log_{2}b)$의 $y$좌표를 각각 $\dfrac{1}{2}$배 한 점이에요.
+
+두 점 $(a,\log_{2}a)$, $(b,\log_{2}b)$를 지나는 직선의 방정식을 $y=mx+n$이라 하면, 두 점 $(a,\log_{4}a)$, $(b,\log_{4}b)$를 지나는 직선의 방정식은
+
+$$
+y=\frac{1}{2}mx+\frac{1}{2}n
+$$
+
+이에요. 두 직선의 $y$절편이 같으므로
+
+$$
+n=\frac{1}{2}n
+$$
+
+에서 $n=0$이고, 두 직선은 모두 원점 $(0,0)$을 지나요.
+
+원점 $(0,0)$과 두 점 $(a,\log_{2}a)$, $(b,\log_{2}b)$가 한 직선 위에 있으므로, 원점과 각 점을 잇는 직선의 기울기가 같아요. 즉
+
+$$
+\frac{\log_{2}a}{a}=\frac{\log_{2}b}{b}
+$$
+
+에서
+
+$$
+b\log_{2}a=a\log_{2}b
+\implies \log_{2}a^{b}=\log_{2}b^{a}
+\implies a^{b}=b^{a}
+$$
+
+이에요. $f(1)=a^{b}+b^{a}=40$에서 $a^{b}=b^{a}=20$이므로
+
+$$
+f(2)=a^{2b}+b^{2a}=(a^{b})^{2}+(b^{a})^{2}=20^{2}+20^{2}=800
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 평행선과 삼각형의 닮음을 이용한 기하적 풀이
+
+좌표평면 위의 네 점을 $\mathrm{A}(a,\log_{2}a)$, $\mathrm{B}(b,\log_{2}b)$, $\mathrm{C}(a,\log_{4}a)$, $\mathrm{D}(b,\log_{4}b)$라 하고, 두 직선 $\mathrm{AB}$와 $\mathrm{CD}$가 $y$축과 만나는 공통의 점을 $\mathrm{P}(0,n)$이라 할게요.
+
+$1<a<b$이므로 $\log_{2}a>\log_{4}a>0$, $\log_{2}b>\log_{4}b>0$이고, 두 선분 $\mathrm{AC}$, $\mathrm{BD}$는 각각 직선 $x=a$, $x=b$ 위에 있으므로 서로 평행해요. 또 $\mathrm{P}(0,n)$은 직선 $x=a$의 왼쪽에 있으므로 $\triangle\mathrm{PAC}\sim\triangle\mathrm{PBD}$ (AA 닮음)예요.
+
+닮음의 중심 $\mathrm{P}$에서 두 평행선 $x=a$, $x=b$까지의 거리가 각각 $a$, $b$이므로 두 닮은 삼각형 $\mathrm{PAC}$와 $\mathrm{PBD}$의 닮음비는 $a:b$이고, 따라서
+
+$$
+\overline{\mathrm{AC}}:\overline{\mathrm{BD}}=a:b
+$$
+
+가 성립해요. 이때
+
+$$
+\overline{\mathrm{AC}}=\log_{2}a-\log_{4}a=\frac{1}{2}\log_{2}a,\qquad
+\overline{\mathrm{BD}}=\log_{2}b-\log_{4}b=\frac{1}{2}\log_{2}b
+$$
+
+이므로
+
+$$
+\frac{1}{2}\log_{2}a:\frac{1}{2}\log_{2}b=a:b
+\implies b\log_{2}a=a\log_{2}b
+\implies a^{b}=b^{a}
+$$
+
+이에요. $f(1)=a^{b}+b^{a}=40$에서 $a^{b}=b^{a}=20$이므로
+
+$$
+f(2)=a^{2b}+b^{2a}=(a^{b})^{2}+(b^{a})^{2}=20^{2}+20^{2}=800
+$$
+
+이에요. 따라서 정답은 **②**예요.

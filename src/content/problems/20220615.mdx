@@ -39,17 +39,17 @@ $$
 
 ![](/images/docx2mdx/220615-20260429-123318/media/image2.webp)
 
-$y=\cos\frac{\pi x}{2}$는 $y=\sin\frac{\pi x}{2}$를 적절히 평행이동하면 겹치는 그래프이고, $y=\sin\frac{\pi x}{2}$는 $x=1$, $x=3$에 대해 대칭이며 점 $(2,0)$에 대해서도 대칭이에요.
+$\cos\frac{\pi x}{2}=\sin\frac{\pi(x+1)}{2}$이므로 $y=\cos\frac{\pi x}{2}$ 위의 점 $x=\alpha(t)$는 $y=\sin\frac{\pi x}{2}$ 위의 점 $x=\alpha(t)+1$에 대응해요. 또 $y=\sin\frac{\pi x}{2}$의 그래프는 직선 $x=3$에 대하여 대칭이에요.
 
 그래서 $-1\le t<0$일 때 최소근을
 $$
 \alpha(t)=1+k \quad (0<k\le 1)
 $$
-로 두면, 대칭에 의해 최대근은
+로 두면 $\alpha(t)+1=2+k$는 구간 $(2,3]$에 있고, 직선 $x=3$에 대하여 대칭인 $y=\sin\frac{\pi x}{2}$ 위의 점의 $x$좌표는
 $$
 \beta(t)=4-k
 $$
-로 쓸 수 있어요. 따라서
+예요. 따라서
 $$
 \alpha(t)+\beta(t)=(1+k)+(4-k)=5
 $$
@@ -77,7 +77,11 @@ $0<t\le\frac{\sqrt{2}}{2}$이면 그림은 예를 들어 아래와 같아요.
 
 ![](/images/docx2mdx/220615-20260429-123318/media/image3.webp)
 
-$\alpha(t)=k$ $(0<k\le\frac{1}{2})$로 두면 $\beta(t)=3+k$가 되어
+$\alpha(t)=k$ $(0<k\le\frac{1}{2})$로 두면 $\sin\frac{\pi k}{2}=t$예요. 또
+$$
+\cos\frac{\pi(k+3)}{2}=\sin\frac{\pi k}{2}=t
+$$
+이므로 $\cos\frac{\pi x}{2}=t$의 한 근은 $x=k+3$이고, $\sin\frac{\pi x}{2}=t$의 나머지 근 $2-k$와 $\cos\frac{\pi x}{2}=t$의 나머지 근 $1-k$는 모두 $k+3$보다 작아요. 따라서 $\beta(t)=3+k$가 되어
 $$
 \beta(t)-\alpha(t)=3
 $$
@@ -87,7 +91,7 @@ $$
 
 ![](/images/docx2mdx/220615-20260429-123318/media/image4.webp)
 
-$\alpha(t)=k$ $(0<k<\frac{1}{2})$로 두면 $\beta(t)=4-k$라서
+$\alpha(t)=k$ $(0<k<\frac{1}{2})$로 두면 $\cos\frac{\pi x}{2}$의 그래프는 직선 $x=2$에 대하여 대칭이고, $\sin\frac{\pi x}{2}=t$의 근들은 모두 $2$ 이하이므로 $\beta(t)=4-k$예요. 따라서
 $$
 \beta(t)-\alpha(t)=4-2k,\quad 0<2k<1
 $$
@@ -117,37 +121,39 @@ $$
 이고 **ㄴ은 참**이에요.
 
 ### ㄷ.
-$\alpha(t_1)=\alpha(t_2)$이려면 (그림의 위치 관계로) 보통
+$\alpha(t_1)=\alpha(t_2)$이고 $t_1<t_2$라 할게요. $t<0$일 때 $\alpha(t)$는 $1<\alpha(t)\le2$의 값을 가지며 한 $\alpha$ 값에 한 $t$만 대응해요. 한편 $0\le t\le1$일 때 $\alpha(t)$는 $0\le\alpha(t)\le\frac{1}{2}$의 값을 가져요. 따라서 서로 다른 $t_1,t_2$가 같은 $\alpha$ 값을 가지려면 $0\le t_1<t_2\le1$이어야 해요. 이 중 $(t_1,t_2)=(0,1)$은 $t_2-t_1=1\ne\frac{1}{2}$이므로 조건을 만족하지 않아요.
+
+그러므로 $t_2-t_1=\frac{1}{2}$을 만족할 때는
 $$
-0<t_1<\frac{\sqrt{2}}{2}<t_2
+0<t_1<\frac{\sqrt{2}}{2}<t_2<1
 $$
-처럼 한쪽은 $\sin$ 쪽, 한쪽은 $\cos$ 쪽에서 같은 $x$좌표 $\alpha$를 주는 $t$가 되어요. 같은 $\alpha$에 대해
+이고, $k=\alpha(t_1)=\alpha(t_2)$ $(0<k<\frac{1}{2})$라 하면 $t_1$은 $\sin$ 쪽, $t_2$는 $\cos$ 쪽에서 최소근을 주므로
 $$
-t_1=\sin\frac{\pi}{2}\alpha,\quad t_2=\cos\frac{\pi}{2}\alpha
+t_1=\sin\frac{\pi k}{2},\quad t_2=\cos\frac{\pi k}{2}
 $$
-로 둘 수 있어요.
+예요. (이 구간에서 $\sin\frac{\pi k}{2}<\cos\frac{\pi k}{2}$라서 $t_1<t_2$가 돼요.)
 
 조건 $t_2=t_1+\frac{1}{2}$를 넣으면
 $$
-\cos\frac{\pi}{2}\alpha=\sin\frac{\pi}{2}\alpha+\frac{1}{2}
+\cos\frac{\pi k}{2}=\sin\frac{\pi k}{2}+\frac{1}{2}
 $$
-이에요. $\cos^2\frac{\pi}{2}\alpha+\sin^2\frac{\pi}{2}\alpha=1$에 $\cos\frac{\pi}{2}\alpha$를 대입하면
+예요. $\cos^2\frac{\pi k}{2}+\sin^2\frac{\pi k}{2}=1$에 $\cos\frac{\pi k}{2}$를 대입하면
 $$
-\sin^2\frac{\pi}{2}\alpha+\left(\sin\frac{\pi}{2}\alpha+\frac{1}{2}\right)^2=1
+\sin^2\frac{\pi k}{2}+\left(\sin\frac{\pi k}{2}+\frac{1}{2}\right)^2=1
 $$
 을 정리해
 $$
-8\sin^2\frac{\pi}{2}\alpha+4\sin\frac{\pi}{2}\alpha-3=0
+8\sin^2\frac{\pi k}{2}+4\sin\frac{\pi k}{2}-3=0
 $$
 을 얻어요. 근의 공식으로
 $$
-\sin\frac{\pi}{2}\alpha=\frac{-2\pm\sqrt{28}}{8}=\frac{-1\pm\sqrt{7}}{4}
+\sin\frac{\pi k}{2}=\frac{-2\pm\sqrt{28}}{8}=\frac{-1\pm\sqrt{7}}{4}
 $$
-인데, $\sin\frac{\pi}{2}\alpha>0$이어야 하므로
+인데, $\sin\frac{\pi k}{2}>0$이어야 하므로
 $$
-\sin\frac{\pi}{2}\alpha=\frac{-1+\sqrt{7}}{4}
+\sin\frac{\pi k}{2}=\frac{-1+\sqrt{7}}{4}
 $$
-이에요. 그러면
+예요. 그러면
 $$
 t_1=\frac{-1+\sqrt{7}}{4},\quad
 t_2=t_1+\frac{1}{2}=\frac{1+\sqrt{7}}{4}
@@ -156,6 +162,177 @@ $$
 $$
 t_1t_2=\frac{(-1+\sqrt{7})(1+\sqrt{7})}{16}=\frac{7-1}{16}=\frac{3}{8}
 $$
-이에요. 보기에서는 $t_1t_2=\frac{1}{3}$이라 했으므로 **ㄷ은 거짓**이에요.
+예요. 보기에서는 $t_1t_2=\frac{1}{3}$이라 했으므로 **ㄷ은 거짓**이에요.
 
-따라서 옳은 것만 고르면 **ㄱ, ㄴ**이고, 정답은 **②**예요.
+따라서 옳은 것만 고르면 **ㄱ, ㄴ**이에요.
+
+## 풀이: 치환 $\theta=\dfrac{\pi x}{2}$과 단위원을 이용한 기하적 해석
+
+$\theta=\dfrac{\pi x}{2}$로 치환하면 $0\le x<4$는 $0\le\theta<2\pi$와 같고, 방정식은
+$$
+(\sin\theta-t)(\cos\theta-t)=0
+$$
+이 돼요.
+
+좌표평면 위의 단위원 $u^2+v^2=1$에서 각 $\theta\in[0,2\pi)$에 대응하는 점을 $(\cos\theta,\sin\theta)$라 할게요. 방정식의 근은 이 점이 직선 $u=t$ 또는 직선 $v=t$ 위에 있는 경우예요. 그런 점들에 대응하는 각 중 가장 작은 것을 $\theta_{\min}$, 가장 큰 것을 $\theta_{\max}$라 하면
+$$
+\alpha(t)=\frac{2}{\pi}\theta_{\min},\qquad \beta(t)=\frac{2}{\pi}\theta_{\max}
+$$
+예요.
+
+**(ㄱ)** $-1\le t<0$이면 직선 $u=t$ 및 직선 $v=t$와 단위원의 교점 중 가장 작은 각 $\theta_{\min}\in\left(\frac{\pi}{2},\pi\right]$에 대응하는 점은 $(t,\sqrt{1-t^2})$이고, 가장 큰 각 $\theta_{\max}\in\left[\frac{3\pi}{2},2\pi\right)$에 대응하는 점은 $(\sqrt{1-t^2},t)$예요.
+
+두 점은 직선 $v=u$에 대하여 대칭이고 $\theta_{\min}\in\left(\frac{\pi}{2},\pi\right]$, $\theta_{\max}\in\left[\frac{3\pi}{2},2\pi\right)$이므로
+$$
+\theta_{\min}+\theta_{\max}=\frac{5\pi}{2}
+$$
+예요. 따라서
+$$
+\alpha(t)+\beta(t)=\frac{2}{\pi}\cdot\frac{5\pi}{2}=5
+$$
+이므로 **ㄱ은 참**이에요.
+
+**(ㄴ)** $t=0$일 때 단위원 위의 교점은 $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$이므로 $\theta_{\min}=0$, $\theta_{\max}=\frac{3\pi}{2}$이고
+$$
+\beta(0)-\alpha(0)=\frac{2}{\pi}\cdot\frac{3\pi}{2}=3
+$$
+이에요.
+
+이제 $\beta(t)-\alpha(t)=3$인 $t$를 조사할게요.
+
+1. $-1\le t<0$: (ㄱ)에서 $\theta_{\min}+\theta_{\max}=\frac{5\pi}{2}$이므로
+   $$
+   \theta_{\max}-\theta_{\min}=\frac{5\pi}{2}-2\theta_{\min}
+   $$
+   이에요. $\theta_{\min}>\frac{\pi}{2}$이므로 $\theta_{\max}-\theta_{\min}<\frac{3\pi}{2}$이고, 따라서 $\beta(t)-\alpha(t)<3$이에요.
+
+2. $0\le t\le\frac{\sqrt{2}}{2}$: $\theta_{\min}$에 대응하는 점은 $(\sqrt{1-t^2},t)$, $\theta_{\max}$에 대응하는 점은 $(t,-\sqrt{1-t^2})$예요. 따라서
+   $$
+   \theta_{\min}=\arcsin t,\qquad \theta_{\max}=2\pi-\arccos t
+   $$
+   이고, $\arcsin t+\arccos t=\frac{\pi}{2}$이므로
+   $$
+   \theta_{\max}-\theta_{\min}=2\pi-\frac{\pi}{2}=\frac{3\pi}{2}
+   $$
+   예요. 즉 $\beta(t)-\alpha(t)=3$이에요.
+
+3. $\frac{\sqrt{2}}{2}<t<1$: $\theta_{\min}$에 대응하는 점은 $(t,\sqrt{1-t^2})$, $\theta_{\max}$에 대응하는 점은 $(t,-\sqrt{1-t^2})$로 $u$축에 대하여 대칭이에요. 이때 $0<\theta_{\min}<\frac{\pi}{4}$이므로
+   $$
+   \theta_{\max}-\theta_{\min}=2\pi-2\theta_{\min}>\frac{3\pi}{2}
+   $$
+   이고, 따라서 $\beta(t)-\alpha(t)>3$이에요.
+
+4. $t=1$: 교점은 $(1,0)$, $(0,1)$이므로 $\theta_{\max}-\theta_{\min}=\frac{\pi}{2}$이고 $\beta(1)-\alpha(1)=1\ne3$이에요.
+
+따라서 $\beta(t)-\alpha(t)=3$인 $t$의 집합은
+$$
+\left\{t\,\middle|\,0\le t\le\frac{\sqrt{2}}{2}\right\}
+$$
+이고 **ㄴ은 참**이에요.
+
+**(ㄷ)** $\alpha(t_1)=\alpha(t_2)$이고 $t_1<t_2$라 할게요. 그러면 $\theta_{\min}(t_1)=\theta_{\min}(t_2)=\theta$예요. $t<0$일 때는 $\theta_{\min}>\frac{\pi}{2}$이고 $\theta_{\min}$에 대응하는 점이 $(t,\sqrt{1-t^2})$이므로 $\theta_{\min}$으로부터 $t$가 하나로 정해져요. 반면 $0\le t\le1$일 때는 $\theta_{\min}\le\frac{\pi}{4}$예요. 따라서 서로 다른 두 $t$가 같은 $\theta_{\min}$을 가지려면 둘 다 $0\le t\le1$이어야 해요.
+
+이때 $0\le\theta\le\frac{\pi}{4}$이고, $\theta=\frac{\pi}{4}$이면 $\sin\theta=\cos\theta=\frac{\sqrt{2}}{2}$라서 $t$가 하나뿐이므로 $\theta<\frac{\pi}{4}$이어야 해요. 점 $(\cos\theta,\sin\theta)$가 직선 $u=t$ 또는 $v=t$ 위에 있으려면 $t=\cos\theta$ 또는 $t=\sin\theta$이고, $0\le\theta<\frac{\pi}{4}$에서 $\sin\theta<\cos\theta$이므로
+$$
+t_1=\sin\theta,\qquad t_2=\cos\theta
+$$
+예요.
+
+따라서
+$$
+t_1^2+t_2^2=\sin^2\theta+\cos^2\theta=1
+$$
+이에요. 조건 $t_2-t_1=\frac{1}{2}$의 양변을 제곱하면
+$$
+\left(\frac{1}{2}\right)^2=t_1^2+t_2^2-2t_1t_2=1-2t_1t_2
+$$
+에서
+$$
+t_1t_2=\frac{3}{8}
+$$
+이에요. (한편 $0\le\theta<\frac{\pi}{4}$에서 $\cos\theta-\sin\theta$는 $1$에서 $0$까지 연속적으로 감소하므로 $\cos\theta-\sin\theta=\frac{1}{2}$인 $\theta$가 실제로 존재해요.) 따라서 $t_1t_2=\frac{1}{3}$이라는 보기의 주장은 **거짓**이에요.
+
+## 풀이: 구간별 예각 $\phi$를 이용한 $\alpha(t)$, $\beta(t)$의 직접 식 구성
+
+$\theta=\frac{\pi x}{2}\in[0,2\pi)$라 할게요. 그러면 방정식은 $\sin\theta=t$ 또는 $\cos\theta=t$이고, $|t|=\sin\phi$ $\left(0\le\phi\le\frac{\pi}{2}\right)$로 나타낼 수 있어요. 각 구간에서 해를 직접 구해 볼게요.
+
+1. $-1\le t<0$이면 $t=-\sin\phi$ $\left(0<\phi\le\frac{\pi}{2}\right)$예요.
+   - $\sin\theta=t$의 근은 $\pi+\phi$, $2\pi-\phi$예요.
+   - $\cos\theta=t$의 근은 $\frac{\pi}{2}+\phi$, $\frac{3\pi}{2}-\phi$예요.
+   
+   따라서 $\theta_{\min}=\frac{\pi}{2}+\phi$, $\theta_{\max}=2\pi-\phi$이므로
+   $$
+   \alpha(t)=1+\frac{2\phi}{\pi},\qquad \beta(t)=4-\frac{2\phi}{\pi}
+   $$
+   예요.
+
+2. $0\le t\le\frac{\sqrt{2}}{2}$이면 $t=\sin\phi$ $\left(0\le\phi\le\frac{\pi}{4}\right)$예요.
+   - $\sin\theta=t$의 근은 $\phi$, $\pi-\phi$예요.
+   - $\cos\theta=t$의 근은 $\frac{\pi}{2}-\phi$, $\frac{3\pi}{2}+\phi$예요.
+   
+   이때 $\phi\le\frac{\pi}{2}-\phi$이므로 $\theta_{\min}=\phi$, $\theta_{\max}=\frac{3\pi}{2}+\phi$, 즉
+   $$
+   \alpha(t)=\frac{2\phi}{\pi},\qquad \beta(t)=3+\frac{2\phi}{\pi}
+   $$
+   예요.
+
+3. $\frac{\sqrt{2}}{2}<t<1$이면 $t=\sin\phi$ $\left(\frac{\pi}{4}<\phi<\frac{\pi}{2}\right)$예요. 근의 목록은 2번과 같고, 이때 $\frac{\pi}{2}-\phi<\phi$이므로 $\theta_{\min}=\frac{\pi}{2}-\phi$, $\theta_{\max}=\frac{3\pi}{2}+\phi$, 즉
+   $$
+   \alpha(t)=1-\frac{2\phi}{\pi},\qquad \beta(t)=3+\frac{2\phi}{\pi}
+   $$
+   예요.
+
+4. $t=1$이면 $\phi=\frac{\pi}{2}$이고, $\theta\in[0,2\pi)$에서 근은 $0$, $\frac{\pi}{2}$이므로
+   $$
+   \alpha(1)=0,\qquad \beta(1)=1
+   $$
+   이에요.
+
+이제 각 보기를 대수적으로 판별할게요.
+
+**(ㄱ)** 1번 구간에서
+$$
+\alpha(t)+\beta(t)=\left(1+\frac{2\phi}{\pi}\right)+\left(4-\frac{2\phi}{\pi}\right)=5
+$$
+이므로 **ㄱ은 참**이에요.
+
+**(ㄴ)** $t=0$은 $\phi=0$으로 2번 구간에 속하므로 $\beta(0)-\alpha(0)=3$이에요. 각 구간에서 $\beta(t)-\alpha(t)$를 계산하면 다음과 같아요.
+
+- 1번 구간 $\left(0<\phi\le\frac{\pi}{2}\right)$: $\beta(t)-\alpha(t)=3-\frac{4\phi}{\pi}\in[1,3)$
+- 2번 구간 $\left(0\le\phi\le\frac{\pi}{4}\right)$: $\beta(t)-\alpha(t)=3$
+- 3번 구간 $\left(\frac{\pi}{4}<\phi<\frac{\pi}{2}\right)$: $\beta(t)-\alpha(t)=2+\frac{4\phi}{\pi}\in(3,4)$
+- 4번 구간 ($t=1$): $\beta(1)-\alpha(1)=1$
+
+따라서 $\beta(t)-\alpha(t)=3$이 성립할 필요충분조건은 2번 구간, 즉
+$$
+0\le t\le\frac{\sqrt{2}}{2}
+$$
+이므로 **ㄴ은 참**이에요.
+
+**(ㄷ)** 서로 다른 두 $t_1,t_2$가 같은 $\alpha$ 값을 가지려면 한쪽은 2번 구간에, 다른 쪽은 3번 또는 4번 구간에 속해야 해요. $t_1<t_2$라 하면 2번 구간의 $\phi_1\in\left[0,\frac{\pi}{4}\right)$와 3번·4번 구간의 $\phi_2\in\left(\frac{\pi}{4},\frac{\pi}{2}\right]$에 대하여
+$$
+\frac{2\phi_1}{\pi}=1-\frac{2\phi_2}{\pi}
+$$
+이어야 하므로
+$$
+\phi_1+\phi_2=\frac{\pi}{2}
+$$
+예요.
+
+따라서
+$$
+t_1=\sin\phi_1,\qquad t_2=\sin\phi_2=\sin\left(\frac{\pi}{2}-\phi_1\right)=\cos\phi_1
+$$
+이므로 $t_1^2+t_2^2=1$이에요. (한편 $\phi_1\in\left[0,\frac{\pi}{4}\right)$에서 $\cos\phi_1-\sin\phi_1$은 $1$에서 $0$까지 연속적으로 감소하므로 $\cos\phi_1-\sin\phi_1=\frac{1}{2}$인 $\phi_1$이 실제로 존재해요.)
+
+조건 $t_2-t_1=\frac{1}{2}$의 양변을 제곱하여 정리하면
+$$
+\left(\frac{1}{2}\right)^2=t_1^2+t_2^2-2t_1t_2=1-2t_1t_2
+$$
+에서
+$$
+t_1t_2=\frac{3}{8}
+$$
+이므로 $\frac{1}{3}$이 아니에요. 따라서 **ㄷ은 거짓**이에요.
+
+따라서 옳은 것은 **ㄱ, ㄴ**이고, 정답은 **②**이에요.

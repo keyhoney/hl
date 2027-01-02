@@ -48,32 +48,25 @@
 
 ![](/images/docx2mdx/221115-20260602-103900/media/image8.webp)
 
-
-
-원 $C_{1}$, $C_{2}$의 반지름이 모두 $\overline{O_{1}O_{2}}$이고, $C$, $O_{2}$, $O_{1}$이 한 직선 위에 있으므로
-
-
+원 $C_{1}$, $C_{2}$의 반지름이 모두 $\overline{O_{1}O_{2}}$이고, $C$, $O_{2}$, $D$가 한 직선 위에 있으므로
 
 $$
 \angle CO_{2}O_{1}+\angle O_{1}O_{2}D=\pi
 $$
 
-
-
-이에요. 이등변삼각형 $O_{1}O_{2}C$에서 $\angle O_{1}O_{2}C=\angle O_{2}O_{1}C=\theta_{2}$이므로
-
-
+예요. 이등변삼각형 $O_{1}O_{2}C$에서 $\overline{O_{1}O_{2}}=\overline{O_{1}C}$이고 꼭짓각이 $\angle O_{2}O_{1}C=\theta_{2}$이므로, 두 밑각은
 
 $$
-\angle CO_{2}O_{1}=\pi-\theta_{2}, \qquad
-\angle O_{1}O_{2}D=\theta_{3}=\frac{\pi}{2}+\frac{\theta_{2}}{2}
+\angle CO_{2}O_{1}=\angle O_{1}CO_{2}=\frac{\pi-\theta_{2}}{2}=\frac{\pi}{2}-\frac{\theta_{2}}{2}
 $$
 
+예요. 따라서
 
+$$
+\angle O_{1}O_{2}D=\theta_{3}=\pi-\angle CO_{2}O_{1}=\frac{\pi}{2}+\frac{\theta_{2}}{2}
+$$
 
 이에요. 조건 $\theta_{3}=\theta_{1}+\theta_{2}$에 대입하면
-
-
 
 $$
 \frac{\pi}{2}+\frac{\theta_{2}}{2}=\theta_{1}+\theta_{2}
@@ -81,15 +74,15 @@ $$
 2\theta_{1}+\theta_{2}=\pi
 $$
 
+이므로 $\angle CO_{1}B=\theta_{1}$이에요. 실제로 $A$, $O_{1}$, $O_{2}$가 한 직선 위에 있고 $B$, $C$가 그 직선의 같은 쪽에 있으므로
 
+$$
+\angle CO_{1}B=\pi-\theta_{1}-\theta_{2}=\theta_{1}
+$$
 
-이므로 $\angle CO_{1}B=\theta_{1}$이에요.
-
-
+예요.
 
 또 $\angle O_{2}O_{1}B=\angle O_{2}O_{1}C+\angle CO_{1}B=\theta_{2}+\theta_{1}=\theta_{3}$이고, 두 삼각형 $O_{1}O_{2}B$, $O_{2}O_{1}D$는 각각
-
-
 
 $$
 \overline{O_{1}O_{2}}=\overline{O_{2}O_{1}}, \quad
@@ -97,85 +90,51 @@ $$
 \angle O_{2}O_{1}B=\angle O_{1}O_{2}D
 $$
 
-
-
 을 만족하므로 **합동**이에요.
 
-
-
 $\overline{AB}=k$라 하면 $\overline{AB}:\overline{O_{1}D}=1:2\sqrt{2}$에서 $\overline{O_{1}D}=2\sqrt{2}k$이고, 합동에 의해
-
-
 
 $$
 \overline{BO_{2}}=\overline{O_{1}D}=2\sqrt{2}k
 $$
 
-
-
 이에요.
-
-
 
 ### (가) $\overline{AO_{2}}$
 
-삼각형 $ABO_{2}$에서 $\overline{AB}=k$, $\overline{BO_{2}}=2\sqrt{2}k$이므로
-
-
+$A$, $O_{1}$, $O_{2}$가 한 직선 위에 있고 $A$, $O_{2}$가 모두 원 $C_{1}$ 위의 점이므로 $\overline{AO_{2}}$는 원 $C_{1}$의 지름이에요. 따라서 지름에 대한 원주각의 성질에 의해 $\angle ABO_{2}=\dfrac{\pi}{2}$이고, 직각삼각형 $ABO_{2}$에서
 
 $$
 \overline{AO_{2}}=\sqrt{k^{2}+(2\sqrt{2}k)^{2}}=\sqrt{9k^{2}}=3k
 $$
 
-
-
 이므로 $f(k)=3k$예요.
-
-
 
 ### (나) $\cos\dfrac{\theta_{1}}{2}$
 
-$\angle BO_{2}A=\dfrac{\theta_{1}}{2}$이므로
-
-
+호 $AB$에 대한 중심각이 $\angle BO_{1}A=\theta_{1}$이므로 원주각의 성질에 의해 $\angle BO_{2}A=\dfrac{\theta_{1}}{2}$이에요. 직각삼각형 $ABO_{2}$에서
 
 $$
 \cos\frac{\theta_{1}}{2}=\frac{\overline{BO_{2}}}{\overline{AO_{2}}}
 =\frac{2\sqrt{2}k}{3k}=\frac{2\sqrt{2}}{3}=p
 $$
 
-
-
 이에요.
-
-
 
 ### (다) $\overline{O_{2}C}$
 
-삼각형 $BO_{2}C$에서 $\overline{BC}=k$, $\overline{BO_{2}}=2\sqrt{2}k$, $\angle CO_{2}B=\dfrac{\theta_{1}}{2}$예요.
-
-
-
-$\overline{O_{2}C}=x$($0<x<3k$)라 하면 코사인법칙에 의해
-
-
+$\angle BO_{1}A=\angle CO_{1}B=\theta_{1}$이므로 $\overline{BC}=\overline{AB}=k$이고, 호 $BC$에 대한 원주각의 성질에 의해 $\angle CO_{2}B=\dfrac{\theta_{1}}{2}$예요. 삼각형 $BO_{2}C$에서 $\overline{O_{2}C}=x$라 할게요. $O_{2}$와 $C$는 모두 원 $C_{1}$ 위의 점이고 $\overline{AO_{2}}=3k$가 원 $C_{1}$의 지름이며 $C\ne A$이므로 $0<x<3k$예요. 코사인법칙에 의해
 
 $$
 k^{2}=x^{2}+(2\sqrt{2}k)^{2}-2\cdot x\cdot 2\sqrt{2}k\cdot\cos\frac{\theta_{1}}{2}
 $$
-
-
 
 $$
 k^{2}=x^{2}+8k^{2}-4\sqrt{2}\,xk\cdot\frac{2\sqrt{2}}{3}
 =x^{2}+8k^{2}-\frac{16}{3}xk
 $$
 
-
-
 정리하면
-
-
 
 $$
 x^{2}-\frac{16}{3}xk+7k^{2}=0
@@ -183,17 +142,11 @@ x^{2}-\frac{16}{3}xk+7k^{2}=0
 3x^{2}-16kx+21k^{2}=0
 $$
 
-
-
 $$
 (3x-7k)(x-3k)=0
 $$
 
-
-
 $0<x<3k$이므로 $x=\dfrac{7}{3}k$, 즉 $g(k)=\dfrac{7}{3}k$예요.
-
-
 
 ### $f(p)\times g(p)$
 
@@ -201,19 +154,160 @@ $$
 f(p)=3p=3\cdot\frac{2\sqrt{2}}{3}=2\sqrt{2}
 $$
 
-
-
 $$
 g(p)=\frac{7}{3}p=\frac{7}{3}\cdot\frac{2\sqrt{2}}{3}=\frac{14\sqrt{2}}{9}
 $$
-
-
 
 $$
 f(p)\times g(p)=2\sqrt{2}\cdot\frac{14\sqrt{2}}{9}
 =\frac{28\cdot 2}{9}=\frac{56}{9}
 $$
 
-
-
 따라서 정답은 **②**예요.
+
+## 풀이: 프톨레마이오스 정리를 이용한 풀이
+
+이등변삼각형 $O_{1}CO_{2}$에서 $\angle CO_{2}O_{1}=\dfrac{\pi}{2}-\dfrac{\theta_{2}}{2}$이므로 $\theta_{3}=\dfrac{\pi}{2}+\dfrac{\theta_{2}}{2}$이고, $\theta_{3}=\theta_{1}+\theta_{2}$에서 $2\theta_{1}+\theta_{2}=\pi$예요. 따라서 $\angle CO_{1}B=\theta_{1}$이고, $\triangle O_{1}O_{2}B\equiv\triangle O_{2}O_{1}D$ (SAS 합동)예요.
+
+$\overline{AB}=k$라 하면 합동에 의해 $\overline{O_{2}B}=\overline{O_{1}D}=2\sqrt{2}k$이고, $\overline{AO_{2}}$가 원 $C_{1}$의 지름이므로 $\angle ABO_{2}=\dfrac{\pi}{2}$예요. 따라서 직각삼각형 $ABO_{2}$에서
+
+$$
+\overline{AO_{2}}=\sqrt{k^{2}+(2\sqrt{2}k)^{2}}=3k,\qquad
+\cos\frac{\theta_{1}}{2}=\frac{2\sqrt{2}k}{3k}=\frac{2\sqrt{2}}{3}
+$$
+
+이므로 $f(k)=3k$, $p=\dfrac{2\sqrt{2}}{3}$이에요.
+
+$\angle AO_{1}B=\angle BO_{1}C=\theta_{1}$이므로 $\overline{AB}=\overline{BC}=k$인 이등변삼각형 $ABC$를 생각할 수 있어요. 호 $BC$에 대한 원주각의 크기가 $\angle BAC=\dfrac{\theta_{1}}{2}$이므로, 점 $B$에서 선분 $AC$에 내린 수선의 발을 $H$라 하면
+
+$$
+\overline{AC}=2\overline{AH}=2\overline{AB}\cos\frac{\theta_{1}}{2}
+=2k\cdot\frac{2\sqrt{2}}{3}=\frac{4\sqrt{2}}{3}k
+$$
+
+이에요.
+
+네 점 $A$, $B$, $C$, $O_{2}$는 모두 원 $C_{1}$ 위에 있으므로 사각형 $ABCO_{2}$는 원에 내접해요. 프톨레마이오스 정리에 의하여
+
+$$
+\overline{AB}\cdot\overline{O_{2}C}+\overline{BC}\cdot\overline{AO_{2}}
+=\overline{AC}\cdot\overline{BO_{2}}
+$$
+
+가 성립하므로 각 선분의 길이를 대입하면
+
+$$
+k\cdot\overline{O_{2}C}+k\cdot 3k
+=\frac{4\sqrt{2}}{3}k\cdot 2\sqrt{2}k
+$$
+
+$$
+k\cdot\overline{O_{2}C}+3k^{2}=\frac{16}{3}k^{2}
+\implies \overline{O_{2}C}=\frac{7}{3}k
+$$
+
+이에요. 따라서 $g(k)=\dfrac{7}{3}k$이고, 구하는 값은
+
+$$
+f(p)\times g(p)=3p\cdot\frac{7}{3}p=7p^{2}
+=7\cdot\left(\frac{2\sqrt{2}}{3}\right)^{2}
+=7\cdot\frac{8}{9}=\frac{56}{9}
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 직각삼각형과 피타고라스 정리를 이용한 풀이
+
+이등변삼각형 $O_{1}CO_{2}$에서 $\angle CO_{2}O_{1}=\dfrac{\pi}{2}-\dfrac{\theta_{2}}{2}$이므로 $\theta_{3}=\dfrac{\pi}{2}+\dfrac{\theta_{2}}{2}$이고, $\theta_{3}=\theta_{1}+\theta_{2}$에서 $2\theta_{1}+\theta_{2}=\pi$예요. 따라서 $\angle CO_{1}B=\theta_{1}$이고, $\triangle O_{1}O_{2}B\equiv\triangle O_{2}O_{1}D$ (SAS 합동)예요.
+
+$\overline{AB}=k$라 하면 합동에 의해 $\overline{O_{2}B}=\overline{O_{1}D}=2\sqrt{2}k$이고, $\overline{AO_{2}}$가 원 $C_{1}$의 지름이므로 $\angle ABO_{2}=\dfrac{\pi}{2}$예요. 따라서
+
+$$
+\overline{AO_{2}}=\sqrt{k^{2}+(2\sqrt{2}k)^{2}}=3k,\qquad
+\cos\frac{\theta_{1}}{2}=\frac{2\sqrt{2}k}{3k}=\frac{2\sqrt{2}}{3}
+$$
+
+이므로 $f(k)=3k$, $p=\dfrac{2\sqrt{2}}{3}$이에요.
+
+이등변삼각형 $ABC$에서 $\overline{AB}=\overline{BC}=k$이고 호 $BC$의 원주각 $\angle BAC=\dfrac{\theta_{1}}{2}$이므로, 꼭짓점 $B$에서 변 $AC$에 내린 수선의 발을 $H$라 하면
+
+$$
+\overline{AC}=2\overline{AH}=2k\cos\frac{\theta_{1}}{2}
+=\frac{4\sqrt{2}}{3}k
+$$
+
+이에요.
+
+선분 $AO_{2}$가 원 $C_{1}$의 지름이므로 지름에 대한 원주각의 성질에 의해 $\angle ACO_{2}=\dfrac{\pi}{2}$예요. 직각삼각형 $ACO_{2}$에서 피타고라스 정리를 적용하면
+
+$$
+\overline{O_{2}C}=\sqrt{\overline{AO_{2}}^{2}-\overline{AC}^{2}}
+=\sqrt{(3k)^{2}-\left(\frac{4\sqrt{2}}{3}k\right)^{2}}
+=\sqrt{9k^{2}-\frac{32}{9}k^{2}}
+=\sqrt{\frac{49}{9}k^{2}}
+=\frac{7}{3}k
+$$
+
+이에요. 따라서 $g(k)=\dfrac{7}{3}k$이고, 구하는 값은
+
+$$
+f(p)\times g(p)=3p\cdot\frac{7}{3}p=7p^{2}
+=7\cdot\frac{8}{9}=\frac{56}{9}
+$$
+
+이에요. 따라서 정답은 **②**예요.
+
+## 풀이: 코사인법칙과 이등변삼각형의 성질을 이용한 풀이
+
+이등변삼각형 $O_{1}CO_{2}$에서 $\angle CO_{2}O_{1}=\dfrac{\pi}{2}-\dfrac{\theta_{2}}{2}$이므로 $\theta_{3}=\dfrac{\pi}{2}+\dfrac{\theta_{2}}{2}$이고, $\theta_{3}=\theta_{1}+\theta_{2}$에서 $2\theta_{1}+\theta_{2}=\pi$예요. 따라서 $\angle CO_{1}B=\theta_{1}$이고, $\triangle O_{1}O_{2}B\equiv\triangle O_{2}O_{1}D$ (SAS 합동)예요.
+
+$\overline{AB}=k$라 하면 합동에 의해 $\overline{O_{2}B}=\overline{O_{1}D}=2\sqrt{2}k$이고, $\overline{AO_{2}}$가 원 $C_{1}$의 지름이므로 $\angle ABO_{2}=\dfrac{\pi}{2}$예요. 따라서
+
+$$
+\overline{AO_{2}}=\sqrt{k^{2}+(2\sqrt{2}k)^{2}}=3k,\qquad
+\cos\frac{\theta_{1}}{2}=\frac{2\sqrt{2}k}{3k}=\frac{2\sqrt{2}}{3}
+$$
+
+이므로 $f(k)=3k$, $p=\dfrac{2\sqrt{2}}{3}$이에요.
+
+원 $C_{1}$의 지름이 $\overline{AO_{2}}=3k$이므로 반지름의 길이는
+
+$$
+\overline{O_{1}A}=\overline{O_{1}B}=\overline{O_{1}C}=\overline{O_{1}O_{2}}=\frac{3}{2}k
+$$
+
+이에요. 이등변삼각형 $O_{1}AB$에서 세 변의 길이가 $\dfrac{3}{2}k$, $\dfrac{3}{2}k$, $k$이고 $\angle AO_{1}B=\theta_{1}$이므로 코사인법칙에 의하여
+
+$$
+\cos\theta_{1}
+=\frac{\left(\frac{3}{2}k\right)^{2}+\left(\frac{3}{2}k\right)^{2}-k^{2}}
+{2\cdot\frac{3}{2}k\cdot\frac{3}{2}k}
+=\frac{\frac{9}{2}k^{2}-k^{2}}{\frac{9}{2}k^{2}}
+=\frac{7}{9}
+$$
+
+이에요.
+
+한편 $2\theta_{1}+\theta_{2}=\pi$에서 $\theta_{2}=\pi-2\theta_{1}$이므로, 이등변삼각형 $O_{1}CO_{2}$의 두 밑각의 크기는
+
+$$
+\angle O_{1}CO_{2}=\angle O_{1}O_{2}C=\frac{\pi-\theta_{2}}{2}=\theta_{1}
+$$
+
+이에요. 따라서 점 $O_{1}$에서 선분 $O_{2}C$에 내린 수선의 발을 $M$이라 하면
+
+$$
+\overline{O_{2}C}=2\overline{O_{2}M}
+=2\cdot\overline{O_{1}O_{2}}\cos\theta_{1}
+=2\cdot\frac{3}{2}k\cdot\frac{7}{9}
+=\frac{7}{3}k
+$$
+
+이에요. 따라서 $g(k)=\dfrac{7}{3}k$이고, 구하는 값은
+
+$$
+f(p)\times g(p)=3p\cdot\frac{7}{3}p=7p^{2}
+=7\cdot\frac{8}{9}=\frac{56}{9}
+$$
+
+이에요. 따라서 정답은 **②**예요.
