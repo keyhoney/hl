@@ -48,3 +48,9 @@
 **/*.log
 **/.env
 **/.env.*
+
+
+# 분류 파일 추적용
+!references/
+references/*
+!references/분류.csv
